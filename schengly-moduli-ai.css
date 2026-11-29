@@ -1,0 +1,71 @@
+/* SCHENGLY_MODULI_AI_V1 — stile dei moduli 1 e 2 e del portale docente. */
+.ai-module [hidden],.ai-card[hidden],.ai-card [hidden],.pd-main [hidden]{display:none!important}
+.ai-module{display:grid;gap:16px;margin:22px 0 38px;max-width:1120px}
+.ai-hero{background:linear-gradient(115deg,#17224c,#2c4489);color:#fff;border-radius:18px;padding:22px 26px}
+.ai-hero h3{font:700 1.35rem 'Playfair Display',serif;margin:4px 0 6px;color:#fff}
+.ai-hero p{font-size:.84rem;line-height:1.55;opacity:.92;max-width:760px;margin:0}
+.ai-kicker{font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#c9a227;text-transform:uppercase}
+.ai-hero .ai-kicker{color:#f4e4af}
+.ai-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}
+.ai-grid.ola-two{grid-template-columns:1fr 1fr}
+.ai-card{border:1px solid #e0e5ef;border-radius:16px;padding:18px;background:var(--surface,#fff);color:var(--text,#1a1a2e);min-width:0;display:grid;gap:12px;align-content:start}
+.ai-card h4{font-size:.95rem;color:var(--heading,#1a2456);margin:0}
+.ai-card h5{font-size:.8rem;color:var(--heading,#1a2456);margin:6px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ai-card label{display:grid;gap:5px;font-size:.75rem;font-weight:600;color:var(--mid,#4a4a6a)}
+.ai-card input,.ai-card select,.ai-card textarea,.ai-dialog input,.ai-dialog select,.ai-dialog textarea{font:400 .85rem 'DM Sans',sans-serif;padding:9px 11px;border:1px solid #cdd5e3;border-radius:10px;background:var(--surface,#fff);color:var(--text,#1a1a2e);width:100%;box-sizing:border-box}
+.ai-primary,.ai-secondary{font:600 .8rem 'DM Sans',sans-serif;border-radius:10px;padding:10px 14px;cursor:pointer;justify-self:start}
+.ai-primary{background:#1a2456;color:#fff;border:1px solid #1a2456}
+.ai-secondary{background:transparent;color:var(--heading,#1a2456);border:1px solid #aebbd1}
+.ai-primary:disabled{opacity:.55;cursor:progress}
+.ai-link{background:none;border:0;color:#2c4489;font:600 .75rem 'DM Sans',sans-serif;cursor:pointer;padding:4px 6px;text-decoration:underline}
+.ai-note{font-size:.72rem;line-height:1.5;color:var(--mid,#5b5b78);margin:0}
+.ai-empty{font-size:.8rem;color:var(--mid,#6b6b88);margin:0}
+.ai-status{font-size:.82rem;min-height:20px;color:#274b67}
+.ai-status[data-error=true]{color:#a3261d}
+.ai-list{display:grid;gap:6px}
+.ai-item{display:grid;text-align:left;gap:2px;padding:9px 11px;border:1px solid #e0e5ef;border-radius:10px;background:transparent;color:var(--text,#1a1a2e);font:600 .8rem 'DM Sans',sans-serif;cursor:pointer}
+.ai-item small,.ai-course small{font-weight:400;color:var(--mid,#6b6b88);font-size:.72rem;display:block}
+.ai-course{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #e8ecf3;border-radius:10px;font-size:.82rem}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ai-head h4,.ai-head h5{margin:3px 0 0;font-size:1rem;text-transform:none;letter-spacing:0}
+.ai-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:.8rem;line-height:1.5}
+.ai-cols ul,.ai-warn ul,.ai-card details ul{margin:0;padding-left:18px}
+.ai-table-wrap{overflow-x:auto}
+.ai-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.ai-table th{text-align:left;font-weight:700;color:var(--mid,#4a4a6a);border-bottom:1px solid #e0e5ef;padding:7px 6px}
+.ai-table td{border-bottom:1px solid #eef1f6;padding:7px 6px;vertical-align:top}
+.ai-table td small{display:block;color:var(--mid,#6b6b88)}
+.ai-table select{min-width:180px}
+.ai-total td{font-weight:700}
+.ai-warn{background:#fff7e0;border:1px solid #ecd28a;color:#5c4700;border-radius:12px;padding:10px 12px;font-size:.78rem;line-height:1.5}
+.ai-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ai-span{grid-column:1/-1}
+.ai-profile{display:grid;gap:12px;border-top:1px solid #e8ecf3;padding-top:12px}
+.ai-verdict{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-radius:12px;padding:12px 14px;font-size:.85rem}
+.ai-verdict.ok,.ai-badge.ok{background:#e6f4ea;color:#1d5b2c}
+.ai-verdict.warn,.ai-badge.warn{background:#fff4d6;color:#6b5200}
+.ai-verdict.no,.ai-badge.no{background:#fde8e6;color:#8a2219}
+.ai-badge{font-size:.7rem;font-weight:700;border-radius:20px;padding:5px 10px;white-space:nowrap}
+.ai-rows{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.ai-rows li{display:flex;gap:10px;font-size:.8rem;line-height:1.45}
+.ai-rows li>span{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#eef1f6}
+.ai-rows li.yes>span{background:#e6f4ea;color:#1d5b2c}.ai-rows li.no>span{background:#fde8e6;color:#8a2219}
+.ai-rows p{margin:2px 0 0;color:var(--mid,#5b5b78)}
+.ai-grant{font-size:.82rem;font-weight:600}
+.ai-bar{display:block;position:relative;height:18px;min-width:90px;border-radius:9px;background:#eef1f6;overflow:hidden}
+.ai-bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:linear-gradient(90deg,#c9a227,#2c8a4b)}
+.ai-bar b{position:relative;font-size:.7rem;padding-left:7px;line-height:18px;color:#13203f}
+.ai-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ai-actions select{width:auto;max-width:100%}
+.ai-details summary{cursor:pointer;font-size:.8rem;font-weight:600;color:#2c4489}
+.ai-details form{display:grid;gap:10px;margin-top:10px}
+.ola-draft{border:1px solid #e0e5ef;border-radius:14px;padding:14px;display:grid;gap:10px}
+.ai-dialog{border:0;border-radius:18px;padding:22px;width:min(640px,92vw);background:var(--surface,#fff);color:var(--text,#1a1a2e)}
+.ai-dialog::backdrop{background:rgba(10,16,40,.45)}
+.ai-dialog form{display:grid;gap:12px}
+.ai-dialog label{display:grid;gap:5px;font-size:.75rem;font-weight:600}
+@media (max-width:820px){.ai-grid,.ai-grid.ola-two{grid-template-columns:1fr}.ai-hero{padding:18px}}
+html[data-theme=dark] .ai-card,html[data-theme=dark] .ola-draft,html[data-theme=dark] .ai-course{border-color:#33405f}
+html[data-theme=dark] .ai-warn{background:#3a3216;color:#f4e4af;border-color:#6b5a22}
+.ai-card label.ai-check{display:flex;gap:8px;align-items:flex-start;font-weight:500;line-height:1.4}
+.ai-card label.ai-check input{width:auto;margin-top:2px}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it"><head>
+<script src="demo-cloud.js"></script>
+<!-- SCHENGLY_TAILSCALE_HTTPS_V2 --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schengly · Registrazione UdA</title><link rel="stylesheet" href="accesso-uda.css"><script src="accesso-uda.js" defer></script></head>
+<body><header><a href="registrazione.html">← Torna alla registrazione</a>
+<h1>Schengly · Accesso UdA</h1><p>Modulo di registrazione collegato al Cloud locale.</p></header>
+<main><section><div class="alert" id="modeHelp"><strong>Solo test.</strong> Per iniziare verifica il collegamento. Non usare dati degli studenti.</div>
+<h2 style="margin-top:18px">1 · Collega il Cloud</h2><p>Avvia <strong>AVVIA_CLOUD.command</strong> sul Mac e lascia aperto il Terminale.</p>
+<label for="server">Indirizzo backend locale</label><input id="server" value="http://127.0.0.1:8787" autocomplete="off" spellcheck="false" autocapitalize="off">
+<small>Sul dispositivo reale, attiva Tailscale e utilizza il Cloud Demo privato via HTTPS. Nel simulatore sul Mac puoi usare http://127.0.0.1:8787. Non usare dati reali.</small>
+<button class="secondary" id="check">Verifica collegamento</button></section>
+<section><h2>2 · Inserisci l'email</h2>
+<label for="email" id="emailLabel">Email universitaria</label><input id="email" type="email" value="prova@studenti.unich.it" autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="course">Corso di laurea (pilot Economia)</label><select id="course"><option>Economia e Management</option><option>Altro corso — dimostrazione</option></select>
+<button id="send">Genera codice di prova</button></section>
+<section id="verifyPane"><h2>3 · Verifica il codice</h2><p id="verifyIntro">Leggi il codice mostrato nel Terminale del Mac.</p>
+<label for="code">Codice</label><input id="code" inputmode="numeric" type="text" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+<button id="verify">Verifica account</button></section>
+<section id="successPane"><h2>Email verificata ✓</h2><p>Indirizzo: <strong id="verifiedEmail"></strong></p>
+<p>Sessione verificata: puoi entrare nella dashboard <strong>dimostrativa</strong>. Questo collegamento non protegge ancora i dati o le pagine lato server.</p>
+<button id="restart" class="secondary">Fai una nuova prova</button><a href="dashboard_studente.html">Apri la dashboard dimostrativa →</a></section>
+<section><div id="status" role="status" aria-live="polite" hidden></div><p class="tiny">Nessun collegamento ufficiale con i sistemi dell'ateneo. Invia email solo a caselle autorizzate. Questa prova non è una soluzione pronta per dati di studenti reali.</p></section>
+</main></body></html>

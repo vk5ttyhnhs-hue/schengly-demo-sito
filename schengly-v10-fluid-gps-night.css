@@ -1,0 +1,140 @@
+/* SCHENGLY_V10_FLUID_GPS_NIGHT - visual and location permissions only. */
+html[data-theme="night"] body.smw3 .hero-logo::before,
+html[data-theme="night"] body.smv2 .smv2-top-brand::before {
+  display:none!important;content:none!important;
+  background:none!important;box-shadow:none!important;
+  opacity:0!important;filter:none!important;animation:none!important;
+}
+html[data-theme="night"] body.smw3 .hero-brand,
+html[data-theme="night"] body.smv2 .smv2-top-brand img,
+html[data-theme="night"] body.smw3 .nav-logo img,
+html[data-theme="night"] body.smw3 .footer-brand-img {
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.54))
+         drop-shadow(0 0 7px rgba(218,235,255,.60))!important;
+  background:transparent!important;
+  transition:filter .28s ease!important;
+}
+.sv10-liquid-layer{position:fixed;inset:0;z-index:2147483001;pointer-events:none;overflow:hidden;background:transparent}
+.sv10-liquid-layer canvas{display:block;width:100%;height:100%}
+/* GPS: all interactive state stays inside the existing city section. */
+body.smv2 .sv10-location-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;
+ padding:9px 13px;border:1px solid var(--sv5-line,#d9e0e5);border-radius:13px;
+ color:var(--sv5-title,#17344c);background:var(--sv5-paper,#fffcf8);font-size:12px;font-weight:700;
+ cursor:pointer;white-space:nowrap;transition:transform .2s ease,background .2s ease}
+body.smv2 .sv10-location-btn:active{transform:scale(.975)}
+body.smv2 .sv10-location-btn:disabled{opacity:.6;cursor:wait}
+body.smv2 .sv10-location-btn:focus-visible{outline:3px solid var(--v8-ring,#bb9a59);outline-offset:2px}
+body.smv2 .sv10-location-msg{flex:1 1 100%;line-height:1.55;font-size:12px;color:var(--sv5-copy,#657585);margin:6px 0 0}
+body.smv2 .sv10-location-msg[data-kind="success"]{color:var(--sv5-title,#17344c);font-weight:650}
+body.smv2 .sv10-location-msg[data-kind="error"]{color:var(--sv5-title,#17344c)}
+body.smv2 .sv10-nearby{display:flex;gap:8px;overflow:auto;padding:10px 0 3px;scrollbar-width:thin}
+body.smv2 .sv10-nearby button{flex:0 0 auto;background:var(--sv5-paper,#fffaf5);
+ color:var(--sv5-title,#17344c);border:1px solid var(--sv5-line,#e0d9d1);
+ border-radius:99px;padding:8px 12px;font-size:12px;cursor:pointer}
+body.smv2 .sv10-nearby button[aria-pressed="true"]{background:var(--v8-primary,#17344c);color:var(--v8-on,#fff)}
+html[data-theme="night"] body.smv2 .sv10-location-btn,
+html[data-theme="night"] body.smv2 .sv10-nearby button:not([aria-pressed="true"]){background:#f8fbff;color:#122d45;border-color:#f8fbff}
+@media(max-width:540px){body.smv2 .schw9-city-head{align-items:start}body.smv2 .sv10-location-btn{width:100%;order:3}}
+@media(prefers-reduced-motion:reduce){.sv10-liquid-layer{transition:none!important}}
+
+/* V12: prevent the destination from flashing before its first liquid frame. */
+html.sv12-arrival-pending body::after{
+ content:"";position:fixed;inset:0;z-index:2147483000;
+ background:#f5ede2;pointer-events:auto;
+}
+html[data-theme="night"].sv12-arrival-pending body::after{background:#162f48}
+.sv10-liquid-layer{pointer-events:auto;touch-action:none;contain:strict}
+@media(prefers-reduced-motion:reduce){html.sv12-arrival-pending body::after{display:none}}
+
+
+/* V13: Backdrop-refraction + moving caustics, composed with the Canvas membrane. */
+.sv13-glass-stage{isolation:isolate;overflow:hidden;will-change:opacity;pointer-events:auto;background:transparent}
+.sv13-refract{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:inset(0 100% 0 0);
+ background:linear-gradient(111deg,rgba(255,255,255,.02) 8%,rgba(223,240,255,.17) 42%,rgba(255,243,217,.17) 58%,rgba(255,255,255,.03) 83%);
+ -webkit-backdrop-filter:blur(7px) saturate(1.32) contrast(1.05) brightness(1.05);
+ backdrop-filter:blur(7px) saturate(1.32) contrast(1.05) brightness(1.05);
+}
+.sv13-refract-b{z-index:2;opacity:.85;
+ background:linear-gradient(75deg,rgba(118,181,236,.04),rgba(240,247,255,.32) 47%,rgba(238,193,131,.14) 66%,transparent);
+ -webkit-backdrop-filter:blur(3px) saturate(1.6) brightness(1.16);
+ backdrop-filter:blur(3px) saturate(1.6) brightness(1.16);
+}
+.sv13-canvas{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sv13-refract{display:none!important}}
+
+/* V14: moving cinematic light and edge falloff. Visual-only, no media files. */
+.sv14-flare{position:absolute;inset:-20%;z-index:5;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse 46% 34% at var(--sv14-sweep,50%) 48%,
+ rgba(255,255,248,.70) 0%,rgba(198,231,255,.32) 18%,
+ rgba(236,186,117,.15) 37%,transparent 72%);
+ mix-blend-mode:screen;will-change:transform,opacity;}
+html[data-theme="night"] .sv14-flare{
+ background:radial-gradient(ellipse 42% 31% at var(--sv14-sweep,50%) 47%,
+ rgba(218,245,255,.65) 0%,rgba(118,197,255,.31) 19%,
+ rgba(255,215,168,.13) 43%,transparent 73%);
+}
+.sv14-vignette{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;
+ background:radial-gradient(ellipse 70% 75% at 50% 48%,transparent 45%,
+ rgba(8,22,39,.42) 100%);will-change:opacity;}
+@media(prefers-reduced-motion:reduce){
+ .sv14-flare,.sv14-vignette{display:none!important}
+}
+
+/* V15 · Luminous Liquid Portal. No center cards, labels, icons or logo alterations. */
+.sv15-portal{isolation:isolate;contain:layout style paint;}
+.sv15-portal .sv15-flare{inset:-18%;z-index:4;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 38% 38% at var(--sv15-x,50%) var(--sv15-y,50%),
+ rgba(255,255,250,.72),rgba(165,212,255,.26) 25%,rgba(231,183,111,.13) 45%,transparent 74%)}
+html[data-theme="night"] .sv15-portal .sv15-flare{
+ background:radial-gradient(ellipse 38% 38% at var(--sv15-x,50%) var(--sv15-y,50%),
+ rgba(229,250,255,.68),rgba(112,189,255,.32) 26%,rgba(247,199,145,.13) 48%,transparent 74%)}
+.sv15-portal .sv13-refract-a{-webkit-backdrop-filter:blur(9px) saturate(1.4) brightness(1.08);backdrop-filter:blur(9px) saturate(1.4) brightness(1.08)}
+.sv15-portal .sv13-refract-b{-webkit-backdrop-filter:blur(4px) saturate(1.6) brightness(1.14);backdrop-filter:blur(4px) saturate(1.6) brightness(1.14)}
+@media(prefers-reduced-motion:reduce){.sv15-portal{display:none!important}}
+
+
+/* V17 · D / Incrocio Prismatico.
+   Captures of the ACTUAL old and new documents form one continuous wipe.
+   No blank cover, overlay iframe, animated blur, circle or central card. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),::view-transition-new(root){
+ animation-duration:0s;mix-blend-mode:normal;
+}
+html.sv17-arrival::view-transition-old(root){
+ z-index:1;animation:sv17-d-exit .86s linear both;
+ filter:drop-shadow(3px 0 5px rgba(178,220,255,.55));
+}
+html.sv17-arrival::view-transition-new(root){
+ z-index:2;animation:sv17-d-cross .86s linear both;
+ filter:drop-shadow(-4px 0 6px rgba(165,219,255,.70))
+        drop-shadow(-1px 0 3px rgba(245,209,161,.80));
+}
+html[data-theme="night"].sv17-arrival::view-transition-old(root){
+ filter:drop-shadow(3px 0 6px rgba(160,226,255,.65));
+}
+html[data-theme="night"].sv17-arrival::view-transition-new(root){
+ filter:drop-shadow(-4px 0 8px rgba(170,229,255,.78))
+        drop-shadow(-2px 0 4px rgba(245,211,171,.69));
+}
+/* The two changing outlines cross, as in the approved D reference.
+   Slightly curved five-point silhouettes, no rigid 34vmax rotating bars. */
+@keyframes sv17-d-cross{
+ 0%,26%{clip-path:polygon(140% 0%,100% 0%,100% 100%,140% 100%,130% 80%,125% 50%,124% 20%)}
+ 42%{clip-path:polygon(72% 0%,100% 0%,100% 100%,94% 100%,77% 80%,58% 50%,66% 20%)}
+ 55%{clip-path:polygon(39% 0%,100% 0%,100% 100%,62% 100%,45% 80%,24% 50%,29% 20%)}
+ 70%{clip-path:polygon(-20% 0%,100% 0%,100% 100%,-5% 100%,-13% 80%,-25% 50%,-26% 20%)}
+ 100%{clip-path:polygon(-40% 0%,100% 0%,100% 100%,-40% 100%,-40% 80%,-40% 50%,-40% 20%)}
+}
+@keyframes sv17-d-exit{
+ 0%,26%{clip-path:polygon(0% 0%,100% 0%,100% 20%,100% 50%,100% 80%,100% 100%,0% 100%)}
+ 42%{clip-path:polygon(0% 0%,84% 0%,81% 20%,75% 50%,96% 80%,100% 100%,0% 100%)}
+ 55%{clip-path:polygon(0% 0%,46% 0%,51% 20%,44% 50%,58% 80%,63% 100%,0% 100%)}
+ 70%{clip-path:polygon(0% 0%,-12% 0%,-12% 20%,-16% 50%,-4% 80%,8% 100%,0% 100%)}
+ 100%{clip-path:polygon(0% 0%,-40% 0%,-40% 20%,-40% 50%,-40% 80%,-40% 100%,0% 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ html.sv17-arrival::view-transition-old(root),
+ html.sv17-arrival::view-transition-new(root){
+  animation-duration:0s!important;filter:none!important;
+ }
+}

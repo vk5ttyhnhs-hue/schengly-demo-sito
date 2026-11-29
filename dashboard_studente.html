@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<script src="demo-cloud.js"></script>
+<script data-sv12-arrival-bootstrap>
+try{
+ const s=JSON.parse(sessionStorage.getItem('schengly_v10_liquid_entry')||'null');
+ if(s&&Date.now()-s.time<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.documentElement.classList.add('sv17-arrival');
+}catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schengly — Dashboard Studente</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2456;--navy-mid:#243070;--navy-deep:#0f1635;
+  --gold:#c9a84c;--gold-light:#e2c87a;
+  --cream:#f5f0e8;--white:#fff;
+  --text:#1a1a2e;--mid:#4a4a6a;--light:#8888aa;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+  --bg:#f0f2f8;--sidebar:245px;
+  --teal:#1a7a6a;--purple:#6b2d8b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--navy-deep);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto;}
+.sb-logo{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;}
+.sb-logo a{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none;}
+.sb-user{padding:12px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sb-av{width:32px;height:32px;border-radius:50%;background:var(--navy-mid);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;position:relative;}
+.sb-vbadge{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--navy-deep);font-size:.45rem;display:flex;align-items:center;justify-content:center;color:#fff;}
+.sb-uname{font-size:.82rem;font-weight:600;color:#fff;}
+.sb-urole{font-size:.68rem;color:rgba(255,255,255,.35);}
+.sb-nav{flex:1;padding:8px 0;}
+.sb-sec{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:10px 14px 4px;}
+.sb-link{display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:.82rem;color:rgba(255,255,255,.46);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .2s;}
+.sb-link:hover{background:rgba(255,255,255,.05);color:#fff;}
+.sb-link.active{background:rgba(201,168,76,.13);color:var(--gold);border-right:3px solid var(--gold);}
+.sb-link .ico{font-size:.9rem;width:17px;text-align:center;}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;padding:1px 6px;border-radius:50px;}
+.sb-badge.gold{background:var(--gold);color:var(--navy-deep);animation:none;}
+.sb-geo{padding:10px 14px;border-top:1px solid rgba(255,255,255,.07);font-size:.72rem;color:rgba(255,255,255,.28);display:flex;align-items:center;gap:5px;}
+.gdot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s ease infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+/* channel items */
+.ch-item{display:flex;align-items:center;gap:7px;padding:7px 14px;font-size:.8rem;color:rgba(255,255,255,.4);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .2s;}
+.ch-item:hover{background:rgba(255,255,255,.05);color:#fff;}
+.ch-item.active{background:rgba(255,255,255,.08);color:#fff;}
+.ch-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ch-unread{font-size:.6rem;font-weight:700;background:rgba(255,255,255,.14);padding:1px 5px;border-radius:50px;color:#fff;margin-left:auto;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+.topbar{background:var(--surface,#fff);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eaf0;flex-shrink:0;z-index:50;}
+.tb-left{display:flex;align-items:center;gap:12px;}
+.tb-title{font-size:.93rem;font-weight:600;color:var(--heading,var(--navy));}
+.tb-right{display:flex;align-items:center;gap:10px;}
+.tb-btn{padding:7px 16px;border-radius:50px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.tb-btn.p{background:var(--navy);color:#fff;}
+.tb-btn.s{background:#f0f2f8;color:var(--heading,var(--navy));}
+/* Notif */
+.nwrap{position:relative;}
+.nbtn{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:4px;position:relative;}
+.ncount{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:.58rem;font-weight:700;padding:1px 4px;border-radius:50px;min-width:14px;text-align:center;}
+.npanel{position:absolute;top:calc(100% + 10px);right:0;width:310px;background:var(--surface,#fff);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.14);border:1px solid #eee;z-index:300;display:none;}
+.npanel.open{display:block;animation:drop .2s ease;}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.nhead{padding:12px 14px;border-bottom:1px solid #f0f0f8;display:flex;align-items:center;justify-content:space-between;}
+.nhead h4{font-size:.85rem;font-weight:600;color:var(--heading,var(--navy));}
+.nmark{font-size:.72rem;color:var(--navy-mid);cursor:pointer;}
+.nlist{max-height:280px;overflow-y:auto;}
+.nitem{display:flex;gap:9px;padding:10px 14px;border-bottom:1px solid #f8f8fc;cursor:pointer;transition:background .15s;}
+.nitem:hover{background:#fafbff;}
+.nitem.unread{background:#f5f7ff;}
+.nav_{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;position:relative;}
+.nico{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--surface,#fff);display:flex;align-items:center;justify-content:center;font-size:.48rem;border:1.5px solid #fff;}
+.ntxt{font-size:.78rem;color:var(--text);line-height:1.4;}
+.ntxt strong{color:var(--heading,var(--navy));}
+.ntime{font-size:.68rem;color:var(--light);margin-top:1px;}
+.ndot{width:7px;height:7px;border-radius:50%;background:var(--navy);flex-shrink:0;margin-top:5px;}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:24px 28px;}
+.content::-webkit-scrollbar{width:5px;}
+.content::-webkit-scrollbar-thumb{background:#e0e0ee;border-radius:3px;}
+
+/* ── PANELS ── */
+.panel{display:none;}
+.panel.active{display:block;animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── COMMON COMPONENTS ── */
+.banner{border-radius:18px;padding:24px 28px;color:#fff;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.banner h2{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:3px;}
+.banner p{font-size:.84rem;opacity:.65;max-width:400px;}
+.banner-btn{background:var(--gold);color:var(--navy-deep);padding:9px 20px;border-radius:50px;font-size:.82rem;font-weight:700;border:none;cursor:pointer;}
+.cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px;}
+.stat-card{background:var(--surface,#fff);border-radius:14px;padding:18px 20px;border:1px solid #eef0f8;}
+.stat-card .ico{font-size:1.5rem;margin-bottom:8px;}
+.stat-card .val{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--heading,var(--navy));}
+.stat-card .lbl{font-size:.75rem;color:var(--light);margin-top:1px;}
+.stat-card .sub{font-size:.72rem;margin-top:4px;font-weight:500;}
+.sub-up{color:var(--green);}
+.sub-warn{color:var(--amber);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.col-card{background:var(--surface,#fff);border-radius:14px;padding:20px;border:1px solid #eef0f8;}
+.col-card h4{font-size:.88rem;font-weight:600;color:var(--heading,var(--navy));margin-bottom:14px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--heading,var(--navy));margin-bottom:5px;}
+.sec-sub{font-size:.84rem;color:var(--light);margin-bottom:20px;}
+/* progress track */
+.prog-section{background:var(--surface,#fff);border-radius:14px;padding:20px;border:1px solid #eef0f8;margin-bottom:20px;}
+.prog-section h3{font-size:.9rem;font-weight:600;color:var(--heading,var(--navy));margin-bottom:18px;}
+.prog-track{display:flex;position:relative;}
+.prog-track::before{content:'';position:absolute;top:16px;left:0;right:0;height:2px;background:#eef0f8;z-index:0;}
+.prog-step{flex:1;text-align:center;position:relative;z-index:1;}
+.prog-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;margin:0 auto 7px;border:2px solid #eef0f8;background:var(--surface,#fff);}
+.prog-circle.done{background:var(--green);border-color:var(--green);color:#fff;}
+.prog-circle.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.prog-circle.todo{color:var(--light);}
+.prog-lbl{font-size:.68rem;color:var(--mid);}
+/* guide items */
+.guide-item{display:flex;gap:10px;padding:10px;border-radius:10px;cursor:pointer;transition:background .2s;border:1px solid transparent;margin-bottom:6px;}
+.guide-item:hover{background:#f0f4ff;border-color:#d8e0ff;}
+.g-ico{width:34px;height:34px;border-radius:9px;background:#f0f4ff;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.g-title{font-size:.83rem;font-weight:600;color:var(--heading,var(--navy));}
+.g-desc{font-size:.72rem;color:var(--light);margin-top:1px;}
+.g-pill{display:inline-block;font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:50px;margin-top:3px;}
+.pill-free{background:#ecfdf5;color:#15803d;}
+.pill-new{background:#eff6ff;color:#1d4ed8;}
+/* match card */
+.match-row{display:flex;align-items:center;gap:12px;padding:11px;background:var(--surface,#fff);border-radius:11px;border:1px solid #eef0f8;margin-bottom:9px;cursor:pointer;transition:all .2s;}
+.match-row:hover{box-shadow:0 4px 14px rgba(26,36,86,.08);}
+.match-flag{font-size:1.5rem;}
+.match-info{flex:1;}
+.match-uni{font-size:.85rem;font-weight:600;color:var(--heading,var(--navy));}
+.match-city{font-size:.72rem;color:var(--light);}
+.match-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.mtag{font-size:.66rem;padding:2px 7px;border-radius:50px;background:#f3f4f8;color:var(--mid);}
+.match-pct{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;}
+.pct-h{color:var(--green);}
+.pct-m{color:var(--amber);}
+.pct-l{color:var(--red);}
+/* bando card */
+.bando-card{background:var(--surface,#fff);border-radius:14px;padding:20px;border:1px solid #eef0f8;margin-bottom:14px;}
+.bando-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.bando-uni{font-size:.95rem;font-weight:600;color:var(--heading,var(--navy));}
+.bando-sub2{font-size:.75rem;color:var(--light);margin-top:2px;}
+.b-status{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:50px;white-space:nowrap;}
+.s-open{background:#ecfdf5;color:#15803d;}
+.s-warn{background:#fff7ed;color:#c2410c;}
+.bando-details{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px;}
+.bando-detail{font-size:.78rem;color:var(--mid);}
+.bando-detail strong{color:var(--heading,var(--navy));display:block;margin-bottom:1px;}
+.ai-extract{background:#f8f9ff;border:1px solid #e0e8ff;border-radius:10px;padding:12px;margin-bottom:12px;}
+.ai-label{font-size:.68rem;font-weight:700;color:var(--navy-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;}
+.extract-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.echip{background:var(--surface,#fff);border:1px solid #e0e8ff;border-radius:7px;padding:4px 10px;font-size:.75rem;color:var(--heading,var(--navy));}
+.echip strong{color:var(--gold);}
+.bando-acts{display:flex;gap:8px;flex-wrap:wrap;}
+.bact{padding:8px 16px;border-radius:50px;font-size:.8rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;}
+.bact.p{background:var(--navy);color:#fff;}
+.bact.s{background:#f0f2f8;color:var(--heading,var(--navy));}
+/* housing */
+.housing-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.htab{padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:500;border:1.5px solid #e0e0ee;background:var(--surface,#fff);color:var(--mid);cursor:pointer;transition:all .2s;}
+.htab.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.housing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.hcard{background:var(--surface,#fff);border-radius:14px;overflow:hidden;border:1px solid #eef0f8;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.hcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,36,86,.09);}
+.hcard-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;position:relative;}
+.hbadge{position:absolute;top:8px;left:8px;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:50px;}
+.hbadge-uni{background:var(--navy);color:#fff;}
+.hbadge-priv{background:var(--white);color:var(--heading,var(--navy));border:1px solid #e0e0ee;}
+.hbadge-agency{background:var(--gold);color:var(--navy-deep);}
+.havail{position:absolute;top:8px;right:8px;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:50px;}
+.ha-ok{background:#ecfdf5;color:#15803d;}
+.ha-few{background:#fff7ed;color:#92400e;}
+.ha-full{background:#fef2f2;color:#991b1b;}
+.hcard-body{padding:14px;}
+.hcard-title{font-size:.88rem;font-weight:600;color:var(--heading,var(--navy));margin-bottom:2px;}
+.hcard-loc{font-size:.72rem;color:var(--light);margin-bottom:9px;}
+.hcard-details{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:9px;}
+.hdetail{font-size:.72rem;color:var(--mid);}
+.hdetail strong{color:var(--heading,var(--navy));display:block;}
+.hcard-price{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--heading,var(--navy));}
+.hcard-price span{font-size:.7rem;font-weight:400;color:var(--light);}
+.hcard-footer{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid #f3f4f8;}
+.htags{display:flex;gap:4px;flex-wrap:wrap;}
+.htag{font-size:.65rem;padding:2px 6px;border-radius:50px;background:#f3f4f8;color:var(--mid);}
+.hcta{padding:6px 13px;border-radius:50px;background:var(--navy);color:#fff;font-size:.76rem;font-weight:600;border:none;cursor:pointer;}
+.pbanner{background:linear-gradient(135deg,var(--teal),#22a08a);border-radius:12px;padding:16px 20px;color:#fff;margin:16px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.pbanner h4{font-size:.9rem;font-weight:600;margin-bottom:2px;}
+.pbanner p{font-size:.76rem;opacity:.75;}
+.pbtn{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 14px;border-radius:50px;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap;}
+/* community feed */
+.community-layout{display:grid;grid-template-columns:1fr 280px;gap:0;height:calc(100vh - 53px - 48px);margin:-24px -28px;overflow:hidden;}
+.feed-col{display:flex;flex-direction:column;border-right:1px solid #e8eaf0;overflow:hidden;}
+.feed-tabs{display:flex;background:var(--surface,#fff);border-bottom:1px solid #e8eaf0;flex-shrink:0;overflow-x:auto;}
+.ftab{padding:10px 13px;font-size:.78rem;font-weight:500;color:var(--light);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.ftab.active{color:var(--heading,var(--navy));border-bottom-color:var(--navy);font-weight:600;}
+.feed-body{flex:1;overflow-y:auto;padding:14px;}
+.compose{background:var(--surface,#fff);border-radius:12px;border:1px solid #e8eaf0;padding:12px;margin-bottom:11px;}
+.c-top{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;}
+.c-av{width:30px;height:30px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;flex-shrink:0;}
+.c-ta{flex:1;border:1.5px solid #e8eaf0;border-radius:9px;padding:8px 11px;font-size:.82rem;font-family:'DM Sans',sans-serif;resize:none;outline:none;transition:border-color .2s;}
+.c-ta:focus{border-color:var(--navy);}
+.c-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;}
+.c-cats{display:flex;gap:4px;flex-wrap:wrap;}
+.c-cat{padding:3px 9px;border-radius:50px;font-size:.68rem;font-weight:500;border:1.5px solid #e8eaf0;color:var(--mid);cursor:pointer;transition:all .2s;background:var(--surface,#fff);}
+.c-cat.sel{background:var(--navy);color:#fff;border-color:var(--navy);}
+.post-btn{padding:7px 16px;border-radius:50px;background:var(--navy);color:#fff;font-size:.78rem;font-weight:600;border:none;cursor:pointer;}
+.post{background:var(--surface,#fff);border-radius:12px;border:1px solid #e8eaf0;padding:13px;margin-bottom:9px;transition:box-shadow .2s;}
+.post:hover{box-shadow:0 3px 12px rgba(26,36,86,.07);}
+.p-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.p-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;cursor:pointer;position:relative;}
+.p-vcheck{position:absolute;bottom:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:var(--green);border:1.5px solid #fff;font-size:.42rem;display:flex;align-items:center;justify-content:center;color:#fff;}
+.p-name{font-size:.82rem;font-weight:600;color:var(--text);cursor:pointer;}
+.p-name:hover{color:var(--heading,var(--navy));}
+.p-meta{font-size:.68rem;color:var(--light);margin-top:1px;}
+.p-cat{margin-left:auto;font-size:.65rem;font-weight:600;padding:2px 7px;border-radius:50px;}
+.p-body{font-size:.82rem;color:var(--mid);line-height:1.65;margin-bottom:9px;}
+.p-foot{display:flex;align-items:center;gap:12px;padding-top:8px;border-top:1px solid #f3f4f8;}
+.p-act{font-size:.74rem;color:var(--light);cursor:pointer;display:flex;align-items:center;gap:3px;transition:color .2s;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.p-act:hover{color:var(--heading,var(--navy));}
+.p-act.liked{color:var(--red);}
+.p-loc{margin-left:auto;font-size:.68rem;color:var(--light);}
+.cprev{background:#f8f9ff;border-radius:7px;padding:6px 9px;margin-top:6px;font-size:.75rem;color:var(--mid);}
+.cprev strong{color:var(--heading,var(--navy));cursor:pointer;}
+/* cat colors */
+.cat-alloggio{background:#eef0ff;color:#3730a3;}
+.cat-tips{background:#ecfdf5;color:#065f46;}
+.cat-eventi{background:#fff7ed;color:#c2410c;}
+.cat-cerco{background:#fef3c7;color:#92400e;}
+.cat-esami{background:#f0fdf4;color:#15803d;}
+.cat-varie{background:#f8f9ff;color:#6b7280;}
+/* chat */
+.chat-col{display:flex;flex-direction:column;overflow:hidden;background:var(--surface,#fff);}
+.o-strip{padding:7px 11px;border-bottom:1px solid #f0f0f8;display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0;}
+.o-pill{display:flex;align-items:center;gap:3px;background:#f0f2f8;border-radius:50px;padding:2px 7px;font-size:.65rem;color:var(--mid);cursor:pointer;transition:background .2s;}
+.o-pill:hover{background:#e0e4f8;}
+.o-pill .gdot{width:5px;height:5px;}
+.ch-tabs{display:flex;border-bottom:1px solid #f0f0f8;overflow-x:auto;flex-shrink:0;}
+.chtab{padding:8px 9px;font-size:.68rem;font-weight:600;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--light);flex-shrink:0;}
+.chtab.active{border-bottom-color:var(--navy);color:var(--heading,var(--navy));}
+.chat-msgs{flex:1;overflow-y:auto;padding:9px 10px;display:flex;flex-direction:column;gap:6px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:#e0e0ee;border-radius:2px;}
+.cmsg{display:flex;gap:5px;align-items:flex-end;}
+.cmsg.me{flex-direction:row-reverse;}
+.cm-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:#fff;flex-shrink:0;cursor:pointer;}
+.cm-wrap{max-width:80%;}
+.cm-name{font-size:.6rem;color:var(--light);margin-bottom:1px;padding:0 3px;}
+.cmsg.me .cm-name{text-align:right;}
+.cm-bub{padding:6px 9px;border-radius:10px;font-size:.76rem;line-height:1.5;}
+.cmsg:not(.me) .cm-bub{background:#f3f4f8;color:var(--text);border-bottom-left-radius:2px;}
+.cmsg.me .cm-bub{background:var(--navy);color:#fff;border-bottom-right-radius:2px;}
+.cm-time{font-size:.58rem;color:var(--light);padding:0 3px;margin-top:1px;}
+.cmsg.me .cm-time{text-align:right;}
+.typing-row{display:flex;gap:4px;align-items:center;padding:4px 7px;}
+.t-dots{display:flex;gap:3px;}
+.t-dots span{width:4px;height:4px;border-radius:50%;background:var(--light);animation:bounce .9s ease infinite;}
+.t-dots span:nth-child(2){animation-delay:.15s;}
+.t-dots span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.t-who{font-size:.68rem;color:var(--light);}
+.chat-footer{border-top:1px solid #f0f0f8;padding:7px 9px;display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.chat-in{flex:1;border:1.5px solid #e8eaf0;border-radius:50px;padding:6px 12px;font-size:.8rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+.chat-in:focus{border-color:var(--navy);}
+.chat-send{width:28px;height:28px;border-radius:50%;background:var(--navy);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;}
+.chat-send:hover{background:var(--navy-mid);}
+.chat-send svg{width:11px;height:11px;fill:white;}
+/* guida modules */
+.guide-hero{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:16px;padding:28px 32px;color:#fff;margin-bottom:20px;}
+.guide-hero h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:7px;}
+.guide-hero p{font-size:.86rem;opacity:.6;max-width:460px;line-height:1.65;}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.module-card{background:var(--surface,#fff);border-radius:14px;overflow:hidden;border:1px solid #eef0f8;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.module-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,36,86,.09);}
+.mc-top{padding:18px 18px 12px;}
+.mc-ico{font-size:1.7rem;margin-bottom:9px;}
+.mc-top h3{font-size:.9rem;font-weight:600;color:var(--heading,var(--navy));margin-bottom:4px;}
+.mc-top p{font-size:.78rem;color:var(--mid);line-height:1.6;}
+.mc-bot{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f0f8;}
+.mc-lessons{font-size:.72rem;color:var(--light);}
+.mc-btn{font-size:.72rem;font-weight:600;color:var(--heading,var(--navy));background:#f0f4ff;padding:4px 12px;border-radius:50px;border:none;cursor:pointer;}
+/* lesson */
+.lesson-view{background:var(--surface,#fff);border-radius:16px;padding:28px;border:1px solid #eef0f8;}
+.l-breadcrumb{font-size:.76rem;color:var(--light);margin-bottom:18px;display:flex;align-items:center;gap:5px;}
+.l-breadcrumb span{cursor:pointer;transition:color .2s;}
+.l-breadcrumb span:hover{color:var(--heading,var(--navy));}
+.l-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--heading,var(--navy));margin-bottom:6px;}
+.l-meta{font-size:.76rem;color:var(--light);margin-bottom:22px;display:flex;gap:14px;}
+.l-body h3{font-size:1rem;font-weight:600;color:var(--heading,var(--navy));margin:20px 0 8px;}
+.l-body p{font-size:.88rem;color:var(--mid);line-height:1.8;margin-bottom:10px;}
+.l-body ul{padding-left:18px;margin-bottom:10px;}
+.l-body ul li{font-size:.88rem;color:var(--mid);line-height:1.8;margin-bottom:3px;}
+.tip-box{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;}
+.tip-box .tl{font-size:.68rem;font-weight:700;color:#92400e;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.tip-box p{font-size:.83rem;color:#78350f;line-height:1.6;margin:0;}
+.warn-box{background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:14px 18px;margin:14px 0;}
+.warn-box .wl{font-size:.68rem;font-weight:700;color:#991b1b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.warn-box p{font-size:.83rem;color:#7f1d1d;line-height:1.6;margin:0;}
+.l-nav{display:flex;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:1px solid #f0f0f8;}
+.lnbtn{padding:9px 20px;border-radius:50px;font-size:.82rem;font-weight:600;cursor:pointer;border:1.5px solid #e0e0ee;background:var(--surface,#fff);color:var(--mid);transition:all .2s;}
+.lnbtn.p{background:var(--navy);color:#fff;border-color:var(--navy);}
+/* profile panel */
+.profile-header{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:18px;padding:28px 32px;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:20px;}
+.profile-av-lg{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:#fff;background:rgba(255,255,255,.15);flex-shrink:0;}
+.profile-info h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:3px;}
+.profile-info p{font-size:.82rem;opacity:.6;}
+.vbadge{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.2);border:1px solid rgba(34,197,94,.3);padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;color:#4ade80;margin-top:6px;}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);}
+  .main{margin-left:0;}
+  .two-col{grid-template-columns:1fr;}
+  .community-layout{grid-template-columns:1fr;}
+  .chat-col{display:none;}
+}
+/* SCHENGLY_EXAMS_CLOUD_UI_V1 */
+.sce-wrap{display:grid;gap:18px;max-width:1120px;margin:0 auto 38px}
+.sce-hero{background:linear-gradient(115deg,#17224c,#273b7b);color:#fff;border-radius:18px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sce-hero h2{font-family:'Playfair Display',serif;font-size:1.45rem;margin:0 0 7px;color:#fff}
+.sce-hero p{font-size:.83rem;line-height:1.55;color:#d9e0f4;max-width:610px}
+.sce-hero-tag{font-size:.69rem;font-weight:700;color:#f4e4af;border:1px solid #b9a16b;border-radius:20px;padding:7px 11px;white-space:nowrap}
+.sce-message{font-size:.82rem;line-height:1.5;color:#274b67;min-height:20px;padding:0 3px}
+.sce-message[data-error="true"]{color:#a32632}
+.sce-grid{display:grid;grid-template-columns:minmax(260px,350px) minmax(0,1fr);gap:18px;align-items:start}
+.sce-card{border:1px solid #e0e5ef;border-radius:16px;padding:20px;background:var(--surface,#fff);color:var(--text,#1a1a2e);min-width:0}
+.sce-card h3{font-size:1rem;margin-bottom:7px;color:var(--heading,#1a2456)}
+.sce-card .sce-sub{color:var(--mid,#4a4a6a);font-size:.77rem;line-height:1.5;margin-bottom:18px}
+.sce-form{display:grid;gap:12px}
+.sce-form label{font-size:.78rem;font-weight:600;display:grid;gap:6px;color:var(--heading,#1a2456)}
+.sce-form input,.sce-form textarea{font:400 .84rem 'DM Sans',sans-serif;width:100%;min-width:0;padding:11px 12px;border:1px solid #cdd6e6;border-radius:10px;background:var(--surface,#fff);color:var(--text,#1a1a2e);outline-offset:2px}
+.sce-form textarea{resize:vertical;min-height:95px;line-height:1.5}
+.sce-form input:focus,.sce-form textarea:focus{outline:2px solid #c9a84c;border-color:#ac945d}
+.sce-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sce-primary,.sce-secondary,.sce-danger{font:600 .78rem 'DM Sans',sans-serif;border-radius:10px;padding:10px 13px;cursor:pointer;transition:opacity .15s}
+.sce-primary{background:#1a2456;color:#fff;border:1px solid #1a2456}
+.sce-secondary{background:transparent;color:var(--heading,#1a2456);border:1px solid #aebbd1}
+.sce-danger{background:transparent;color:#a32632;border:1px solid #d8a8af}
+.sce-primary:disabled,.sce-secondary:disabled,.sce-danger:disabled{opacity:.45;cursor:not-allowed}
+.sce-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sce-list-head h3{margin:0}
+.sce-list-head .sce-sub{margin:4px 0 0}
+.sce-exam-list{display:grid;gap:10px}
+.sce-exam{border:1px solid #e1e5ef;border-radius:12px;padding:14px;display:grid;gap:7px;background:var(--surface,#fff)}
+.sce-exam-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.sce-exam h4{font-weight:700;font-size:.9rem;line-height:1.35;color:var(--heading,#1a2456);overflow-wrap:anywhere}
+.sce-ects{font-size:.69rem;font-weight:700;color:#126349;background:#e4f5ea;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.sce-exam p{font-size:.78rem;line-height:1.5;color:var(--mid,#4a4a6a);white-space:pre-wrap;overflow-wrap:anywhere}
+.sce-exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.sce-exam-actions button{padding:7px 11px}
+.sce-empty{padding:18px;text-align:center;border:1px dashed #b9c5d9;border-radius:12px;color:var(--mid,#4a4a6a);font-size:.82rem;line-height:1.55}
+.sce-footnote{font-size:.73rem;line-height:1.55;color:var(--mid,#4a4a6a)}
+@media(max-width:790px){.sce-grid{grid-template-columns:1fr}.sce-hero{padding:21px}.sce-card{padding:17px}}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2456"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="app.css"><script src="app.js" defer></script><script src="identity.js" defer></script><script src="avatar.js" defer></script><link rel="stylesheet" href="theme.css"><script src="theme.js"></script><link rel="stylesheet" href="schengly-minimal-v2.css" data-schengly-ui="SCHENGLY_MINIMAL_UI_V2">
+<link rel="stylesheet" href="schengly-v4-liquid.css" data-sch-v4="SCHENGLY_LAYOUT_LIQUID_NAV_V4">
+<script src="schengly-v4-liquid.js" defer data-sch-v4="SCHENGLY_LAYOUT_LIQUID_NAV_V4"></script>
+<link rel="stylesheet" href="schengly-v5-theme.css" data-sch-v5="SCHENGLY_GLOBAL_APPEARANCE_V5">
+<link rel="stylesheet" href="schengly-v9-liquid-city.css" data-sch-v9="SCHENGLY_V9_LIQUID_CITY">
+<link rel="stylesheet" href="schengly-v10-fluid-gps-night.css" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT">
+<link rel="stylesheet" href="schengly-moduli-ai.css?v=2" data-schengly="SCHENGLY_MODULI_AI_V1">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="night-brand-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0 0.8683287 -0.8894101 0.6088929 0.5449025 0 0.7356147 -0.7197804 -0.3165145 1.4409778 0 0.5953171 0 0 0 1 0"/></filter></defs></svg><div class="demo-note">Versione dimostrativa · dati di esempio · nessuna registrazione o chat reale</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="sidebar-white-cap" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0.0000000 0.8683287 -0.8894101 0.6088929 0.5449025 0.0000000 0.7356147 -0.7197804 -0.3165145 1.4409778 0.0000000 0.5953171 0 0 0 1 0"/></filter></defs></svg>
+<!-- SIDEBAR -->
+<button class="mobile-menu" aria-label="Apri menu" aria-expanded="false">☰</button><div class="menu-shade"></div><aside class="sidebar">
+  <div class="sb-logo">
+    <a href="index.html" aria-label="Torna alla pagina iniziale" title="Pagina iniziale"><img class="brand-logo" src="assets/logo-symbol.png" alt="Schengly — cappello e stelle"></a>
+  </div>
+  <div class="sb-user">
+    <div class="sb-av">S</div>
+    <div><div class="sb-uname">Studente</div><div class="sb-urole">🎓 Profilo studente · demo</div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec">Panoramica</div>
+    <button class="sb-link active" onclick="showPanel('home',this)"><span class="ico">🏠</span> Home</button>
+    <button class="sb-link" onclick="showPanel('bandi',this)"><span class="ico">📄</span> Bandi Erasmus <span class="sb-badge">3</span></button>
+    <button class="sb-link" onclick="showPanel('match',this)"><span class="ico">🎯</span> I miei Match</button>
+    <div class="sb-sec">Percorso</div>
+    <button class="sb-link" onclick="showPanel('guida',this)"><span class="ico">📚</span> Guida Erasmus</button>
+    <button class="sb-link" onclick="showPanel('la',this)"><span class="ico">📝</span> Learning Agreement</button>
+    <button class="sb-link" onclick="showPanel('credits',this)"><span class="ico credit-menu-icon"><svg class="credit-document-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h6M8 16h2M12 18l2 2 4-4"/></svg></span> Riconoscimento crediti</button>
+    <button class="sb-link" onclick="showPanel('convalidhe',this)"><span class="ico">🔄</span> Convalide</button>
+    <div class="sb-sec">Community</div>
+    <button class="sb-link" onclick="showPanel('community',this)"><span class="ico">💬</span> Community <span class="sb-badge" style="animation:pulse 1.5s ease infinite">LIVE</span></button>
+    <button class="sb-link" onclick="showPanel('alloggi',this)"><span class="ico">🏠</span> Alloggi</button>
+    <button class="sb-link" onclick="showPanel('mercatino',this)"><span class="ico">🛒</span> Mercatino</button>
+    <div class="sb-sec">Canali Chat</div>
+    <button class="ch-item active" onclick="switchCh('generale',this)"><span class="ch-dot" style="background:#4f6ef7"></span><span style="flex:1"># generale</span><span class="ch-unread">3</span></button>
+    <button class="ch-item" onclick="switchCh('alloggi-ch',this)"><span class="ch-dot" style="background:#e85d9a"></span><span style="flex:1"># alloggi</span><span class="ch-unread">7</span></button>
+    <button class="ch-item" onclick="switchCh('esami',this)"><span class="ch-dot" style="background:#3db87a"></span><span style="flex:1"># esami</span></button>
+    <button class="ch-item" onclick="switchCh('eventi',this)"><span class="ch-dot" style="background:#e8a020"></span><span style="flex:1"># eventi</span><span class="ch-unread">2</span></button>
+    <button class="ch-item" onclick="switchCh('coinquilini',this)"><span class="ch-dot" style="background:#a855f7"></span><span style="flex:1"># coinquilini</span></button>
+    <div class="sb-sec">Profilo</div>
+    <button class="sb-link" onclick="showPanel('libretto',this)"><span class="ico">🎓</span> Il mio Libretto</button>
+    <button class="sb-link" onclick="showPanel('profilo',this)"><span class="ico">👤</span> Profilo</button>
+    <button class="sb-link" onclick="showPanel('privacy',this)"><span class="ico" aria-hidden="true">◇</span> Privacy e dati</button>
+  </nav>
+  <div class="sb-geo"><span class="gdot"></span>Madrid 🇪🇸 · 34 online ora</div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="tb-left"><button class="student-back" id="student-back" type="button" aria-label="Torna alla pagina precedente">← Indietro</button>
+      <div class="tb-title" id="tbtitle">La mia Home</div>
+    </div>
+    <div class="tb-right">
+      <div class="nwrap">
+        <button class="nbtn" onclick="toggleN()" id="nbtn">🔔<span class="ncount" id="nc">5</span></button>
+        <div class="npanel" id="npanel">
+          <div class="nhead"><h4>Notifiche</h4><span class="nmark" onclick="markAll()">Tutte lette</span></div>
+          <div class="nlist" id="nlist"></div>
+        </div>
+      </div>
+      <button class="tb-btn p" onclick="showPanel('community',document.querySelector(`[onclick*=community]`))">+ Pubblica</button>
+      <div class="sb-av" style="cursor:pointer" onclick="showPanel('profilo',null)">S</div>
+    </div>
+  </div>
+
+  <div class="content" id="mainContent">
+
+    <!-- HOME -->
+    <div class="panel active" id="panel-home">
+      <div class="banner" style="background:linear-gradient(135deg,var(--navy),var(--navy-mid))">
+        <div><h2>Ciao 👋</h2><p>Hai 3 bandi aperti. Completa il profilo per sbloccare i match personalizzati.</p></div>
+        <button class="banner-btn" onclick="showPanel('guida',document.querySelector('[onclick*=guida]'))">Inizia la guida →</button>
+      </div>
+      <div class="cards-row">
+        <div class="stat-card"><div class="ico">📄</div><div class="val">3</div><div class="lbl">Bandi aperti</div><div class="sub sub-warn">⚠️ Scadenza 45 giorni</div></div>
+        <div class="stat-card" id="mx-home-stat"><div class="ico">🎯</div><div class="val">0</div><div class="lbl">Sedi con requisiti in linea</div><div class="sub">Aggiungi le sedi dal tuo bando</div></div>
+        <div class="stat-card"><div class="ico">📚</div><div class="val">2/8</div><div class="lbl">Moduli completati</div><div class="sub">Continua il percorso</div></div>
+        <div class="stat-card"><div class="ico">⏰</div><div class="val">45</div><div class="lbl">Giorni alla scadenza</div><div class="sub sub-warn">⚠️ Agisci presto</div></div>
+      </div>
+      <div class="prog-section">
+        <h3>Il tuo percorso Erasmus</h3>
+        <div class="prog-track">
+          <div class="prog-step"><div class="prog-circle done">✓</div><div class="prog-lbl">Profilo</div></div>
+          <div class="prog-step"><div class="prog-circle done">✓</div><div class="prog-lbl">Libretto</div></div>
+          <div class="prog-step"><div class="prog-circle active">3</div><div class="prog-lbl">Scegli sede</div></div>
+          <div class="prog-step"><div class="prog-circle todo">4</div><div class="prog-lbl">Compila LA</div></div>
+          <div class="prog-step"><div class="prog-circle todo">5</div><div class="prog-lbl">Documenti</div></div>
+          <div class="prog-step"><div class="prog-circle todo">6</div><div class="prog-lbl">Parti ✈️</div></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="col-card">
+          <h4>📚 Prossimi moduli</h4>
+          <div class="guide-item" onclick="showLesson('cos-erasmus')"><div class="g-ico">🌍</div><div><div class="g-title">Cos'è l'Erasmus e perché farlo</div><div class="g-desc">5 min · Introduzione</div><span class="g-pill pill-free">Gratuito</span></div></div>
+          <div class="guide-item" onclick="showLesson('bando')"><div class="g-ico">📄</div><div><div class="g-title">Come leggere un bando</div><div class="g-desc">8 min · Burocrazia semplificata</div><span class="g-pill pill-new">Consigliato</span></div></div>
+          <div class="guide-item" onclick="showLesson('la-guida')"><div class="g-ico">📝</div><div><div class="g-title">Il Learning Agreement</div><div class="g-desc">10 min · Il documento più importante</div><span class="g-pill pill-free">Gratuito</span></div></div>
+        </div>
+        <div class="col-card" id="mx-home-list"><h4>🎯 Le sedi che stai valutando</h4><p>Aggiungi le sedi dal tuo bando in I miei Match.</p></div>
+      </div>
+    </div>
+
+    <!-- BANDI -->
+    <div class="panel" id="panel-bandi">
+      <div class="sec-title">Bandi Erasmus</div>
+      <div class="sec-sub">Pubblicati dalla tua università — aggiornati in tempo reale</div>
+      <div class="bando-card">
+        <div class="bando-head"><div><div class="bando-uni">Università G. D'Annunzio</div><div class="bando-sub2">Bando Erasmus+ 2025/26 — Mobilità Studio</div></div><span class="b-status s-open">● Aperto</span></div>
+        <div class="bando-details"><div class="bando-detail"><strong>Scadenza</strong>15 Feb 2025</div><div class="bando-detail"><strong>Posti</strong>47 totali</div><div class="bando-detail"><strong>Media min.</strong>24/30</div><div class="bando-detail"><strong>Durata</strong>5–10 mesi</div><div class="bando-detail"><strong>Borsa</strong>€400–600/mese</div></div>
+        <div class="ai-extract"><div class="ai-label">🤖 Estratto automaticamente dall'AI</div><div class="extract-chips"><span class="echip">Scadenza <strong>15 Feb</strong></span><span class="echip">Media <strong>24/30</strong></span><span class="echip">Lingue <strong>EN,ES,DE</strong></span><span class="echip">Posti Economia <strong>8</strong></span></div></div>
+        <div class="bando-acts"><button class="bact p" onclick="showPanel('match',null)">Vedi i miei match →</button><button class="bact s">📄 PDF</button><button class="bact s">⏰ Reminder</button></div>
+      </div>
+      <div class="bando-card">
+        <div class="bando-head"><div><div class="bando-uni">Università G. D'Annunzio</div><div class="bando-sub2">Bando Erasmus+ Traineeship 2025</div></div><span class="b-status s-warn">⚠️ In scadenza</span></div>
+        <div class="bando-details"><div class="bando-detail"><strong>Scadenza</strong>30 Gen 2025</div><div class="bando-detail"><strong>Durata</strong>2–12 mesi</div><div class="bando-detail"><strong>Borsa</strong>€500–700/mese</div></div>
+        <div class="bando-acts"><button class="bact p">Candidati →</button><button class="bact s">📄 PDF</button></div>
+      </div>
+    </div>
+
+    <!-- MATCH -->
+    <div class="panel" id="panel-match"><div class="sec-title">I miei Match</div><p class="sec-sub">Confronta le sedi e verifica i requisiti del tuo bando.</p></div>
+
+    <!-- GUIDA -->
+    <div class="panel" id="panel-guida">
+      <div id="guida-mods">
+        <div class="guide-hero"><h2>Guida Completa Erasmus & Programmi EU</h2><p>Tutto quello che devi sapere — dalla prima domanda alla partenza. Spiegato chiaramente, senza burocrazia inutile.</p></div>
+        <div class="module-grid">
+          <div class="module-card" onclick="showLesson('cos-erasmus')"><div class="mc-top"><div class="mc-ico">🌍</div><h3>Cos'è l'Erasmus e perché farlo</h3><p>I benefici reali, cosa cambia nella vita e perché il 95% lo rifarebbe.</p></div><div class="mc-bot"><span class="mc-lessons">3 lezioni · 15 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('bando')"><div class="mc-top"><div class="mc-ico">📄</div><h3>Come leggere un bando</h3><p>Sezione per sezione: cosa guardare, cosa ignorare, le trappole più comuni.</p></div><div class="mc-bot"><span class="mc-lessons">4 lezioni · 20 min</span><span class="g-pill pill-new" style="font-size:.68rem">Consigliato</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('la-guida')"><div class="mc-top"><div class="mc-ico">📝</div><h3>Il Learning Agreement</h3><p>Come compilarlo, quando modificarlo, come evitare problemi al ritorno.</p></div><div class="mc-bot"><span class="mc-lessons">5 lezioni · 25 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('borsa')"><div class="mc-top"><div class="mc-ico">💶</div><h3>La Borsa Erasmus</h3><p>Quanto ti spetta, quando arriva, come integrarla con le borse regionali.</p></div><div class="mc-bot"><span class="mc-lessons">3 lezioni · 12 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('altri-programmi')"><div class="mc-top"><div class="mc-ico">🇪🇺</div><h3>Altri Programmi EU</h3><p>Traineeship, Corpo Europeo di Solidarietà, borse Marie Curie e molto altro.</p></div><div class="mc-bot"><span class="mc-lessons">6 lezioni · 30 min</span><span class="g-pill pill-new" style="font-size:.68rem">Nuovo</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('alloggio-guida')"><div class="mc-top"><div class="mc-ico">🏠</div><h3>Trovare Alloggio all'Estero</h3><p>Residenze, stanze private, coliving. Come cercare senza truffe.</p></div><div class="mc-bot"><span class="mc-lessons">4 lezioni · 18 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
+        </div>
+      </div>
+      <div id="guida-lesson" style="display:none"><div class="lesson-view" id="lessonContent"></div></div>
+    </div>
+
+    <!-- LA -->
+    <!-- LA: Smart OLA Builder (schengly-ola.js, punto 12) -->
+    <div class="panel" id="panel-la"></div>
+
+    <div class="panel" id="panel-credits"></div>
+
+    <!-- CONVALIDHE -->
+    <div class="panel" id="panel-convalidhe">
+      <div class="sec-title">Convalide degli esami</div>
+      <div class="sec-sub">Come appariranno le convalide degli esami approvate per gli studenti di Economia</div>
+      <div class="bando-card">
+        <div class="ai-label" style="margin-bottom:12px">Esempio · dati dimostrativi</div>
+        <p class="convalide-esempio" style="margin:0 0 12px;font-size:.8rem;color:var(--mid)">Questi abbinamenti sono solo un esempio e non sono convalide reali. Le convalide vere arriveranno quando i docenti approveranno i primi Learning Agreement.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f9ff;border-radius:8px;font-size:.82rem"><span style="font-weight:500;color:var(--navy)">Microeconomia → Microeconomics BADE101</span><span style="color:var(--light)">Complutense · 2024/25</span><span style="background:#f1f1f6;color:#5a5a75;padding:2px 8px;border-radius:50px;font-size:.7rem;font-weight:700">Esempio</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f9ff;border-radius:8px;font-size:.82rem"><span style="font-weight:500;color:var(--navy)">Macroeconomia → Macroéconomie</span><span style="color:var(--light)">Paris 1 · 2023/24</span><span style="background:#f1f1f6;color:#5a5a75;padding:2px 8px;border-radius:50px;font-size:.7rem;font-weight:700">Esempio</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:#f8f9ff;border-radius:8px;font-size:.82rem"><span style="font-weight:500;color:var(--navy)">Diritto Privato → Derecho Civil I</span><span style="color:var(--light)">Sevilla · 2023/24</span><span style="background:#f1f1f6;color:#5a5a75;padding:2px 8px;border-radius:50px;font-size:.7rem;font-weight:700">Esempio</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="panel" id="panel-community">
+      <div class="community-layout">
+        <div class="feed-col">
+          <div class="feed-tabs">
+            <button class="ftab active" onclick="filterFeed('all',this)">🌍 Tutti</button>
+            <button class="ftab" onclick="filterFeed('alloggio',this)">🏠 Alloggi</button>
+            <button class="ftab" onclick="filterFeed('tips',this)">💡 Tips</button>
+            <button class="ftab" onclick="filterFeed('eventi',this)">🎉 Eventi</button>
+            <button class="ftab" onclick="filterFeed('cerco',this)">🔍 Cerco</button>
+            <button class="ftab" onclick="filterFeed('esami',this)">📚 Esami</button>
+          </div>
+          <div class="feed-body">
+            <div class="compose">
+              <div class="c-top"><div class="c-av">L</div><textarea class="c-ta" id="c-ta" placeholder="Condividi qualcosa con gli Erasmus di Madrid…" rows="2"></textarea></div>
+              <div class="c-bar"><div class="c-cats"><button class="c-cat sel" data-c="alloggio" onclick="selCat(this)">🏠</button><button class="c-cat" data-c="tips" onclick="selCat(this)">💡</button><button class="c-cat" data-c="eventi" onclick="selCat(this)">🎉</button><button class="c-cat" data-c="cerco" onclick="selCat(this)">🔍</button><button class="c-cat" data-c="esami" onclick="selCat(this)">📚</button></div><button class="post-btn" onclick="pubPost()">Pubblica →</button></div>
+            </div>
+            <div id="postsFeed"></div>
+          </div>
+        </div>
+        <div class="chat-col">
+          <div class="o-strip" id="o-strip"></div>
+          <div class="ch-tabs">
+            <button class="chtab active" onclick="switchCh('generale',null,this)"><span class="ch-dot" style="background:#4f6ef7"></span>#gen</button>
+            <button class="chtab" onclick="switchCh('alloggi-ch',null,this)"><span class="ch-dot" style="background:#e85d9a"></span>#alloggi</button>
+            <button class="chtab" onclick="switchCh('esami',null,this)"><span class="ch-dot" style="background:#3db87a"></span>#esami</button>
+            <button class="chtab" onclick="switchCh('eventi',null,this)"><span class="ch-dot" style="background:#e8a020"></span>#eventi</button>
+            <button class="chtab" onclick="switchCh('coinquilini',null,this)"><span class="ch-dot" style="background:#a855f7"></span>#coinq</button>
+          </div>
+          <div class="chat-msgs" id="chatMsgs"></div>
+          <div class="typing-row" id="typingRow" style="display:none"><div class="t-dots"><span></span><span></span><span></span></div><span class="t-who" id="typingWho">sta scrivendo…</span></div>
+          <div class="chat-footer"><input class="chat-in" id="chatIn" placeholder="Scrivi in #generale…" onkeydown="if(event.key==='Enter')sendMsg()"><button class="chat-send" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALLOGGI -->
+    <div class="panel" id="panel-alloggi">
+      <div class="sec-title">Alloggi — Madrid</div>
+      <div class="sec-sub">Residenze universitarie e privati verificati nella tua città Erasmus</div>
+      <div class="housing-tabs">
+        <button class="htab active" onclick="switchHTab(this)">Tutti</button>
+        <button class="htab" onclick="switchHTab(this)">🏛️ Residenze Uni</button>
+        <button class="htab" onclick="switchHTab(this)">🏠 Privati</button>
+        <button class="htab" onclick="switchHTab(this)">👥 Cerco coinquilino</button>
+      </div>
+      <div class="housing-grid">
+        <div class="hcard"><div class="hcard-img" style="background:#e8f0ff">🏛️<span class="hbadge hbadge-uni">Universitaria</span><span class="havail ha-ok">Disponibile</span></div><div class="hcard-body"><div class="hcard-title">Colegio Mayor San Juan</div><div class="hcard-loc">📍 Moncloa · 8 min Complutense</div><div class="hcard-details"><div class="hdetail"><strong>Tipo</strong>Singola</div><div class="hdetail"><strong>Incluso</strong>Mensa,WiFi</div><div class="hdetail"><strong>Posti</strong>4</div></div><div class="hcard-price">€380 <span>/mese tutto incluso</span></div><div class="hcard-footer"><div class="htags"><span class="htag">Mensa</span><span class="htag">WiFi</span></div><button class="hcta">Prenota →</button></div></div></div>
+        <div class="hcard"><div class="hcard-img" style="background:#fff3e0">🏠<span class="hbadge" style="background:var(--gold);color:var(--navy-deep)">Agenzia partner</span><span class="havail ha-ok">Disponibile</span></div><div class="hcard-body"><div class="hcard-title">Stanza Erasmus Malasaña</div><div class="hcard-loc">📍 Malasaña · Metro Tribunal</div><div class="hcard-details"><div class="hdetail"><strong>Tipo</strong>Singola</div><div class="hdetail"><strong>Coinquilini</strong>3 Erasmus</div><div class="hdetail"><strong>Da</strong>Feb 2025</div></div><div class="hcard-price">€420 <span>/mese tutto incluso</span></div><div class="hcard-footer"><div class="htags"><span class="htag">WiFi</span><span class="htag">Lavatrice</span></div><button class="hcta">Contatta →</button></div></div></div>
+        <div class="hcard"><div class="hcard-img" style="background:#e8fff0">🏢<span class="hbadge hbadge-priv">Privato verificato</span><span class="havail ha-ok">Disponibile</span></div><div class="hcard-body"><div class="hcard-title">Monolocale Lavapiés</div><div class="hcard-loc">📍 Lavapiés · Centro città</div><div class="hcard-details"><div class="hdetail"><strong>Tipo</strong>Monolocale</div><div class="hdetail"><strong>mq</strong>28 m²</div><div class="hdetail"><strong>Da</strong>Subito</div></div><div class="hcard-price">€650 <span>/mese</span></div><div class="hcard-footer"><div class="htags"><span class="htag">Arredato</span><span class="htag">Balcone</span></div><button class="hcta">Contatta →</button></div></div></div>
+      </div>
+      <div class="pbanner"><span style="font-size:1.6rem">🤝</span><div><h4>Sei un'agenzia immobiliare?</h4><p>Raggiungi migliaia di studenti Erasmus ogni anno.</p></div><button class="pbtn">Diventa partner →</button></div>
+    </div>
+
+    <!-- MERCATINO -->
+    <div class="panel" id="panel-mercatino"><div class="banner" style="background:linear-gradient(135deg,#2d1b69,#6b2d8b)"><div><h2>🛒 Mercatino Erasmus</h2><p>Compra e vendi oggetti tra studenti Erasmus di Madrid.</p></div></div></div>
+
+    <!-- LIBRETTO -->
+    <!-- SCHENGLY_EXAMS_CLOUD_UI_V1 -->
+    <div class="panel" id="panel-libretto">
+      <div class="sce-wrap">
+        <div class="sce-hero">
+          <div>
+            <h2>Il mio Libretto</h2>
+            <p>Organizza i tuoi esami e i crediti ECTS nel Cloud locale di Schengly. Soltanto la tua sessione autenticata può accedere a questi dati.</p>
+          </div>
+          <span class="sce-hero-tag">Cloud privato · versione di prova</span>
+        </div>
+        <p id="sce-message" class="sce-message" role="status" aria-live="polite">Apri il Libretto per verificare la connessione al Cloud.</p>
+        <div class="sce-grid">
+          <section class="sce-card" aria-labelledby="sce-form-title">
+            <h3 id="sce-form-title">Aggiungi un esame</h3>
+            <p class="sce-sub">Questi dati sono personali e non rappresentano un riconoscimento ufficiale dell'ateneo.</p>
+            <form id="sce-form" class="sce-form">
+              <label>Nome dell'esame
+                <input id="sce-title" name="title" type="text" minlength="2" maxlength="160" placeholder="Es. Economia aziendale" autocomplete="off" required>
+              </label>
+              <label>Crediti ECTS
+                <input id="sce-ects" name="ects" type="number" min="0.5" max="60" step="0.5" inputmode="decimal" placeholder="Es. 6" required>
+              </label>
+              <label>Note personali (facoltative)
+                <textarea id="sce-notes" name="notes" maxlength="2000" placeholder="Programma, semestre, osservazioni…"></textarea>
+              </label>
+              <div class="sce-actions">
+                <button id="sce-submit" class="sce-primary" type="submit" disabled>Salva nel Cloud</button>
+                <button id="sce-cancel" class="sce-secondary" type="button" hidden>Annulla modifica</button>
+              </div>
+            </form>
+          </section>
+          <section class="sce-card" aria-labelledby="sce-list-title">
+            <div class="sce-list-head">
+              <div>
+                <h3 id="sce-list-title">I miei esami</h3>
+                <p id="sce-count" class="sce-sub">In attesa di connessione</p>
+              </div>
+              <button id="sce-refresh" class="sce-secondary" type="button">Aggiorna</button>
+            </div>
+            <div id="sce-items" class="sce-exam-list" aria-live="polite">
+              <p class="sce-empty">Accedi con il tuo account Cloud per visualizzare gli esami.</p>
+            </div>
+            <div class="sce-actions">
+              <button id="sce-more" class="sce-secondary" type="button" hidden>Carica altri esami</button>
+            </div>
+          </section>
+        </div>
+        <p class="sce-footnote">I dati sono salvati nel backend locale collegato all'account. Non vengono trasferiti automaticamente al Learning Agreement né al motore di riconoscimento crediti. Non inserire documenti o dati sensibili in questa versione di prova.</p>
+      </div>
+    </div>
+
+    <!-- PROFILO -->
+    <div class="panel" id="panel-privacy"></div>
+    <div class="panel" id="panel-profilo">
+      <div class="profile-header"><div class="profile-av-lg">S</div><div class="profile-info"><h2>Studente</h2><p>Economia · Università G. D'Annunzio · Madrid 🇪🇸</p><div class="vbadge">Profilo studente · demo</div></div></div>
+      <!-- SCHENGLY_ACCOUNT_VISIBLE_V2 -->
+      <section class="sca-card" aria-labelledby="sca-title">
+          <h3 id="sca-title">Il mio account · Cloud locale</h3>
+          <p>Questi dati provengono dal backend di prova e non dimostrano l'iscrizione ufficiale all'ateneo.</p>
+          <dl class="sca-facts">
+            <div><dt>Email universitaria verificata</dt><dd id="sca-email">In attesa del Cloud…</dd></div>
+            <div><dt>Corso selezionato</dt><dd id="sca-course">—</dd></div>
+            <div><dt>Stato della sessione</dt><dd id="sca-session">Da verificare</dd></div>
+          </dl>
+          <div class="sca-card-actions">
+            <button type="button" id="sca-refresh" class="sca-secondary">Aggiorna i dati dal Cloud</button>
+            <button type="button" id="sca-export" class="sca-secondary" disabled>Esporta dati del Cloud</button>
+          </div>
+          <p id="sca-status" class="sca-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="sca-card sca-danger" aria-labelledby="sca-delete-title">
+          <h3 id="sca-delete-title">Elimina account di prova</h3>
+          <p>Elimina dal <strong>database attivo</strong> la tua registrazione Cloud, i codici in attesa, i log legati alla tua email e <strong>tutte le tue sessioni</strong>. Cancella anche tutti i dati demo Schengly presenti su questo dispositivo, inclusi quelli di eventuali altri tester che l'hanno condiviso.</p>
+          <p>Non elimina copie di backup, database archiviati, file esportati, email ricevute o dati di altri servizi. È una funzione di prova, non una certificazione GDPR.</p>
+          <button type="button" id="sca-delete-open" class="sca-delete" disabled>Elimina account dal Cloud…</button>
+        </section>
+        <dialog id="sca-dialog" class="sca-dialog" aria-labelledby="sca-dialog-title">
+          <form id="sca-form">
+            <h3 id="sca-dialog-title">Conferma eliminazione dell'account</h3>
+            <p>Questa operazione è irreversibile nel database attivo. Non proseguire se stai usando l'email di un collega senza il suo consenso specifico alla cancellazione.</p>
+            <label>Scrivi la tua email universitaria per confermare
+              <input id="sca-confirm-email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <label>Scrivi esattamente <strong>ELIMINA</strong>
+              <input id="sca-confirm-word" type="text" autocomplete="off" required>
+            </label>
+                  <!-- SCHENGLY_DELETE_REVERIFY_V2 -->
+      <div class="sca-otp-block">
+        <p><strong>Nuova verifica email obbligatoria.</strong> Il codice verrà inviato alla casella universitaria associata a questo account Cloud. Valido 5 minuti, massimo 5 tentativi.</p>
+        <button id="sca-send-code" type="button" class="sca-secondary">Invia il codice di eliminazione</button>
+        <p id="sca-code-status" role="status" aria-live="polite"></p>
+        <label>Codice ricevuto via email
+          <input id="sca-delete-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 cifre" required>
+        </label>
+      </div>
+      <label class="sca-check"><input id="sca-confirm-understand" type="checkbox" required>
+              <span>Comprendo che saranno cancellati anche i dati demo locali su questo dispositivo e tutte le sessioni Cloud dell'account.</span>
+            </label>
+            <p id="sca-dialog-status" role="status" aria-live="polite"></p>
+            <div class="sca-actions">
+              <button id="sca-cancel" type="button" class="sca-secondary">Annulla</button>
+              <button id="sca-confirm-submit" type="submit" class="sca-delete" disabled>Elimina definitivamente l'account di prova</button>
+            </div>
+          </form>
+        </dialog>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+const NAVY='#1a2456';
+// ── USERS & DATA ──
+const U={
+  me:{n:'Studente',a:'L',c:NAVY,verified:true,city:'Madrid'},
+  giulia:{n:'Giulia R.',a:'G',c:'#e85d9a',verified:true,city:'Madrid'},
+  marco:{n:'Marco T.',a:'M',c:'#4f6ef7',verified:true,city:'Madrid'},
+  chiara:{n:'Chiara L.',a:'C',c:'#3db87a',verified:true,city:'Lisbona'},
+  alex:{n:'Alessandro M.',a:'A',c:'#e05591',verified:false,city:'Madrid'},
+  fede:{n:'Federica B.',a:'F',c:'#a855f7',verified:true,city:'Madrid'},
+  sven:{n:'Sven K.',a:'S',c:'#f97316',verified:true,city:'Madrid'},
+};
+let posts=[
+  {id:1,uid:'giulia',cat:'alloggio',text:'Ho trovato stanza a Malasaña per €420 tutto incluso! 3 coinquilini Erasmus. Cercavo da 3 settimane su FB — qui in 2 giorni 🙏',time:'2h fa',likes:24,liked:false,comments:[{uid:'marco',t:'Ottimo! Malasaña è il quartiere migliore 🙌'},{uid:'alex',t:'Ci sono ancora posti?'}]},
+  {id:2,uid:'marco',cat:'tips',text:'Mercadona in Calle Princesa: spesa settimanale con €30! Il pane fresco è incredibile 🥖',time:'3h fa',likes:41,liked:false,comments:[{uid:'giulia',t:'Confermo! Anche Lidl in Gran Vía è ottimo'}]},
+  {id:3,uid:'fede',cat:'eventi',text:'🎉 GIOVEDÌ ERASMUS — La Latina ore 21! Entrata gratuita con student card. Tutti invitati!',time:'5h fa',likes:67,liked:false,comments:[{uid:'giulia',t:'Ci sono! 🙌'},{uid:'sven',t:'I am coming! 🔥'}]},
+  {id:4,uid:'chiara',cat:'tips',text:'Lisbona: affitto €380, spesa €25/sett, aperitivo €3. Con €700/mese si vive benissimo 🇵🇹',time:'ieri',likes:89,liked:false,comments:[]},
+  {id:5,uid:'alex',cat:'cerco',text:'Cerco stanza singola Madrid per febbraio, budget €450. Non fumo, sono ordinato 🙏',time:'ieri',likes:6,liked:false,comments:[]},
+  {id:6,uid:'sven',cat:'esami',text:'Business Strategy alla Complutense: prof super disponibile, esame facile se vai a lezione 📚',time:'2gg fa',likes:33,liked:false,comments:[{uid:'marco',t:'Lo metto nel LA 💪'}]},
+];
+let ffilt='all';
+const CL={alloggio:'cat-alloggio',tips:'cat-tips',eventi:'cat-eventi',cerco:'cat-cerco',esami:'cat-esami',varie:'cat-varie'};
+const CX={alloggio:'🏠 Alloggio',tips:'💡 Tips',eventi:'🎉 Evento',cerco:'🔍 Cerco',esami:'📚 Esami',varie:'💬 Post'};
+
+// ── CHANNELS ──
+const CH={
+  generale:{ph:'Scrivi in #generale…',msgs:[{uid:'giulia',t:'Ciao a tutti! Sono appena arrivata 🎉',time:'14:32'},{uid:'marco',t:'Benvenuta! Mercadona Calle Princesa è super economico',time:'14:33'},{uid:'fede',t:'Giovedì serata Erasmus alla Latina!',time:'14:41'},{uid:'me',t:'Ciao! Sono uno studente, cerco ancora stanza per feb 🙏',time:'15:02',mine:true},{uid:'giulia',t:'Benvenuto! Scrivi nel canale #cerco-coinquilini',time:'15:03'}]},
+  'alloggi-ch':{ph:'Scrivi in #alloggi…',msgs:[{uid:'giulia',t:'Stanza singola Malasaña €420 — ancora 1 posto!',time:'10:15'},{uid:'alex',t:'Cerco stanza per febbraio, budget €450',time:'11:30'}]},
+  esami:{ph:'Scrivi in #esami…',msgs:[{uid:'sven',t:'Business Strategy con García = super consigliato ✅',time:'09:10'},{uid:'marco',t:'Analisi Matematica UPM: difficile ma si convalida bene',time:'09:45'}]},
+  eventi:{ph:'Scrivi in #eventi…',msgs:[{uid:'fede',t:'🎉 GIOVEDÌ ERASMUS ore 21 La Latina!',time:'08:00'},{uid:'giulia',t:'Sabato Prado GRATIS con student card 🎨',time:'09:15'}]},
+  coinquilini:{ph:'Scrivi in #coinquilini…',msgs:[{uid:'alex',t:'Cerco stanza singola feb–giu, budget €450 🙏',time:'11:00'},{uid:'giulia',t:'Ho 1 posto libero in Malasaña, €420 tutto incluso!',time:'11:05'}]},
+};
+let activeCh='generale';
+
+// ── NOTIFICATIONS ──
+const NICOS={like:'❤️',comment:'💬',follow:'👤',mention:'🔔',newcomer:'🎉'};
+let notifs=[
+  {uid:'giulia',type:'like',txt:'<strong>Giulia R.</strong> ha messo like al tuo post',time:'5 min fa',read:false},
+  {uid:'marco',type:'comment',txt:'<strong>Marco T.</strong> ha commentato il tuo post',time:'12 min fa',read:false},
+  {uid:'fede',type:'follow',txt:'<strong>Federica B.</strong> ha iniziato a seguirti',time:'1h fa',read:false},
+  {uid:'giulia',type:'mention',txt:'<strong>Giulia R.</strong> ti ha menzionato in #coinquilini',time:'2h fa',read:false},
+  {uid:'sven',type:'newcomer',txt:'<strong>Sven K.</strong> è appena arrivato a Madrid!',time:'3h fa',read:false},
+];
+
+// ── PANELS ──
+const PANEL_TITLES={home:'Home',bandi:'Bandi Erasmus',match:'I miei Match',guida:'Guida Erasmus',la:'Learning Agreement',convalidhe:'Convalide',credits:'Riconoscimento crediti',community:'Community — Madrid 🇪🇸',alloggi:'Alloggi — Madrid',mercatino:'Mercatino Erasmus',libretto:'Il mio Libretto',profilo:'Il mio Profilo',privacy:'Privacy e dati'};
+
+function showPanel(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.getElementById('tbtitle').textContent=PANEL_TITLES[id]||id;
+  if(id==='guida'){document.getElementById('guida-mods').style.display='block';document.getElementById('guida-lesson').style.display='none';}
+  if(id==='community'){renderPosts();renderChat(activeCh);renderOnline();}
+}
+
+// ── FEED ──
+function renderPosts(){
+  const list=ffilt==='all'?posts:posts.filter(p=>p.cat===ffilt);
+  document.getElementById('postsFeed').innerHTML=list.map(p=>{
+    const u=U[p.uid];
+    const vc=u.verified?'<span class="p-vcheck">✓</span>':'';
+    const coms=p.comments.slice(0,1).map(c=>`<div class="cprev"><strong>${U[c.uid].n}</strong> ${c.t}</div>`).join('');
+    return`<div class="post"><div class="p-head"><div class="p-av" style="background:${u.c}">${u.a}${vc}</div><div><div class="p-name">${u.n}</div><div class="p-meta">${p.time} · ${u.city}</div></div><span class="p-cat ${CL[p.cat]||'cat-varie'}">${CX[p.cat]||'💬'}</span></div><div class="p-body">${escapeText(p.text)}</div>${coms}<div class="p-foot"><button class="p-act${p.liked?' liked':''}" onclick="toggleLike(${p.id},this)">❤️ ${p.likes}</button><button class="p-act">💬 ${p.comments.length}</button><button class="p-act">↗️</button><span class="p-loc">${u.city}</span></div></div>`;
+  }).join('');
+}
+function toggleLike(id,btn){const p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;btn.className='p-act'+(p.liked?' liked':'');btn.textContent=`❤️ ${p.likes}`;saveDemo();}
+function filterFeed(cat,btn){document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');ffilt=cat;renderPosts();}
+function selCat(btn){document.querySelectorAll('.c-cat').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+function pubPost(){const text=document.getElementById('c-ta').value.trim();if(!text)return;const s=document.querySelector('.c-cat.sel');const cat=s?s.dataset.c:'varie';posts.unshift({id:Date.now(),uid:'me',cat,text,time:'Adesso',likes:0,liked:false,comments:[]});document.getElementById('c-ta').value='';saveDemo();renderPosts();}
+
+// ── CHAT ──
+let autoT={};
+function renderChat(ch){
+  const msgs=CH[ch]?.msgs||[];
+  document.getElementById('chatMsgs').innerHTML=msgs.map(m=>{const u=U[m.uid];const mine=m.mine||m.uid==='me';return`<div class="cmsg${mine?' me':''}"><div class="cm-av" style="background:${u.c}">${u.a}</div><div class="cm-wrap">${!mine?`<div class="cm-name">${u.n}</div>`:''}<div class="cm-bub">${escapeText(m.t)}</div><div class="cm-time">${m.time}</div></div></div>`;}).join('');
+  scrollChat();document.getElementById('chatIn').placeholder=CH[ch]?.ph||'Scrivi…';
+}
+function scrollChat(){const el=document.getElementById('chatMsgs');el.scrollTop=el.scrollHeight;}
+function switchCh(ch,sbBtn,tabBtn){
+  activeCh=ch;
+  if(sbBtn){document.querySelectorAll('.ch-item').forEach(b=>b.classList.remove('active'));sbBtn.classList.add('active');}
+  if(tabBtn){document.querySelectorAll('.chtab').forEach(b=>b.classList.remove('active'));tabBtn.classList.add('active');}
+  renderChat(ch);
+  showPanel('community',document.querySelector('[onclick*="community"]'));
+}
+function sendMsg(){
+ const input=document.getElementById('chatIn');const text=input.value.trim();if(!text)return;
+ CH[activeCh].msgs.push({uid:'me',t:text,time:new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),mine:true});input.value='';saveDemo();renderChat(activeCh);
+}
+function renderOnline(){
+  document.getElementById('o-strip').innerHTML=Object.entries(U).filter(([k])=>k!=='me').slice(0,5).map(([uid,u])=>`<div class="o-pill"><span class="gdot"></span>${u.n.split(' ')[0]}</div>`).join('')+'<div class="o-pill" style="opacity:.5">+27</div>';
+}
+
+// ── NOTIFICATIONS ──
+function renderNotifs(){
+  const unread=notifs.filter(n=>!n.read).length;const nc=document.getElementById('nc');nc.textContent=unread;nc.style.display=unread>0?'inline':'none';
+  document.getElementById('nlist').innerHTML=notifs.map((n,i)=>{const u=U[n.uid];return`<div class="nitem${n.read?'':' unread'}" onclick="readN(${i})"><div class="nav_" style="background:${u.c}">${u.a}<span class="nico">${NICOS[n.type]||'🔔'}</span></div><div class="nbody"><div class="ntxt">${n.txt}</div><div class="ntime">${n.time}</div></div>${!n.read?'<div class="ndot"></div>':''}</div>`;}).join('');
+}
+function addNotif(uid,type,txt,time){notifs.unshift({uid,type,txt,time,read:false});renderNotifs();}
+function toggleN(){document.getElementById('npanel').classList.toggle('open');renderNotifs();}
+function readN(i){notifs[i].read=true;renderNotifs();}
+function markAll(){notifs.forEach(n=>n.read=true);renderNotifs();}
+document.addEventListener('click',e=>{const p=document.getElementById('npanel'),b=document.getElementById('nbtn');if(!p.contains(e.target)&&!b.contains(e.target))p.classList.remove('open');});
+
+// ── GUIDE LESSONS ──
+const lessons={
+  'cos-erasmus':{title:"Cos'è l'Erasmus e perché dovresti farlo",time:'5 min',body:`<h3>Cos'è il programma Erasmus+?</h3><p>Erasmus+ è il programma dell'Unione Europea per l'istruzione e la formazione. Nato nel 1987 con 3.000 studenti, oggi coinvolge oltre 3,5 milioni di persone ogni anno.</p><h3>Perché dovresti farlo</h3><ul><li><strong>Crescita personale:</strong> impari a gestire burocrazia straniera, trovare casa, fare amicizia da zero.</li><li><strong>CV:</strong> l'esperienza internazionale è tra i fattori più valutati dai recruiter europei.</li><li><strong>Lingua:</strong> 3 mesi di immersione totale equivalgono a 2 anni di corsi.</li><li><strong>Borsa mensile:</strong> ricevi €400–600/mese dall'EU più eventuali integrazioni universitarie.</li></ul><div class="tip-box"><div class="tl">💡 Lo sapevi?</div><p>Il 95% degli studenti che hanno fatto l'Erasmus afferma che lo rifarrebbe. È l'esperienza con il tasso di soddisfazione più alto in assoluto.</p></div>`},
+  'bando':{title:"Come leggere un bando Erasmus senza impazzire",time:'8 min',body:`<h3>Il bando è il tuo contratto</h3><p>Il bando Erasmus è il documento ufficiale della tua università che definisce regole, scadenze e procedure. Può arrivare a 40 pagine — ma contiene solo 6 informazioni davvero importanti.</p><h3>Le 6 cose da trovare nel bando</h3><ul><li><strong>1. La scadenza</strong> — saltarla significa aspettare un anno.</li><li><strong>2. I requisiti</strong> — media minima, CFU minimi, anno di corso.</li><li><strong>3. Le sedi disponibili</strong> — solo quelle puoi scegliere.</li><li><strong>4. La borsa mensile</strong> — varia per paese di destinazione.</li><li><strong>5. I documenti</strong> — domanda, carriera, lettera motivazionale, certificato linguistico.</li><li><strong>6. La selezione</strong> — come vengono scelti gli studenti.</li></ul><div class="tip-box"><div class="tl">💡 Schengly fa questo per te</div><p>Carica il PDF nella sezione Bandi — l'AI estrae tutte queste informazioni automaticamente.</p></div>`},
+  'la-guida':{title:"Il Learning Agreement: la guida definitiva",time:'10 min',body:`<h3>Cos'è il Learning Agreement?</h3><p>Il LA è il contratto accademico tra te, la tua università e quella ospitante. Stabilisce quali esami seguirai all'estero e quali materie italiane verranno riconosciute al ritorno.</p><p>Senza LA firmato non puoi partire. Con un LA fatto male rischi di non vederti riconoscere gli esami.</p><div class="tip-box"><div class="tl">📋 Struttura del LA</div><p><strong>Tabella A</strong>: esami che farai all'estero · <strong>Tabella B</strong>: esami italiani sostituiti · <strong>Tabella C</strong>: modifiche in corso di mobilità.</p></div><h3>Come scegliere gli esami</h3><ul><li>Verifica che l'università ospitante offra quegli esami nel tuo semestre.</li><li>Controlla i crediti ECTS — non sempre corrispondono 1:1 ai CFU italiani.</li><li>Quando saranno disponibili, consulta le convalide approvate su Schengly: vedrai cosa hanno scelto studenti come te.</li></ul><div class="warn-box"><div class="wl">⚠️ Errore comune</div><p>Non aspettare l'ultimo momento per far firmare il LA. Inizia almeno 6 settimane prima della partenza.</p></div>`},
+  'borsa':{title:"La Borsa Erasmus: tutto quello che devi sapere",time:'12 min',body:`<h3>Quanto prenderai ogni mese</h3><p>La borsa Erasmus+ 2025 è divisa per fasce di costo della vita del paese di destinazione:</p><ul><li><strong>Paesi costosi</strong> (Danimarca, Svezia, UK...): <strong>€600/mese</strong></li><li><strong>Paesi medi</strong> (Germania, Francia, Spagna, Portogallo...): <strong>€500/mese</strong></li><li><strong>Paesi economici</strong> (Polonia, Romania, Bulgaria...): <strong>€400/mese</strong></li></ul><div class="tip-box"><div class="tl">💡 Borse integrative</div><p>Molte università italiane aggiungono €100–300/mese. Alcune regioni hanno fondi dedicati. Puoi cumulare più fonti!</p></div>`},
+  'altri-programmi':{title:"Oltre l'Erasmus: tutti i programmi EU per studenti",time:'15 min',body:`<h3>Erasmus+ Traineeship</h3><p>Tirocinio retribuito in un'azienda europea. 2–12 mesi, borsa €500–700/mese, riconoscibile come stage curriculare.</p><h3>Corpo Europeo di Solidarietà</h3><p>Volontariato in Europa. Vitto, alloggio e pocket money coperti al 100%. Fino ai 30 anni.</p><h3>Borse Marie Curie</h3><p>Per dottorandi e ricercatori. Le più prestigiose borse europee per la ricerca scientifica.</p><div class="tip-box"><div class="tl">💡 In arrivo su Schengly</div><p>Stiamo espandendo la piattaforma per coprire tutti questi programmi. Iscriviti alla waitlist!</p></div>`},
+};
+function showLesson(id){
+  const l=lessons[id];if(!l)return;
+  showPanel('guida',document.querySelector('[onclick*="guida"]'));
+  document.getElementById('guida-mods').style.display='none';
+  document.getElementById('guida-lesson').style.display='block';
+  document.getElementById('lessonContent').innerHTML=`<div class="l-breadcrumb"><span onclick="backToMods()">📚 Guida</span> › <span style="color:var(--navy)">${l.title.substring(0,30)}…</span></div><div class="l-title">${l.title}</div><div class="l-meta"><span>⏱ ${l.time} di lettura</span></div><div class="l-body">${l.body}</div><div class="l-nav"><button class="lnbtn" onclick="backToMods()">← Tutti i moduli</button><button class="lnbtn p" onclick="backToMods()">✓ Completato</button></div>`;
+}
+function backToMods(){document.getElementById('guida-mods').style.display='block';document.getElementById('guida-lesson').style.display='none';}
+function switchHTab(btn){document.querySelectorAll('.htab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+
+// ── SIM ──
+function startSim(){
+  [{d:12000,uid:'giulia',ch:'generale',t:'Qualcuno va al Prado sabato? 🎨'},{d:22000,uid:'sven',ch:'generale',t:'Amazing tapas near Gran Vía — €2 each! 🍤'},{d:35000,uid:'marco',ch:'esami',t:'Ho preso 9/10 a Business Strategy! García è top 🎉'}].forEach(({d,uid,ch,t})=>{setTimeout(()=>{const now=new Date();const time=`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;CH[ch].msgs.push({uid,t,time});if(ch===activeCh)renderChat(ch);addNotif(uid,'comment',`<strong>${U[uid].n}</strong> in #${ch}: "${t.substring(0,35)}…"`,'Adesso');},d);});
+}
+
+window.addEventListener('load',()=>{renderNotifs();});
+</script>
+<script>
+function escapeText(s){const e=document.createElement('span');e.textContent=s;return e.innerHTML;}
+function saveDemo(){try{localStorage.setItem('schengly_demo_content',JSON.stringify({posts,channels:CH}));}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem('schengly_demo_content'));if(saved){posts=saved.posts;Object.assign(CH,saved.channels);}}catch(e){}
+try{const profile=JSON.parse(localStorage.getItem('schengly_demo_profile'));if(profile?.name){U.me.n=profile.name+' '+(profile.surname||'');U.me.a=profile.name[0].toUpperCase();}}catch(e){}
+const menu=document.querySelector('.mobile-menu');menu.onclick=()=>{const on=document.body.classList.toggle('menu-open');menu.setAttribute('aria-expanded',on);};
+document.querySelector('.menu-shade').onclick=()=>{document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');};
+document.querySelectorAll('.sidebar button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');}));
+</script><script src="city.js"></script><script src="navigation.js"></script><script src="calls.js"></script><script src="credits.js"></script><script src="matches-model.js"></script><script src="matches.js"></script><script src="privacy-data.js?v=3"></script><script src="privacy.js"></script><script src="cloud-account.js?v=6"></script><script src="schengly-exams-cloud.js?v=1"></script>
+<script src="schengly-cloud-api.js?v=3"></script>
+<script src="schengly-ai-calls.js?v=2"></script>
+<script src="schengly-ola.js?v=2"></script><script src="schengly-minimal-v2.js" defer data-schengly-ui="SCHENGLY_MINIMAL_UI_V2"></script>
+<script src="schengly-v9-liquid-city.js" defer data-sch-v9="SCHENGLY_V9_LIQUID_CITY"></script>
+<script defer src="schengly-v10-fluid-gps-night.js" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT"></script>
+</body>
+</html>

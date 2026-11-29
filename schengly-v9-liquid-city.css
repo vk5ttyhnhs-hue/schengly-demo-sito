@@ -1,0 +1,52 @@
+/* SCHENGLY_V9_LIQUID_CITY -- transizione tra pagine + citta' Erasmus. */
+:root{--schv9-blue:#17344c;--schv9-cream:#fff8f0;--schv9-gold:#c6a05c}
+html[data-theme='morning']{--schv9-blue:#173f5b;--schv9-cream:#eef6fa;--schv9-gold:#c2a575}
+html[data-theme='day']{--schv9-blue:#174e53;--schv9-cream:#f3faf6;--schv9-gold:#a88b61}
+html[data-theme='sunset']{--schv9-blue:#44334b;--schv9-cream:#fff3e8;--schv9-gold:#c99660}
+html[data-theme='night']{--schv9-blue:#f8fbff;--schv9-cream:#142941;--schv9-gold:#b7d6eb}
+.schw9-transition{position:fixed;inset:0;overflow:hidden;z-index:2147483000;pointer-events:none;display:grid;place-items:center;isolation:isolate}
+.schw9-liquid{position:absolute;left:var(--schw9-x,50%);top:var(--schw9-y,75%);width:150vmax;height:150vmax;max-width:none;max-height:none;border-radius:48% 52% 57% 43% / 59% 42% 58% 41%;background:linear-gradient(145deg,var(--schv9-cream),var(--schv9-cream));box-shadow:0 0 80px rgba(182,149,92,.16),inset 0 0 42px rgba(255,255,255,.12);transform:translate(-50%,-50%) scale(0.015) rotate(-22deg);animation:schw9-wave .72s cubic-bezier(.17,.7,.18,1) forwards;will-change:transform,border-radius}
+.schw9-liquid::after{content:'';position:absolute;inset:2.5%;border:1px solid color-mix(in srgb,var(--schv9-gold) 42%,transparent);border-radius:55% 45% 53% 47%;filter:blur(1px)}
+.schw9-scene{position:relative;z-index:1;width:min(310px,83vw);display:grid;gap:10px;opacity:0;transform:translateY(48px) scale(.83);animation:schw9-scenes .6s .14s ease-out forwards}
+.schw9-title{text-align:center;font:italic 600 clamp(24px,7vw,34px) Georgia,serif;color:var(--schv9-blue);margin:0 0 18px}
+.schw9-card{display:flex;align-items:center;gap:16px;padding:19px 23px;min-height:66px;border-radius:22px;background:color-mix(in srgb,var(--schv9-cream) 80%,white);color:var(--schv9-blue);border:1px solid color-mix(in srgb,var(--schv9-gold) 26%,transparent);box-shadow:0 9px 35px rgba(12,30,48,.11);font:600 15px system-ui;backdrop-filter:blur(12px)}
+.schw9-card:nth-child(2){transform:translateX(-12px) rotate(-4deg)}.schw9-card:nth-child(3){transform:translateX(12px) rotate(3deg)}.schw9-card svg{width:23px;height:23px;flex:none}
+.schw9-arrival{position:fixed;z-index:2147482999;inset:0;pointer-events:none;background:var(--schv9-cream);animation:schw9-arrive .62s ease-out both}
+@keyframes schw9-wave{0%{transform:translate(-50%,-50%) scale(.015) rotate(-22deg);border-radius:65% 35% 72% 28%}75%{border-radius:54% 46% 34% 66%}100%{transform:translate(-50%,-50%) scale(1.15) rotate(0deg);border-radius:50%}}
+@keyframes schw9-scenes{0%{opacity:0;transform:translateY(48px) scale(.83)}65%{opacity:1;transform:translateY(0) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes schw9-arrive{0%{opacity:1;clip-path:circle(110% at 50% 90%)}100%{opacity:0;clip-path:circle(0 at 50% 40%)}}
+/* Citta' Erasmus: design coordinato con gli stili V5/V8/V8.1. */
+body.smv2 .schw9-city{max-width:980px;margin:22px 0 30px;font-family:inherit}
+body.smv2 .schw9-city-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+body.smv2 .schw9-city-kicker{font:700 10px/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--sv5-copy,var(--mid,#657285));margin:0 0 7px}
+body.smv2 .schw9-city-title{font:italic 650 clamp(24px,5vw,32px)/1.12 Georgia,serif;color:var(--sv5-title,var(--heading,#17344c));margin:0}
+body.smv2 .schw9-select-wrap{display:flex;gap:7px;align-items:center;color:var(--sv5-title,var(--heading,#17344c));font-size:12px;font-weight:600}
+body.smv2 .schw9-select{font:600 13px system-ui;border:1px solid var(--sv5-line,var(--line));background:var(--sv5-surface,var(--surface));color:var(--sv5-title,var(--heading));border-radius:12px;padding:10px 32px 10px 12px;max-width:180px;cursor:pointer}
+body.smv2 .schw9-photo{position:relative;overflow:hidden;display:block;width:100%;height:clamp(195px,37vw,280px);border-radius:22px;background:linear-gradient(135deg,#2b4b6b,#b99b74);border:1px solid color-mix(in srgb,var(--sv5-line,#e8dacd) 70%,transparent);box-shadow:0 13px 38px rgba(14,35,55,.12);cursor:pointer;text-align:left;padding:0}
+body.smv2 .schw9-photo:focus-visible,body.smv2 .schw9-city-dialog button:focus-visible,body.smv2 .schw9-select:focus-visible{outline:3px solid var(--v8-ring,#c6a05c);outline-offset:3px}
+body.smv2 .schw9-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .6s ease;filter:saturate(.87)}
+body.smv2 .schw9-photo:hover img{transform:scale(1.045)}
+body.smv2 .schw9-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,17,32,.76) 100%);pointer-events:none}
+body.smv2 .schw9-photo-copy{position:absolute;bottom:18px;left:21px;right:20px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;color:#fff}
+body.smv2 .schw9-photo-copy strong{display:block;font:italic 600 clamp(26px,5vw,36px) Georgia,serif;margin-top:3px;color:white}
+body.smv2 .schw9-photo-copy small{display:block;font:600 12px system-ui;color:rgba(255,255,255,.88)}
+body.smv2 .schw9-photo-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:white;color:#17344c;font-size:22px;box-shadow:0 3px 16px #0002}
+body.smv2 .schw9-footnote{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--sv5-copy,var(--mid));font-size:11px;margin:9px 0 0}
+body.smv2 .schw9-footnote a{color:var(--sv5-title,var(--heading));text-underline-offset:3px}
+body.smv2 .schw9-city-dialog{inset:0;border:1px solid var(--sv5-line,var(--line));border-radius:24px;max-height:88dvh;width:min(520px,calc(100vw - 28px));max-width:calc(100vw - 28px);padding:0;margin:auto;background:var(--sv5-surface,var(--surface,#fff9f4));color:var(--sv5-title,var(--heading));box-shadow:0 24px 90px rgba(7,24,43,.35);overflow:auto}
+body.smv2 .schw9-city-dialog::backdrop{background:rgba(4,15,28,.65);backdrop-filter:blur(4px)}
+body.smv2 .schw9-dialog-photo{width:100%;height:230px;object-fit:cover;display:block;background:#28425b}
+body.smv2 .schw9-dialog-body{padding:20px 22px 26px}
+body.smv2 .schw9-dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+body.smv2 .schw9-dialog-heading h2{font:italic 650 30px Georgia,serif;margin:3px 0 4px;color:var(--sv5-title,var(--heading))}
+body.smv2 .schw9-dialog-heading p{margin:4px 0 14px;color:var(--sv5-copy,var(--mid));font-size:13px;line-height:1.5}
+body.smv2 .schw9-close{border:1px solid var(--sv5-line,var(--line));background:var(--sv5-paper,var(--surface));color:var(--sv5-title,var(--heading));border-radius:50%;width:36px;height:36px;font-size:23px;flex:none;cursor:pointer}
+body.smv2 .schw9-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 19px}
+body.smv2 .schw9-info>div{padding:13px;border-radius:14px;border:1px solid var(--sv5-line,var(--line));background:var(--sv5-paper,var(--soft))}
+body.smv2 .schw9-info strong{display:block;font-size:12px;margin-bottom:7px;color:var(--sv5-title,var(--heading))}
+body.smv2 .schw9-info span{display:block;font-size:12px;line-height:1.45;color:var(--sv5-copy,var(--mid))}
+body.smv2 .schw9-map{display:flex;justify-content:center;align-items:center;width:100%;padding:13px;border-radius:16px;background:var(--v8-primary,#17344c);color:var(--v8-on,#fff);text-decoration:none;font-weight:700;font-size:14px;text-align:center}
+html[data-theme='night'] body.smv2 .schw9-map{background:#fff;color:#122d45}
+body.smv2 .schw9-city-disclaimer{font-size:11px;color:var(--sv5-copy,var(--mid));margin:14px 0 0;line-height:1.5}
+@media(max-width:600px){body.smv2 .schw9-city{margin-top:18px}body.smv2 .schw9-photo{height:211px}body.smv2 .schw9-photo-copy{left:15px;right:15px;bottom:16px}body.smv2 .schw9-dialog-photo{height:205px}}
+@media(prefers-reduced-motion:reduce){.schw9-transition,.schw9-arrival,.schw9-liquid,.schw9-scene{animation:none!important}body.smv2 .schw9-photo img{transition:none}}

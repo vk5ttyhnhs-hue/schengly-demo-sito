@@ -1,0 +1,17 @@
+
+:root{color-scheme:light dark;--blue:#182d62;--mint:#39aa8e;--ink:#17203d;--shade:#f4f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--shade);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 18px;background:var(--blue);color:white}header a{color:#daf7e9;text-decoration:none;font-weight:600}
+header h1{margin:12px 0 6px;font-size:26px;letter-spacing:-.5px}header p{margin:0;color:#dfe5f8;font-size:14px;line-height:1.5}
+main{max-width:610px;margin:18px auto;padding:0 16px 30px}
+section{background:white;border-radius:20px;padding:20px;margin:0 0 15px;box-shadow:0 6px 26px rgba(19,29,69,.045)}
+h2{font-size:19px;margin:0 0 10px}p{line-height:1.5;margin:10px 0;color:#526079;font-size:14px}
+label{display:block;font-weight:650;font-size:13px;margin:16px 0 7px}
+input,select{width:100%;padding:13px 14px;font-size:16px;border:1px solid #cfd7e5;border-radius:11px;background:white;color:var(--ink)}
+button{display:block;width:100%;padding:14px 16px;background:var(--blue);border:0;border-radius:14px;color:white;font-size:16px;font-weight:650;margin:18px 0 0;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#eaf2f0;color:#166653}.alert{background:#fff7de;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:#665117}
+.info{border-left:4px solid var(--mint);padding:10px 12px;background:#edfaf5;border-radius:9px;white-space:pre-wrap;color:#155743;font-size:14px;line-height:1.4}
+.error{border-left:4px solid #d75e5e;padding:10px 12px;background:#fff0f0;border-radius:9px;color:#a82b2b;font-size:14px;line-height:1.4}
+small{font-size:12px;color:#647084;display:block;line-height:1.5;margin-top:8px}
+#verifyPane,#successPane{display:none}.tiny{font-size:12px;line-height:1.5;color:#607084}
+@media (prefers-color-scheme:dark){:root{--shade:#0b1125;--ink:#edf2ff}body{color:var(--ink)}section{background:#18223b}input,select{background:#202c47;color:white;border-color:#4a5774}p,small,.tiny{color:#b8c3db}.secondary{background:#26413f;color:#bff9e3}}

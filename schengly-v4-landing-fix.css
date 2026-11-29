@@ -1,0 +1,15 @@
+/* SCHENGLY_LAYOUT_LIQUID_NAV_V4 - Landing safe-area correction only. */
+@media screen and (max-width:900px) {
+  /* Desktop navigation is untouched. Mobile retains the primary role CTA links. */
+  body.smw3 > nav:not(.sb-nav) { display:none !important; }
+  body.smw3 .hero {
+    padding-top:max(78px, calc(env(safe-area-inset-top, 0px) + 28px)) !important;
+    min-height:100dvh;
+    margin-top:0 !important;
+  }
+  /* The centered brand remains the ORIGINAL file, unchanged. */
+  body.smw3 .hero-logo { margin-top:0 !important; }
+  body.smw3 .hero-brand { max-width:100%; }
+  body.smw3 .stars-container {pointer-events:none;}
+  body.smw3 .appearance-button {bottom:calc(66px + env(safe-area-inset-bottom, 0px));}
+}

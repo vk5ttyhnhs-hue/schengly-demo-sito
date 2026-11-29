@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+<script src="demo-cloud.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Schengly · Prismatic Glass 0.2 · PixiJS + GSAP</title>
+<style>
+:root{color-scheme:dark;--ink:#e7f2ff;--muted:#a8bfd3;--line:rgba(181,221,255,.20);}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#071422;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column;align-items:center;gap:12px;padding:env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 16px);overflow-x:hidden}
+a{color:#c4e6ff}header{width:min(100%,510px);display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+header .head{display:grid;gap:4px}.eyebrow{color:#e4c899;font-size:10px;font-weight:800;letter-spacing:.17em}
+h1{font:700 21px Georgia,serif;margin:0}.back{font-size:12px;text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.description{max-width:510px;width:100%;margin:0;color:var(--muted);line-height:1.4;font-size:12px}
+#viewport{position:relative;width:min(100%,393px);aspect-ratio:390/780;border:1px solid rgba(181,225,255,.25);border-radius:30px;overflow:hidden;background:#101e32;box-shadow:0 17px 55px rgba(0,0,0,.38);isolation:isolate;touch-action:manipulation}
+.screen-wrap{position:absolute;inset:0;overflow:hidden;will-change:clip-path;z-index:2}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;color:#fff;isolation:isolate}
+.screen-before{background:radial-gradient(ellipse at 50% 44%,#26425a,#13283e 62%,#0c1a2b)}
+.screen-after{background:linear-gradient(170deg,#0d2135 3%,#122b47 54%,#122239)}
+.screen-image{position:absolute;inset:0;background-position:center;background-size:100% 100%;background-repeat:no-repeat;z-index:4;pointer-events:none}
+.top-bar{height:45px;flex:0 0 auto;display:flex;justify-content:space-between;padding:14px 20px 0;color:#d7e5f1;font-weight:700;font-size:12px}
+.top-bar .island{width:95px;height:22px;background:#080e16;border-radius:24px;margin-top:-6px}
+.home-content{flex:1;display:flex;flex-direction:column;align-items:center;padding:44px 23px 20px;text-align:center}
+.motion-mark{font-size:12px;color:#e9c588;letter-spacing:.24em;margin:10px 0 46px}
+.home-content h2{margin:0 0 14px;font:italic 700 40px/1.05 Georgia,serif;color:#faf4ed}
+.home-content p{font-size:15px;line-height:1.55;color:#cbd8e3;max-width:300px}
+.mock-cta{width:100%;padding:17px;margin-top:24px;background:#f9f7f5;color:#132b43;border-radius:35px;font-weight:700}
+.mini-card-row{display:flex;gap:8px;width:100%;margin-top:20px}
+.mini-card-row div{flex:1;height:95px;border-radius:18px;border:1px solid #5a7b96;background:rgba(255,255,255,.06)}
+.dashboard-top{height:144px;background:linear-gradient(180deg,#1c3551,#213f5b);display:flex;align-items:flex-end;padding:16px 22px;font:700 25px Georgia,serif}
+.dashboard-grid{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dashboard-tile{height:150px;border:1px solid #4c7290;border-radius:23px;background:linear-gradient(145deg,#2c5273,#1b344f);display:flex;flex-direction:column;justify-content:space-between;padding:22px 14px}
+.dashboard-tile span{font-size:27px}.dashboard-tile strong{font:700 19px/1.03 Georgia,serif}
+.dashboard-head{padding:16px 20px 8px;font:italic 700 22px Georgia,serif}
+.dashboard-sub{margin:0 20px;padding:18px;border:1px solid #4b7090;border-radius:17px;min-height:85px;color:#dce9f1}
+#glass-a,#glass-b{position:absolute;inset:0;z-index:6;pointer-events:none;
+  clip-path:inset(0 100% 0 0);will-change:clip-path;
+  background:linear-gradient(108deg,rgba(150,213,255,.06),rgba(226,245,255,.24) 46%,rgba(255,220,163,.16) 67%,transparent);
+  -webkit-backdrop-filter:blur(4px) saturate(1.4) brightness(1.07);
+  backdrop-filter:blur(4px) saturate(1.4) brightness(1.07)}
+#glass-b{background:linear-gradient(75deg,transparent,rgba(255,225,181,.24) 38%,
+  rgba(196,231,255,.28) 63%,transparent)}
+#cross-flare{position:absolute;top:50%;left:50%;width:170px;height:170px;border-radius:50%;z-index:7;
+  pointer-events:none;opacity:0;transform:translate3d(0,0,0);
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.45) 0%,
+  rgba(140,204,255,.23) 20%,rgba(245,195,131,.12) 40%,transparent 70%);
+  margin:-85px 0 0 -85px;mix-blend-mode:screen;will-change:transform,opacity}
+#fx{position:absolute;inset:0;z-index:8;pointer-events:none}
+#glass-a[hidden],#glass-b[hidden],#cross-flare[hidden]{display:none!important}
+#fx canvas{display:block;width:100%;height:100%}
+.control-panel{width:min(100%,510px);background:#12273c;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:12px}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+button{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:12px;padding:12px 16px;border:1px solid #42627f;background:#1c3852;color:#fff;cursor:pointer}
+button.primary{background:#f4f6fa;color:#16324b;border-color:#f4f6fa;flex:1}
+button:disabled{opacity:.55;cursor:wait}
+label.upload{font-size:11px;display:grid;gap:4px;flex:1;min-width:132px;color:#bfcfe1}
+input[type=file]{font-size:10px;width:100%;max-width:100%;color:#bfcfe1}
+.telemetry{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:11px;color:#d7e7fa}
+.stat strong{color:#e9c996;font-variant-numeric:tabular-nums}
+#status{font-size:12px;color:#c7def0;line-height:1.4;margin:0}
+#status[data-error="true"]{color:#ffb8af}
+small.notice{width:min(100%,510px);font-size:11px;line-height:1.45;color:#91aabe}
+@media(min-height:1000px){#viewport{width:min(100%,414px)}}
+@media(prefers-reduced-motion:reduce){#fx,#glass-a,#glass-b,#cross-flare{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head"><span class="eyebrow">SCHENGLY · MOTION LAB</span><h1>Prismatic Glass 0.2</h1></div>
+  <a class="back" href="index.html">← Torna all'app</a>
+</header>
+<p class="description">Nuovo motore visivo: tagli fluidi, vetro rifrangente, riflessi in profondità e passaggio da 0,98 s. Solo test, nessuna modifica all’accesso.</p>
+<div id="viewport" role="group" aria-label="Anteprima transizione Schengly">
+  <div class="screen screen-before" id="before">
+    <div class="top-bar"><span>10:27</span><span class="island"></span><span>●●●</span></div>
+    <div class="home-content">
+      <div class="motion-mark">✦ · ERASMUS · ✦</div>
+      <h2>Il tuo viaggio<br>Erasmus inizia qui</h2>
+      <p>L'ecosistema che ti accompagna dall'iscrizione alla tua esperienza in Europa.</p>
+      <div class="mock-cta">Apri area studente →</div>
+      <div class="mini-card-row"><div></div><div></div></div>
+    </div>
+    <div class="screen-image" id="before-image"></div>
+  </div>
+  <div class="screen-wrap" id="after-left" style="clip-path:polygon(0 0,0 0,0 100%,0 100%)">
+    <div class="screen screen-after">
+      <div class="top-bar"><span>10:27</span><span class="island"></span><span>●●●</span></div>
+      <div class="dashboard-top">Il tuo Erasmus</div>
+      <div class="dashboard-grid">
+        <div class="dashboard-tile"><span>▤</span><strong>Il mio libretto</strong></div>
+        <div class="dashboard-tile"><span>◇</span><strong>Riconoscimento esami</strong></div>
+        <div class="dashboard-tile"><span>▣</span><strong>Learning Agreement</strong></div>
+        <div class="dashboard-tile"><span>➤</span><strong>Bandi e destinazioni</strong></div>
+      </div>
+      <div class="dashboard-head">La tua città Erasmus</div>
+      <div class="dashboard-sub">🇪🇸 Madrid · Spagna</div>
+      <div class="screen-image" id="after-image-one"></div>
+    </div>
+  </div>
+  <div class="screen-wrap" id="after-right" style="clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)">
+    <div class="screen screen-after">
+      <div class="top-bar"><span>10:27</span><span class="island"></span><span>●●●</span></div>
+      <div class="dashboard-top">Il tuo Erasmus</div>
+      <div class="dashboard-grid">
+        <div class="dashboard-tile"><span>▤</span><strong>Il mio libretto</strong></div>
+        <div class="dashboard-tile"><span>◇</span><strong>Riconoscimento esami</strong></div>
+        <div class="dashboard-tile"><span>▣</span><strong>Learning Agreement</strong></div>
+        <div class="dashboard-tile"><span>➤</span><strong>Bandi e destinazioni</strong></div>
+      </div>
+      <div class="dashboard-head">La tua città Erasmus</div>
+      <div class="dashboard-sub">🇪🇸 Madrid · Spagna</div>
+      <div class="screen-image" id="after-image-two"></div>
+    </div>
+  </div>
+  <div id="glass-a" aria-hidden="true"></div><div id="glass-b" aria-hidden="true"></div><div id="cross-flare" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
+</div>
+<div class="control-panel">
+  <div class="controls">
+    <button class="primary" id="replay" disabled>▶ Riproduci transizione</button>
+    <button id="reset" disabled>↺ Ripristina</button><button id="quality" disabled>Qualità: Cinematica</button>
+  </div>
+  <div class="controls">
+    <label class="upload">Prima schermata (locale)<input id="upload-a" type="file" accept="image/*"></label>
+    <label class="upload">Seconda schermata (locale)<input id="upload-b" type="file" accept="image/*"></label>
+  </div>
+  <div class="telemetry">
+    <div class="stat">Motore: <strong id="motor">Caricamento</strong></div>
+    <div class="stat">Tempo: <strong>980 ms</strong></div>
+    <div class="stat">FPS misurati: <strong id="fps">—</strong></div>
+    <div class="stat">Frame lunghi: <strong id="stutter">—</strong></div>
+  </div>
+  <p id="status" role="status">Verifico PixiJS e GSAP installati nell'app…</p>
+</div>
+<small class="notice">Nessuna immagine selezionata viene caricata nel cloud: resta nella memoria della pagina. Questo è un test del motore grafico, non sostituisce ancora la navigazione reale. I dati di FPS dipendono dall'iPhone.</small>
+<script src="motion-lab/vendor/pixi.min.js"></script>
+<script src="motion-lab/vendor/gsap.min.js"></script>
+<script src="motion-lab/motion-lab.js"></script>
+</body>
+</html>
