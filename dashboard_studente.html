@@ -2,6 +2,8 @@
 <html lang="it">
 <head>
 <script src="demo-cloud.js"></script>
+<script src="schengly-pulizia.js"></script>
+<script src="schengly-rollout.js"></script>
 <script data-sv12-arrival-bootstrap>
 try{
  const s=JSON.parse(sessionStorage.getItem('schengly_v10_liquid_entry')||'null');
@@ -12,7 +14,7 @@ try{
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Schengly — Dashboard Studente</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --navy:#1a2456;--navy-mid:#243070;--navy-deep:#0f1635;
@@ -30,7 +32,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 /* ── SIDEBAR ── */
 .sidebar{width:var(--sidebar);background:var(--navy-deep);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto;}
 .sb-logo{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;}
-.sb-logo a{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none;}
+.sb-logo a{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none;}
 .sb-user{padding:12px 14px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,.07);}
 .sb-av{width:32px;height:32px;border-radius:50%;background:var(--navy-mid);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0;position:relative;}
 .sb-vbadge{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--navy-deep);font-size:.45rem;display:flex;align-items:center;justify-content:center;color:#fff;}
@@ -96,13 +98,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 
 /* ── COMMON COMPONENTS ── */
 .banner{border-radius:18px;padding:24px 28px;color:#fff;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
-.banner h2{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:3px;}
+.banner h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.35rem;margin-bottom:3px;}
 .banner p{font-size:.84rem;opacity:.65;max-width:400px;}
 .banner-btn{background:var(--gold);color:var(--navy-deep);padding:9px 20px;border-radius:50px;font-size:.82rem;font-weight:700;border:none;cursor:pointer;}
 .cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px;}
 .stat-card{background:var(--surface,#fff);border-radius:14px;padding:18px 20px;border:1px solid #eef0f8;}
 .stat-card .ico{font-size:1.5rem;margin-bottom:8px;}
-.stat-card .val{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--heading,var(--navy));}
+.stat-card .val{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.7rem;font-weight:700;color:var(--heading,var(--navy));}
 .stat-card .lbl{font-size:.75rem;color:var(--light);margin-top:1px;}
 .stat-card .sub{font-size:.72rem;margin-top:4px;font-weight:500;}
 .sub-up{color:var(--green);}
@@ -110,7 +112,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
 .col-card{background:var(--surface,#fff);border-radius:14px;padding:20px;border:1px solid #eef0f8;}
 .col-card h4{font-size:.88rem;font-weight:600;color:var(--heading,var(--navy));margin-bottom:14px;}
-.sec-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--heading,var(--navy));margin-bottom:5px;}
+.sec-title{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.4rem;color:var(--heading,var(--navy));margin-bottom:5px;}
 .sec-sub{font-size:.84rem;color:var(--light);margin-bottom:20px;}
 /* progress track */
 .prog-section{background:var(--surface,#fff);border-radius:14px;padding:20px;border:1px solid #eef0f8;margin-bottom:20px;}
@@ -141,7 +143,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 .match-city{font-size:.72rem;color:var(--light);}
 .match-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
 .mtag{font-size:.66rem;padding:2px 7px;border-radius:50px;background:#f3f4f8;color:var(--mid);}
-.match-pct{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;}
+.match-pct{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.6rem;font-weight:700;}
 .pct-h{color:var(--green);}
 .pct-m{color:var(--amber);}
 .pct-l{color:var(--red);}
@@ -187,7 +189,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 .hcard-details{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:9px;}
 .hdetail{font-size:.72rem;color:var(--mid);}
 .hdetail strong{color:var(--heading,var(--navy));display:block;}
-.hcard-price{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--heading,var(--navy));}
+.hcard-price{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.2rem;font-weight:700;color:var(--heading,var(--navy));}
 .hcard-price span{font-size:.7rem;font-weight:400;color:var(--light);}
 .hcard-footer{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid #f3f4f8;}
 .htags{display:flex;gap:4px;flex-wrap:wrap;}
@@ -276,7 +278,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 .chat-send svg{width:11px;height:11px;fill:white;}
 /* guida modules */
 .guide-hero{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:16px;padding:28px 32px;color:#fff;margin-bottom:20px;}
-.guide-hero h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:7px;}
+.guide-hero h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.5rem;margin-bottom:7px;}
 .guide-hero p{font-size:.86rem;opacity:.6;max-width:460px;line-height:1.65;}
 .module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
 .module-card{background:var(--surface,#fff);border-radius:14px;overflow:hidden;border:1px solid #eef0f8;cursor:pointer;transition:transform .2s,box-shadow .2s;}
@@ -293,7 +295,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 .l-breadcrumb{font-size:.76rem;color:var(--light);margin-bottom:18px;display:flex;align-items:center;gap:5px;}
 .l-breadcrumb span{cursor:pointer;transition:color .2s;}
 .l-breadcrumb span:hover{color:var(--heading,var(--navy));}
-.l-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--heading,var(--navy));margin-bottom:6px;}
+.l-title{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.5rem;color:var(--heading,var(--navy));margin-bottom:6px;}
 .l-meta{font-size:.76rem;color:var(--light);margin-bottom:22px;display:flex;gap:14px;}
 .l-body h3{font-size:1rem;font-weight:600;color:var(--heading,var(--navy));margin:20px 0 8px;}
 .l-body p{font-size:.88rem;color:var(--mid);line-height:1.8;margin-bottom:10px;}
@@ -311,7 +313,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 /* profile panel */
 .profile-header{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:18px;padding:28px 32px;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:20px;}
 .profile-av-lg{width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:#fff;background:rgba(255,255,255,.15);flex-shrink:0;}
-.profile-info h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:3px;}
+.profile-info h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.3rem;margin-bottom:3px;}
 .profile-info p{font-size:.82rem;opacity:.6;}
 .vbadge{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.2);border:1px solid rgba(34,197,94,.3);padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;color:#4ade80;margin-top:6px;}
 
@@ -325,7 +327,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 /* SCHENGLY_EXAMS_CLOUD_UI_V1 */
 .sce-wrap{display:grid;gap:18px;max-width:1120px;margin:0 auto 38px}
 .sce-hero{background:linear-gradient(115deg,#17224c,#273b7b);color:#fff;border-radius:18px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.sce-hero h2{font-family:'Playfair Display',serif;font-size:1.45rem;margin:0 0 7px;color:#fff}
+.sce-hero h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.45rem;margin:0 0 7px;color:#fff}
 .sce-hero p{font-size:.83rem;line-height:1.55;color:#d9e0f4;max-width:610px}
 .sce-hero-tag{font-size:.69rem;font-weight:700;color:#f4e4af;border:1px solid #b9a16b;border-radius:20px;padding:7px 11px;white-space:nowrap}
 .sce-message{font-size:.82rem;line-height:1.5;color:#274b67;min-height:20px;padding:0 3px}
@@ -368,9 +370,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 <link rel="stylesheet" href="schengly-v9-liquid-city.css" data-sch-v9="SCHENGLY_V9_LIQUID_CITY">
 <link rel="stylesheet" href="schengly-v10-fluid-gps-night.css" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT">
 <link rel="stylesheet" href="schengly-moduli-ai.css?v=2" data-schengly="SCHENGLY_MODULI_AI_V1">
+<link rel="stylesheet" href="schengly-bando-viaggio.css?v=7">
+<script src="schengly-sfuma.js?v=3"></script><link rel="stylesheet" href="schengly-sfuma.css?v=3"><script src="schengly-icone.js?v=1" defer></script><link rel="stylesheet" href="schengly-menu-fluido.css?v=2"><script src="schengly-menu-fluido.js?v=2" defer></script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="night-brand-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0 0.8683287 -0.8894101 0.6088929 0.5449025 0 0.7356147 -0.7197804 -0.3165145 1.4409778 0 0.5953171 0 0 0 1 0"/></filter></defs></svg><div class="demo-note">Versione dimostrativa · dati di esempio · nessuna registrazione o chat reale</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="night-brand-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0 0.8683287 -0.8894101 0.6088929 0.5449025 0 0.7356147 -0.7197804 -0.3165145 1.4409778 0 0.5953171 0 0 0 1 0"/></filter></defs></svg>
 
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="sidebar-white-cap" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0.0000000 0.8683287 -0.8894101 0.6088929 0.5449025 0.0000000 0.7356147 -0.7197804 -0.3165145 1.4409778 0.0000000 0.5953171 0 0 0 1 0"/></filter></defs></svg>
 <!-- SIDEBAR -->
@@ -380,7 +384,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
   </div>
   <div class="sb-user">
     <div class="sb-av">S</div>
-    <div><div class="sb-uname">Studente</div><div class="sb-urole">🎓 Profilo studente · demo</div></div>
+    <div><div class="sb-uname">Studente</div><div class="sb-urole">🎓 Profilo studente</div></div>
   </div>
   <nav class="sb-nav">
     <div class="sb-sec">Panoramica</div>
@@ -488,14 +492,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
     <!-- GUIDA -->
     <div class="panel" id="panel-guida">
       <div id="guida-mods">
-        <div class="guide-hero"><h2>Guida Completa Erasmus & Programmi EU</h2><p>Tutto quello che devi sapere — dalla prima domanda alla partenza. Spiegato chiaramente, senza burocrazia inutile.</p></div>
+        <div class="guide-hero"><h2>Guida Erasmus</h2><p>Le basi per capire il bando e preparare la partenza, in poche righe. Per i dettagli vale sempre il bando della tua università.</p></div>
         <div class="module-grid">
-          <div class="module-card" onclick="showLesson('cos-erasmus')"><div class="mc-top"><div class="mc-ico">🌍</div><h3>Cos'è l'Erasmus e perché farlo</h3><p>I benefici reali, cosa cambia nella vita e perché il 95% lo rifarebbe.</p></div><div class="mc-bot"><span class="mc-lessons">3 lezioni · 15 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
-          <div class="module-card" onclick="showLesson('bando')"><div class="mc-top"><div class="mc-ico">📄</div><h3>Come leggere un bando</h3><p>Sezione per sezione: cosa guardare, cosa ignorare, le trappole più comuni.</p></div><div class="mc-bot"><span class="mc-lessons">4 lezioni · 20 min</span><span class="g-pill pill-new" style="font-size:.68rem">Consigliato</span><button class="mc-btn">Inizia →</button></div></div>
-          <div class="module-card" onclick="showLesson('la-guida')"><div class="mc-top"><div class="mc-ico">📝</div><h3>Il Learning Agreement</h3><p>Come compilarlo, quando modificarlo, come evitare problemi al ritorno.</p></div><div class="mc-bot"><span class="mc-lessons">5 lezioni · 25 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
-          <div class="module-card" onclick="showLesson('borsa')"><div class="mc-top"><div class="mc-ico">💶</div><h3>La Borsa Erasmus</h3><p>Quanto ti spetta, quando arriva, come integrarla con le borse regionali.</p></div><div class="mc-bot"><span class="mc-lessons">3 lezioni · 12 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
-          <div class="module-card" onclick="showLesson('altri-programmi')"><div class="mc-top"><div class="mc-ico">🇪🇺</div><h3>Altri Programmi EU</h3><p>Traineeship, Corpo Europeo di Solidarietà, borse Marie Curie e molto altro.</p></div><div class="mc-bot"><span class="mc-lessons">6 lezioni · 30 min</span><span class="g-pill pill-new" style="font-size:.68rem">Nuovo</span><button class="mc-btn">Inizia →</button></div></div>
-          <div class="module-card" onclick="showLesson('alloggio-guida')"><div class="mc-top"><div class="mc-ico">🏠</div><h3>Trovare Alloggio all'Estero</h3><p>Residenze, stanze private, coliving. Come cercare senza truffe.</p></div><div class="mc-bot"><span class="mc-lessons">4 lezioni · 18 min</span><span class="g-pill pill-free" style="font-size:.68rem">Gratuito</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('cos-erasmus')"><div class="mc-top"><div class="mc-ico">🌍</div><h3>Cos'è l'Erasmus e perché farlo</h3><p>Cos'è il programma e cosa può darti, in breve.</p></div><div class="mc-bot"><span class="mc-lessons">Lettura breve</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('bando')"><div class="mc-top"><div class="mc-ico">📄</div><h3>Come leggere un bando</h3><p>Le sei informazioni da cercare per prime.</p></div><div class="mc-bot"><span class="mc-lessons">Lettura breve</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('la-guida')"><div class="mc-top"><div class="mc-ico">📝</div><h3>Il Learning Agreement</h3><p>Cos'è e come scegliere gli esami.</p></div><div class="mc-bot"><span class="mc-lessons">Lettura breve</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('borsa')"><div class="mc-top"><div class="mc-ico">💶</div><h3>La Borsa Erasmus</h3><p>Da cosa dipende l'importo e dove trovarlo nel bando.</p></div><div class="mc-bot"><span class="mc-lessons">Lettura breve</span><button class="mc-btn">Inizia →</button></div></div>
+          <div class="module-card" onclick="showLesson('altri-programmi')"><div class="mc-top"><div class="mc-ico">🇪🇺</div><h3>Altri Programmi EU</h3><p>Traineeship, Corpo Europeo di Solidarietà e Marie Curie.</p></div><div class="mc-bot"><span class="mc-lessons">Lettura breve</span><button class="mc-btn">Inizia →</button></div></div>
         </div>
       </div>
       <div id="guida-lesson" style="display:none"><div class="lesson-view" id="lessonContent"></div></div>
@@ -588,7 +591,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
             <h2>Il mio Libretto</h2>
             <p>Organizza i tuoi esami e i crediti ECTS nel Cloud locale di Schengly. Soltanto la tua sessione autenticata può accedere a questi dati.</p>
           </div>
-          <span class="sce-hero-tag">Cloud privato · versione di prova</span>
+          <span class="sce-hero-tag">Cloud privato</span>
         </div>
         <p id="sce-message" class="sce-message" role="status" aria-live="polite">Apri il Libretto per verificare la connessione al Cloud.</p>
         <div class="sce-grid">
@@ -627,18 +630,18 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
             </div>
           </section>
         </div>
-        <p class="sce-footnote">I dati sono salvati nel backend locale collegato all'account. Non vengono trasferiti automaticamente al Learning Agreement né al motore di riconoscimento crediti. Non inserire documenti o dati sensibili in questa versione di prova.</p>
+        <p class="sce-footnote">I dati sono salvati nel backend locale collegato all'account. Non vengono trasferiti automaticamente al Learning Agreement né al motore di riconoscimento crediti. Non inserire documenti o dati sensibili.</p>
       </div>
     </div>
 
     <!-- PROFILO -->
     <div class="panel" id="panel-privacy"></div>
     <div class="panel" id="panel-profilo">
-      <div class="profile-header"><div class="profile-av-lg">S</div><div class="profile-info"><h2>Studente</h2><p>Economia · Università G. D'Annunzio · Madrid 🇪🇸</p><div class="vbadge">Profilo studente · demo</div></div></div>
+      <div class="profile-header"><div class="profile-av-lg">S</div><div class="profile-info"><h2>Studente</h2><p>Economia · Università G. D'Annunzio · Madrid 🇪🇸</p><div class="vbadge">Profilo studente</div></div></div>
       <!-- SCHENGLY_ACCOUNT_VISIBLE_V2 -->
       <section class="sca-card" aria-labelledby="sca-title">
-          <h3 id="sca-title">Il mio account · Cloud locale</h3>
-          <p>Questi dati provengono dal backend di prova e non dimostrano l'iscrizione ufficiale all'ateneo.</p>
+          <h3 id="sca-title">Il mio account</h3>
+          <p>I dati del tuo account Schengly, salvati sul Cloud.</p>
           <dl class="sca-facts">
             <div><dt>Email universitaria verificata</dt><dd id="sca-email">In attesa del Cloud…</dd></div>
             <div><dt>Corso selezionato</dt><dd id="sca-course">—</dd></div>
@@ -651,9 +654,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
           <p id="sca-status" class="sca-status" role="status" aria-live="polite"></p>
         </section>
         <section class="sca-card sca-danger" aria-labelledby="sca-delete-title">
-          <h3 id="sca-delete-title">Elimina account di prova</h3>
-          <p>Elimina dal <strong>database attivo</strong> la tua registrazione Cloud, i codici in attesa, i log legati alla tua email e <strong>tutte le tue sessioni</strong>. Cancella anche tutti i dati demo Schengly presenti su questo dispositivo, inclusi quelli di eventuali altri tester che l'hanno condiviso.</p>
-          <p>Non elimina copie di backup, database archiviati, file esportati, email ricevute o dati di altri servizi. È una funzione di prova, non una certificazione GDPR.</p>
+          <h3 id="sca-delete-title">Elimina il tuo account</h3>
+          <p>Elimina dal <strong>database attivo</strong> la tua registrazione Cloud, i codici in attesa, i log legati alla tua email e <strong>tutte le tue sessioni</strong>. Cancella anche tutti i dati Schengly salvati su questo dispositivo, compresi quelli di altre persone che lo usano.</p>
+          <p>Non elimina copie di backup, database archiviati, file esportati, email ricevute o dati di altri servizi.</p>
           <button type="button" id="sca-delete-open" class="sca-delete" disabled>Elimina account dal Cloud…</button>
         </section>
         <dialog id="sca-dialog" class="sca-dialog" aria-labelledby="sca-dialog-title">
@@ -676,12 +679,12 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
         </label>
       </div>
       <label class="sca-check"><input id="sca-confirm-understand" type="checkbox" required>
-              <span>Comprendo che saranno cancellati anche i dati demo locali su questo dispositivo e tutte le sessioni Cloud dell'account.</span>
+              <span>Comprendo che saranno cancellati anche i dati salvati su questo dispositivo e tutte le sessioni Cloud dell'account.</span>
             </label>
             <p id="sca-dialog-status" role="status" aria-live="polite"></p>
             <div class="sca-actions">
               <button id="sca-cancel" type="button" class="sca-secondary">Annulla</button>
-              <button id="sca-confirm-submit" type="submit" class="sca-delete" disabled>Elimina definitivamente l'account di prova</button>
+              <button id="sca-confirm-submit" type="submit" class="sca-delete" disabled>Elimina definitivamente l'account</button>
             </div>
           </form>
         </dialog>
@@ -799,11 +802,11 @@ document.addEventListener('click',e=>{const p=document.getElementById('npanel'),
 
 // ── GUIDE LESSONS ──
 const lessons={
-  'cos-erasmus':{title:"Cos'è l'Erasmus e perché dovresti farlo",time:'5 min',body:`<h3>Cos'è il programma Erasmus+?</h3><p>Erasmus+ è il programma dell'Unione Europea per l'istruzione e la formazione. Nato nel 1987 con 3.000 studenti, oggi coinvolge oltre 3,5 milioni di persone ogni anno.</p><h3>Perché dovresti farlo</h3><ul><li><strong>Crescita personale:</strong> impari a gestire burocrazia straniera, trovare casa, fare amicizia da zero.</li><li><strong>CV:</strong> l'esperienza internazionale è tra i fattori più valutati dai recruiter europei.</li><li><strong>Lingua:</strong> 3 mesi di immersione totale equivalgono a 2 anni di corsi.</li><li><strong>Borsa mensile:</strong> ricevi €400–600/mese dall'EU più eventuali integrazioni universitarie.</li></ul><div class="tip-box"><div class="tl">💡 Lo sapevi?</div><p>Il 95% degli studenti che hanno fatto l'Erasmus afferma che lo rifarrebbe. È l'esperienza con il tasso di soddisfazione più alto in assoluto.</p></div>`},
-  'bando':{title:"Come leggere un bando Erasmus senza impazzire",time:'8 min',body:`<h3>Il bando è il tuo contratto</h3><p>Il bando Erasmus è il documento ufficiale della tua università che definisce regole, scadenze e procedure. Può arrivare a 40 pagine — ma contiene solo 6 informazioni davvero importanti.</p><h3>Le 6 cose da trovare nel bando</h3><ul><li><strong>1. La scadenza</strong> — saltarla significa aspettare un anno.</li><li><strong>2. I requisiti</strong> — media minima, CFU minimi, anno di corso.</li><li><strong>3. Le sedi disponibili</strong> — solo quelle puoi scegliere.</li><li><strong>4. La borsa mensile</strong> — varia per paese di destinazione.</li><li><strong>5. I documenti</strong> — domanda, carriera, lettera motivazionale, certificato linguistico.</li><li><strong>6. La selezione</strong> — come vengono scelti gli studenti.</li></ul><div class="tip-box"><div class="tl">💡 Schengly fa questo per te</div><p>Carica il PDF nella sezione Bandi — l'AI estrae tutte queste informazioni automaticamente.</p></div>`},
-  'la-guida':{title:"Il Learning Agreement: la guida definitiva",time:'10 min',body:`<h3>Cos'è il Learning Agreement?</h3><p>Il LA è il contratto accademico tra te, la tua università e quella ospitante. Stabilisce quali esami seguirai all'estero e quali materie italiane verranno riconosciute al ritorno.</p><p>Senza LA firmato non puoi partire. Con un LA fatto male rischi di non vederti riconoscere gli esami.</p><div class="tip-box"><div class="tl">📋 Struttura del LA</div><p><strong>Tabella A</strong>: esami che farai all'estero · <strong>Tabella B</strong>: esami italiani sostituiti · <strong>Tabella C</strong>: modifiche in corso di mobilità.</p></div><h3>Come scegliere gli esami</h3><ul><li>Verifica che l'università ospitante offra quegli esami nel tuo semestre.</li><li>Controlla i crediti ECTS — non sempre corrispondono 1:1 ai CFU italiani.</li><li>Quando saranno disponibili, consulta le convalide approvate su Schengly: vedrai cosa hanno scelto studenti come te.</li></ul><div class="warn-box"><div class="wl">⚠️ Errore comune</div><p>Non aspettare l'ultimo momento per far firmare il LA. Inizia almeno 6 settimane prima della partenza.</p></div>`},
-  'borsa':{title:"La Borsa Erasmus: tutto quello che devi sapere",time:'12 min',body:`<h3>Quanto prenderai ogni mese</h3><p>La borsa Erasmus+ 2025 è divisa per fasce di costo della vita del paese di destinazione:</p><ul><li><strong>Paesi costosi</strong> (Danimarca, Svezia, UK...): <strong>€600/mese</strong></li><li><strong>Paesi medi</strong> (Germania, Francia, Spagna, Portogallo...): <strong>€500/mese</strong></li><li><strong>Paesi economici</strong> (Polonia, Romania, Bulgaria...): <strong>€400/mese</strong></li></ul><div class="tip-box"><div class="tl">💡 Borse integrative</div><p>Molte università italiane aggiungono €100–300/mese. Alcune regioni hanno fondi dedicati. Puoi cumulare più fonti!</p></div>`},
-  'altri-programmi':{title:"Oltre l'Erasmus: tutti i programmi EU per studenti",time:'15 min',body:`<h3>Erasmus+ Traineeship</h3><p>Tirocinio retribuito in un'azienda europea. 2–12 mesi, borsa €500–700/mese, riconoscibile come stage curriculare.</p><h3>Corpo Europeo di Solidarietà</h3><p>Volontariato in Europa. Vitto, alloggio e pocket money coperti al 100%. Fino ai 30 anni.</p><h3>Borse Marie Curie</h3><p>Per dottorandi e ricercatori. Le più prestigiose borse europee per la ricerca scientifica.</p><div class="tip-box"><div class="tl">💡 In arrivo su Schengly</div><p>Stiamo espandendo la piattaforma per coprire tutti questi programmi. Iscriviti alla waitlist!</p></div>`},
+  'cos-erasmus':{title:"Cos'è l'Erasmus e perché farlo",time:'1 min',body:`<h3>Cos'è il programma Erasmus+?</h3><p>Erasmus+ è il programma dell'Unione Europea per l'istruzione e la formazione. Ti permette di studiare o fare un tirocinio in un altro paese europeo, con gli esami riconosciuti al ritorno.</p><h3>Perché farlo</h3><ul><li><strong>Crescita personale:</strong> impari a gestire la burocrazia di un altro paese, trovare casa, fare amicizia da zero.</li><li><strong>CV:</strong> un periodo di studio all'estero si nota.</li><li><strong>Lingua:</strong> usarla tutti i giorni ti fa migliorare più in fretta.</li><li><strong>Borsa:</strong> ricevi un contributo ogni mese; l'importo dipende dal paese e dal bando della tua università.</li></ul><div class="tip-box"><div class="tl">💡 Da dove partire</div><p>Il primo passo è il bando della tua università: lì trovi sedi, requisiti e scadenze. Caricalo nella sezione Bandi.</p></div>`},
+  'bando':{title:"Come leggere un bando Erasmus senza impazzire",time:'1 min',body:`<h3>Il bando è il tuo contratto</h3><p>Il bando Erasmus è il documento ufficiale della tua università che definisce regole, scadenze e procedure. Spesso è lungo, ma le informazioni da trovare per prime sono sei.</p><h3>Le 6 cose da trovare nel bando</h3><ul><li><strong>1. La scadenza</strong> — dopo, la domanda non viene più accettata.</li><li><strong>2. I requisiti</strong> — per esempio media, crediti e anno di corso.</li><li><strong>3. Le sedi disponibili</strong> — puoi scegliere solo tra quelle.</li><li><strong>4. La borsa mensile</strong> — cambia in base al paese di destinazione.</li><li><strong>5. I documenti</strong> — per esempio domanda, carriera, lettera motivazionale, certificato di lingua.</li><li><strong>6. La selezione</strong> — come vengono scelti gli studenti.</li></ul><div class="tip-box"><div class="tl">💡 Schengly ti aiuta</div><p>Carica il PDF nella sezione Bandi: l'IA cerca queste informazioni per te. Controlla sempre sul bando ufficiale.</p></div>`},
+  'la-guida':{title:"Il Learning Agreement",time:'1 min',body:`<h3>Cos'è il Learning Agreement?</h3><p>Il Learning Agreement è l'accordo tra te, la tua università e quella che ti ospita. Dice quali esami seguirai all'estero e quali ti verranno riconosciuti al ritorno.</p><p>Di solito va firmato da tutti prima della partenza. Se è fatto male, rischi che alcuni esami non vengano riconosciuti.</p><div class="tip-box"><div class="tl">📋 Come è fatto</div><p><strong>Tabella A</strong>: gli esami che farai all'estero · <strong>Tabella B</strong>: gli esami che ti verranno riconosciuti a casa. Le modifiche durante la mobilità si segnano in una parte a parte.</p></div><h3>Come scegliere gli esami</h3><ul><li>Verifica che l'università che ti ospita offra quegli esami nel tuo semestre.</li><li>Controlla i crediti ECTS: non sempre corrispondono uno a uno ai CFU italiani.</li><li>Chiedi al tuo docente di riferimento prima di decidere.</li></ul><div class="warn-box"><div class="wl">⚠️ Errore comune</div><p>Non aspettare l'ultimo momento: le firme richiedono tempo.</p></div>`},
+  'borsa':{title:"La Borsa Erasmus",time:'1 min',body:`<h3>Quanto prenderai ogni mese</h3><p>L'importo mensile dipende dal paese di destinazione. L'Unione Europea divide i paesi in tre fasce di costo della vita:</p><ul><li><strong>Fascia alta</strong>: per esempio Danimarca, Svezia, Finlandia, Irlanda</li><li><strong>Fascia media</strong>: per esempio Germania, Francia, Spagna, Portogallo</li><li><strong>Fascia bassa</strong>: per esempio Polonia, Romania, Bulgaria, Croazia</li></ul><p>Le cifre esatte cambiano di anno in anno: le trovi nel bando della tua università.</p><div class="tip-box"><div class="tl">💡 Contributi in più</div><p>Alcune università e regioni aggiungono altri contributi. Cerca la parte sulle borse nel bando.</p></div>`},
+  'altri-programmi':{title:"Oltre l'Erasmus: altri programmi EU per studenti",time:'1 min',body:`<h3>Erasmus+ Traineeship</h3><p>Un tirocinio in un'azienda o un ente europeo, da 2 a 12 mesi, con un contributo mensile. Spesso può valere come tirocinio per il tuo corso: chiedi alla tua segreteria.</p><h3>Corpo Europeo di Solidarietà</h3><p>Volontariato in Europa per ragazzi dai 18 ai 30 anni. Di solito viaggio, vitto e alloggio sono coperti.</p><h3>Azioni Marie Skłodowska-Curie</h3><p>Borse europee per dottorandi e ricercatori.</p>`},
 };
 function showLesson(id){
   const l=lessons[id];if(!l)return;
@@ -832,7 +835,9 @@ document.querySelector('.menu-shade').onclick=()=>{document.body.classList.remov
 document.querySelectorAll('.sidebar button').forEach(b=>b.addEventListener('click',()=>{document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');}));
 </script><script src="city.js"></script><script src="navigation.js"></script><script src="calls.js"></script><script src="credits.js"></script><script src="matches-model.js"></script><script src="matches.js"></script><script src="privacy-data.js?v=3"></script><script src="privacy.js"></script><script src="cloud-account.js?v=6"></script><script src="schengly-exams-cloud.js?v=1"></script>
 <script src="schengly-cloud-api.js?v=3"></script>
-<script src="schengly-ai-calls.js?v=2"></script>
+<script src="schengly-europa.js?v=1"></script>
+<script src="schengly-bando-viaggio.js?v=6"></script>
+<script src="schengly-ai-calls.js?v=5"></script>
 <script src="schengly-ola.js?v=2"></script><script src="schengly-minimal-v2.js" defer data-schengly-ui="SCHENGLY_MINIMAL_UI_V2"></script>
 <script src="schengly-v9-liquid-city.js" defer data-sch-v9="SCHENGLY_V9_LIQUID_CITY"></script>
 <script defer src="schengly-v10-fluid-gps-night.js" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT"></script>

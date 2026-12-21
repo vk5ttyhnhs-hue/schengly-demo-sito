@@ -2,10 +2,11 @@
 <html lang="it">
 <head>
 <script src="demo-cloud.js"></script>
+<script src="schengly-rollout.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Schengly — Il tuo viaggio Erasmus inizia qui</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --navy:#1a2456;--navy-mid:#243070;--navy-deep:#0f1635;
@@ -20,7 +21,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,240,232,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,.18);}
-.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--heading,var(--navy));text-decoration:none;}
+.nav-logo{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.4rem;font-weight:700;color:var(--heading,var(--navy));text-decoration:none;}
 .nav-right{display:flex;gap:14px;align-items:center;}
 .nav-link{font-size:.88rem;font-weight:500;color:var(--mid);text-decoration:none;transition:color .2s;}
 .nav-link:hover{color:var(--heading,var(--navy));}
@@ -43,7 +44,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 
 .hero-logo{position:relative;z-index:1;margin-bottom:20px;animation:fadeUp .8s .1s ease both;}
 
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6.5vw,5.5rem);font-weight:900;line-height:1.06;color:var(--heading,var(--navy));position:relative;z-index:1;animation:fadeUp .8s .2s ease both;margin-bottom:14px;}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.8rem,6.5vw,5.5rem);font-weight:900;line-height:1.06;color:var(--heading,var(--navy));position:relative;z-index:1;animation:fadeUp .8s .2s ease both;margin-bottom:14px;}
 .hero h1 em{font-style:italic;color:var(--gold);}
 .hero-sub{font-size:clamp(.95rem,1.8vw,1.15rem);color:var(--mid);font-weight:300;max-width:520px;line-height:1.75;position:relative;z-index:1;animation:fadeUp .8s .3s ease both;margin-bottom:40px;}
 
@@ -67,7 +68,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 
 /* STATS */
 .stats{display:flex;gap:44px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;animation:fadeUp .8s .6s ease both;margin-top:56px;}
-.stat .n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--heading,var(--navy));}
+.stat .n{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.9rem;font-weight:700;color:var(--heading,var(--navy));}
 .stat .l{font-size:.76rem;color:var(--light);margin-top:2px;}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
@@ -76,7 +77,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 .features{padding:90px 24px;background:var(--white);}
 .container{max-width:1100px;margin:0 auto;}
 .sec-label{font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
-.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--heading,var(--navy));line-height:1.15;margin-bottom:12px;}
+.sec-title{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--heading,var(--navy));line-height:1.15;margin-bottom:12px;}
 .sec-sub{font-size:.95rem;color:var(--mid);max-width:500px;line-height:1.75;}
 .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:52px;}
 .feat-card{background:var(--cream);border-radius:18px;padding:32px;border:1px solid rgba(201,168,76,.13);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;}
@@ -96,7 +97,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 .how-step{padding:38px 32px;background:rgba(255,255,255,.03);border-right:1px solid rgba(255,255,255,.08);position:relative;transition:background .25s;}
 .how-step:last-child{border-right:none;}
 .how-step:hover{background:rgba(255,255,255,.07);}
-.step-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(201,168,76,.12);position:absolute;top:18px;right:24px;}
+.step-n{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:3.5rem;font-weight:900;color:rgba(201,168,76,.12);position:absolute;top:18px;right:24px;}
 .step-ico{width:46px;height:46px;border-radius:12px;background:rgba(201,168,76,.14);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px;}
 .how-step h3{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:8px;}
 .how-step p{font-size:.85rem;color:rgba(255,255,255,.48);line-height:1.7;}
@@ -114,7 +115,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 
 /* CTA FINAL */
 .cta-final{padding:90px 24px;background:var(--navy);text-align:center;}
-.cta-final h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--white);margin-bottom:12px;}
+.cta-final h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--white);margin-bottom:12px;}
 .cta-final p{font-size:.95rem;color:rgba(255,255,255,.5);max-width:480px;margin:0 auto 36px;line-height:1.75;}
 .cta-gold{background:var(--gold);color:var(--navy-deep);padding:14px 32px;border-radius:50px;font-size:.95rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-block;}
 .cta-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.4);}
@@ -122,7 +123,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 /* FOOTER */
 footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255,.38);}
 .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:32px;}
-.footer-brand .name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--white);margin-bottom:6px;}
+.footer-brand .name{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:var(--white);margin-bottom:6px;}
 .footer-brand p{font-size:.82rem;max-width:230px;line-height:1.6;}
 .footer-col h4{font-size:.76rem;font-weight:600;color:rgba(255,255,255,.6);margin-bottom:10px;letter-spacing:.07em;text-transform:uppercase;}
 .footer-col a{display:block;font-size:.82rem;color:rgba(255,255,255,.38);text-decoration:none;margin-bottom:6px;transition:color .2s;}
@@ -139,21 +140,22 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
   footer{padding:36px 18px 20px;}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2456"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="app.css"><script src="app.js" defer></script><script src="avatar.js" defer></script><link rel="stylesheet" href="theme.css"><script src="theme.js"></script><link rel="stylesheet" href="schengly-welcome-v3.css" data-welcome="SCHENGLY_WELCOME_MINIMAL_V3">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a2456"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="stylesheet" href="app.css"><script src="app.js" defer></script><script src="avatar.js" defer></script><link rel="stylesheet" href="theme.css"><script src="theme.js"></script><link rel="stylesheet" href="schengly-welcome-v3.css" data-welcome="SCHENGLY_WELCOME_MINIMAL_V3"><link rel="stylesheet" href="schengly-monumenti.css">
 <link rel="stylesheet" href="schengly-v4-landing-fix.css" data-sch-v4="SCHENGLY_LAYOUT_LIQUID_NAV_V4">
 <link rel="stylesheet" href="schengly-v5-theme.css" data-sch-v5="SCHENGLY_GLOBAL_APPEARANCE_V5">
 <link rel="stylesheet" href="schengly-v9-liquid-city.css" data-sch-v9="SCHENGLY_V9_LIQUID_CITY">
 <link rel="stylesheet" href="schengly-v10-fluid-gps-night.css" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT">
+<script src="schengly-sfuma.js?v=3"></script><link rel="stylesheet" href="schengly-sfuma.css?v=3"><script src="schengly-icone.js?v=1" defer></script>
+<style>/* SCHENGLY_TITOLO_HOME_PLAYFAIR */ .hero h1{letter-spacing:-.01em!important}</style>
 </head>
 <body class="smw3">
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="night-brand-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0 0.8683287 -0.8894101 0.6088929 0.5449025 0 0.7356147 -0.7197804 -0.3165145 1.4409778 0 0.5953171 0 0 0 1 0"/></filter></defs></svg><div class="demo-note">Versione dimostrativa · dati di esempio · nessuna registrazione o chat reale</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="night-brand-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.0498707 -0.4616676 0.6432097 0 0.8683287 -0.8894101 0.6088929 0.5449025 0 0.7356147 -0.7197804 -0.3165145 1.4409778 0 0.5953171 0 0 0 1 0"/></filter></defs></svg>
 
 <nav>
   <a href="index.html" class="nav-logo"><img class="brand-logo" src="assets/logo.png" alt="Schengly"></a>
   <div class="nav-right">
-    <a href="#features" class="nav-link">Features</a>
+    <a href="#features" class="nav-link">Funzioni</a>
     <a href="#come-funziona" class="nav-link">Come funziona</a>
-    <a href="registrazione.html?role=universita" class="nav-btn outline">Sei un'università?</a>
     <a href="registrazione.html" class="nav-btn solid">Accedi / Registrati</a>
   </div>
 </nav>
@@ -162,16 +164,14 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
   <div class="hero-bg"></div>
   <div class="stars-container" id="stars"></div>
 
-  <div class="hero-badge"><span class="dot"></span>Il Facebook dell'Erasmus — finalmente</div>
 
   <div class="hero-logo"><img class="hero-brand" src="assets/logo.png" alt="Schengly"></div>
 
   <h1>Il tuo viaggio<br><em>Erasmus</em> inizia qui</h1>
-  <p class="hero-sub">L'ecosistema che sostituisce i gruppi WhatsApp e Facebook — bandi, community, alloggi, guida didattica e AI, tutto in un unico posto.</p>
+  <p class="hero-sub">Carica il bando Erasmus: l'IA lo legge per te e ti dice sedi, requisiti e scadenze.</p>
 
   <div class="hero-ctas">
     <a href="registrazione.html?role=studente" class="cta-btn cta-primary">Sono uno studente →</a>
-    <a href="registrazione.html?role=universita" class="cta-btn cta-secondary">Sono un'università</a>
   </div>
 
   <div class="role-section">
@@ -180,12 +180,7 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
       <a href="registrazione.html?role=studente" class="role-card">
         <div class="rc-ico">🎓</div>
         <div class="rc-title">Studente</div>
-        <div class="rc-desc">Bandi, match sedi, community, alloggi e guida Erasmus completa</div>
-      </a>
-      <a href="registrazione.html?role=universita" class="role-card">
-        <div class="rc-ico">🏛️</div>
-        <div class="rc-title">Università</div>
-        <div class="rc-desc">Pubblica bandi, gestisci studenti e comunica i requisiti</div>
+        <div class="rc-desc">Carica il bando e scopri sedi, requisiti e scadenze</div>
       </a>
       <a href="#features" class="role-card">
         <div class="rc-ico">📚</div>
@@ -194,28 +189,22 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
       </a>
     </div>
   </div>
-
-  <div class="stats">
-    <div class="stat"><div class="n">300K+</div><div class="l">Studenti Erasmus/anno</div></div>
-    <div class="stat"><div class="n">32</div><div class="l">Paesi disponibili</div></div>
-    <div class="stat"><div class="n">1.2K+</div><div class="l">In lista d'attesa</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">Competitor completi</div></div>
-  </div>
+  <div class="hero-fade" aria-hidden="true"></div>
 </section>
 
 <!-- FEATURES -->
 <section class="features" id="features">
   <div class="container">
     <span class="sec-label">Funzionalità</span>
-    <h2 class="sec-title reveal">Tutto quello che ti serve,<br>in un unico posto</h2>
-    <p class="sec-sub reveal">Dalla prima lettura del bando all'ultimo aperitivo nella tua città Erasmus.</p>
+    <h2 class="sec-title reveal">Si parte dal bando,<br>il resto arriva presto</h2>
+    <p class="sec-sub reveal">Oggi Schengly legge il bando Erasmus per te. Le altre funzioni arrivano una alla volta.</p>
     <div class="features-grid">
-      <div class="feat-card reveal"><div class="feat-ico">🤖</div><h3>Analisi AI del Bando</h3><p>Carica il PDF e ricevi un riassunto chiaro: scadenze, sedi, requisiti e documenti. Da 40 pagine a una schermata.</p><span class="feat-tag">AI-Powered</span></div>
-      <div class="feat-card reveal"><div class="feat-ico">📊</div><h3>Match Personalizzato</h3><p>Confronta le sedi del tuo bando con percorso di studi, lingue, periodo e budget. Scopri cosa è in linea e cosa devi verificare.</p><span class="feat-tag">Personalizzato</span></div>
-      <div class="feat-card reveal"><div class="feat-ico">📝</div><h3>Learning Agreement</h3><p>Guida passo-passo al documento più importante del tuo Erasmus, con le convalide di chi ci è già passato, man mano che vengono approvate.</p><span class="feat-tag">Burocrazia facile</span></div>
-      <div class="feat-card reveal"><div class="feat-ico">💬</div><h3>Community Geolocalizzata</h3><p>Feed, chat in tempo reale e canali tematici — solo con studenti Erasmus verificati nella tua città.</p><span class="feat-tag">Real-time</span></div>
-      <div class="feat-card reveal"><div class="feat-ico">🏠</div><h3>Alloggi Verificati</h3><p>Residenze universitarie, privati e agenzie partner. Tutto in un posto, senza truffe, con filtri per budget e quartiere.</p><span class="feat-tag">Partnership</span></div>
-      <div class="feat-card reveal"><div class="feat-ico">🏛️</div><h3>Portale Università</h3><p>Le università pubblicano bandi, gestiscono candidature e comunicano con i loro studenti direttamente dalla piattaforma.</p><span class="feat-tag">B2B + B2C</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">🤖</div><h3>L'IA legge il bando</h3><p>Carica il PDF del bando e ricevi in una schermata sedi, scadenze, requisiti e borse. Controlla sempre sul bando ufficiale.</p><span class="feat-tag">Disponibile</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">📚</div><h3>Guida Erasmus</h3><p>Le basi spiegate in breve: come leggere un bando, come funziona la borsa, cos'è il Learning Agreement.</p><span class="feat-tag">Disponibile</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">📝</div><h3>Learning Agreement</h3><p>Un aiuto passo passo per scegliere gli esami e compilare il Learning Agreement.</p><span class="feat-tag">In arrivo</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">💬</div><h3>Community</h3><p>Feed e canali con gli studenti Erasmus della tua città.</p><span class="feat-tag">In arrivo</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">🏠</div><h3>Alloggi</h3><p>Residenze e stanze nella tua città Erasmus, con filtri per budget e quartiere.</p><span class="feat-tag">In arrivo</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">📊</div><h3>Match con le sedi</h3><p>Confronta le sedi del bando con il tuo percorso di studi e le lingue che conosci.</p><span class="feat-tag">In arrivo</span></div>
     </div>
   </div>
 </section>
@@ -224,60 +213,45 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
 <section class="how" id="come-funziona">
   <div class="container">
     <span class="sec-label" style="color:var(--gold)">Come funziona</span>
-    <h2 class="sec-title reveal">Prima. Durante. Dopo.</h2>
-    <p class="sec-sub reveal">Schengly ti accompagna in ogni fase dell'esperienza europea.</p>
+    <h2 class="sec-title reveal">Tre passi</h2>
+    <p class="sec-sub reveal">Dal PDF del bando alle risposte, senza leggere decine di pagine.</p>
     <div class="how-steps">
-      <div class="how-step reveal"><div class="step-n">01</div><div class="step-ico">📄</div><h3>Prima — Burocrazia</h3><p>Carica il bando, scopri i tuoi match, compila il Learning Agreement. L'AI fa il lavoro pesante.</p></div>
-      <div class="how-step reveal"><div class="step-n">02</div><div class="step-ico">✈️</div><h3>Durante — Vita</h3><p>Community locale, alloggi, mercatino Erasmus, chat per quartiere. La tua guida quotidiana nella nuova città.</p></div>
-      <div class="how-step reveal"><div class="step-n">03</div><div class="step-ico">🔄</div><h3>Dopo — Ritorno</h3><p>Convalide degli esami, recensioni della sede, networking alumni. Il tuo contributo aiuta chi viene dopo di te.</p></div>
+      <div class="how-step reveal"><div class="step-n">01</div><div class="step-ico">✉️</div><h3>Accedi</h3><p>Entra con la tua email @studenti.unich.it: ti mandiamo un codice di 6 cifre.</p></div>
+      <div class="how-step reveal"><div class="step-n">02</div><div class="step-ico">📄</div><h3>Carica il bando</h3><p>Scegli il PDF del bando Erasmus, oppure incolla il testo.</p></div>
+      <div class="how-step reveal"><div class="step-n">03</div><div class="step-ico">🗺️</div><h3>Leggi le risposte</h3><p>Vedi sedi, requisiti, scadenze e borse, anche sulla mappa. Poi controlla sempre sul bando ufficiale.</p></div>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials">
-  <div class="container">
-    <span class="sec-label">Esempi · recensioni dimostrative</span>
-    <h2 class="sec-title reveal">Come potrebbe aiutarti</h2>
-    <p class="recensioni-esempio" style="font-size:.9rem;color:var(--mid);margin:-8px 0 24px">Queste recensioni sono esempi scritti da noi, non opinioni di studenti reali. Le recensioni vere arriveranno con i primi utenti.</p>
-    <div class="test-grid">
-      <div class="test-card reveal">
-        <div class="test-stars">Esempio</div>
-        <div class="test-text">"Ho trovato stanza a Malasaña in 2 giorni. Cercavo da 3 settimane su gruppi Facebook senza risultati."</div>
-        <div class="test-author"><div class="test-av" style="background:#e85d9a">G</div><div><div class="test-name">Giulia R.</div><div class="test-sub">Psicologia · Madrid 🇪🇸</div></div></div>
-      </div>
-      <div class="test-card reveal">
-        <div class="test-stars">Esempio</div>
-        <div class="test-text">"L'AI ha letto il mio bando di 38 pagine e in 30 secondi mi ha detto esattamente cosa fare. Incredibile."</div>
-        <div class="test-author"><div class="test-av" style="background:#4f6ef7">M</div><div><div class="test-name">Marco T.</div><div class="test-sub">Ingegneria · Berlino 🇩🇪</div></div></div>
-      </div>
-      <div class="test-card reveal">
-        <div class="test-stars">Esempio</div>
-        <div class="test-text">"La guida passo passo al Learning Agreement mi ha tolto un sacco di dubbi prima di partire."</div>
-        <div class="test-author"><div class="test-av" style="background:#3db87a">C</div><div><div class="test-name">Chiara L.</div><div class="test-sub">Marketing · Lisbona 🇵🇹</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- CTA FINAL -->
 <section class="cta-final">
   <div class="container">
     <h2>Pronto a iniziare?</h2>
-    <p>Crea il tuo account gratuito in 2 minuti. Nessuna carta di credito richiesta.</p>
-    <a href="registrazione.html" class="cta-gold">Crea il tuo account →</a>
+    <p>Ti serve solo la tua email universitaria. È gratis.</p>
+    <a href="registrazione.html" class="cta-gold">Accedi con la tua email →</a>
   </div>
 </section>
 
 <footer>
   <div class="container">
     <div class="footer-top">
-      <div class="footer-brand"><div class="name"><img class="brand-logo footer-brand-img" src="assets/logo.png" alt="Schengly"></div><p>La piattaforma all-in-one per la mobilità universitaria europea.</p></div>
-      <div class="footer-col"><h4>Prodotto</h4><a href="#features">Features</a><a href="#come-funziona">Come funziona</a><a href="registrazione.html">Registrati</a></div>
-      <div class="footer-col"><h4>Per chi</h4><a href="registrazione.html?role=studente">Studenti</a><a href="registrazione.html?role=universita">Università</a></div>
+      <div class="footer-brand"><div class="name"><img class="brand-logo footer-brand-img" src="assets/logo.png" alt="Schengly"></div><p>L'IA che legge il bando Erasmus per te. Schengly è un progetto di studenti, non un servizio ufficiale dell'Università G. d'Annunzio.</p></div>
+      <div class="footer-col"><h4>Prodotto</h4><a href="#features">Funzioni</a><a href="#come-funziona">Come funziona</a><a href="registrazione.html">Accedi</a></div>
       <div class="footer-col"><h4>Contatti</h4><span><a href="privacy.html">Privacy e dati</a> · Contatti in preparazione</span></div>
     </div>
-    <div class="footer-bottom"><span>© 2025 Schengly. Tutti i diritti riservati.</span><span>Made with ❤️ for European students</span></div>
+    <details class="photo-credits"><summary>Crediti foto</summary><p>Foto da Wikimedia Commons, con colori e cielo modificati. Le versioni modificate restano sotto la stessa licenza.</p><ul>
+<li>Torre Eiffel, Parigi: Benh Lieu Song, <a href="https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg">pubblico dominio</a></li>
+<li>Colosseo, Roma: FeaturedPics, <a href="https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg">CC BY-SA 4.0</a></li>
+<li>Sagrada Família, Barcellona: Bernard Gagnon, <a href="https://commons.wikimedia.org/wiki/File:Sagrada_Familia_01.jpg">CC BY-SA 3.0</a></li>
+<li>Partenone, Atene: Steve Swayne, <a href="https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg">CC BY 2.0</a></li>
+<li>Torre di Belém, Lisbona: Maragato1976, <a href="https://commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_(Lisboa).jpg">CC BY-SA 3.0</a></li>
+<li>Di notte: Torre Eiffel nel 1889, autore sconosciuto, <a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Exposition_Universelle_at_night,_Paris,_1889.jpg">pubblico dominio</a></li>
+<li>Di notte: Colosseo, rmceoin, <a href="https://commons.wikimedia.org/wiki/File:Roma-colosseonotte.jpg">CC BY 2.0</a></li>
+<li>Di notte: Sagrada Família, Hendrik Manuels Stoops Lugo, <a href="https://commons.wikimedia.org/wiki/File:Sagrada_Familia,_December_2025,_Night.jpg">CC0</a></li>
+<li>Di notte: Partenone, Gosspil89, <a href="https://commons.wikimedia.org/wiki/File:The_Parthenon_at_Night..jpg">CC BY-SA 4.0</a></li>
+<li>Di notte: Torre di Belém, Ricardo Lopes, <a href="https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_at_Night.jpg">CC BY-SA 3.0</a></li>
+</ul></details><div class="footer-bottom"><span>© 2026 Schengly. Tutti i diritti riservati.</span><span>Made with ❤️ for European students</span></div>
   </div>
 </footer>
 
@@ -293,10 +267,8 @@ for(let i=0;i<16;i++){
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
-<script src="schengly-welcome-v3.js" defer data-welcome="SCHENGLY_WELCOME_MINIMAL_V3"></script>
+<script src="schengly-welcome-v3.js" defer data-welcome="SCHENGLY_WELCOME_MINIMAL_V3"></script><script src="schengly-europa-luci.js" defer></script><script src="schengly-monumenti.js" defer></script>
 <script src="schengly-v9-liquid-city.js" defer data-sch-v9="SCHENGLY_V9_LIQUID_CITY"></script>
 <script defer src="schengly-v10-fluid-gps-night.js" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT"></script>
-<!-- Only on the experimental Motion Lab branch: temporary device test entry. -->
-<a href="motion-lab.html" id="schengly-motion-lab-test" style="position:fixed;z-index:8000;bottom:calc(13px + env(safe-area-inset-bottom));left:13px;background:#18344f;color:#f7e8c9;border:1px solid rgba(218,237,255,.55);font:600 11px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:11px 13px;border-radius:99px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35)">✧ Motion Lab · Test</a>
 </body>
 </html>

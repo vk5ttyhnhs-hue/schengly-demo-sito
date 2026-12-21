@@ -18,7 +18,7 @@ async function logout(){
    backend = localStorage.getItem('schengly_cloud_backend_v1');
  } catch (_) {}
  const urlValido = typeof backend === 'string' &&
-   /^(?:http:\/\/(127\.0\.0\.1|localhost|[a-zA-Z0-9-]+\.local|(?:\d{1,3}\.){3}\d{1,3}):8787|https:\/\/schengly-dev\.example\.invalid)$/.test(backend);
+   /^(?:http:\/\/(127\.0\.0\.1|localhost|[a-zA-Z0-9-]+\.local|(?:\d{1,3}\.){3}\d{1,3}):8787|https:\/\/(?:www\.)?schengly\.it)$/.test(backend);
  if(token){
    if(!urlValido) {
      revocaNonConfermata = true;

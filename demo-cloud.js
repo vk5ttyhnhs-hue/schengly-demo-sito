@@ -148,3 +148,83 @@
     avviso(a.getAttribute('href') === '#revisioni' ? 'Nell’app vera qui c’è l’elenco completo delle revisioni.' : 'Nell’app vera qui si apre la revisione del Learning Agreement.');
   }, true);
 })();
+
+/* Versione 62: bandi letti dall'IA. Un bando INVENTATO registrato dal Cloud di prova; nessuna rete, niente salvato. */
+(() => {
+  'use strict';
+  const BANDO = {"id": "652ac028-8bb5-45b3-a76d-2909bbca904b", "title": "Bando dimostrativo Erasmus+ Studio 2027/2028", "source_name": "bando-erasmus-dimostrativo.pdf", "data": {"title": "Bando dimostrativo Erasmus+ Studio 2027/2028", "institution": "Università di prova (dati inventati)", "academic_year": "2027/2028", "mobility_type": "study", "deadlines": [{"label": "Domanda online", "date": "2027-02-26"}, {"label": "Pubblicazione della graduatoria", "date": "2027-04-15"}, {"label": "Accettazione della sede", "date": "2027-04-30"}], "requirements": [{"kind": "gpa_min", "description": "Media ponderata almeno 24/30", "value_number": 24.0, "language": null, "level": null, "study_levels": []}, {"kind": "credits_min", "description": "Almeno 40 CFU acquisiti alla data della domanda", "value_number": 40.0, "language": null, "level": null, "study_levels": []}, {"kind": "language_level", "description": "Inglese almeno B1", "value_number": null, "language": "en", "level": "B1", "study_levels": []}], "destinations": [{"university": "Universidad de Madrid (sede di prova)", "country": "Spagna", "city": "Madrid", "erasmus_code": "E PROVA01", "places": 4, "months": 5.0, "subject_area": "Economia", "study_levels": ["triennale", "magistrale"], "language": "es", "language_level": "B1"}, {"university": "Universitat de València (sede di prova)", "country": "Spagna", "city": "Valencia", "erasmus_code": "E PROVA02", "places": 3, "months": 5.0, "subject_area": "Economia", "study_levels": ["triennale"], "language": "es", "language_level": "B1"}, {"university": "Universidade do Porto (sede di prova)", "country": "Portogallo", "city": "Porto", "erasmus_code": "P PROVA03", "places": 2, "months": 10.0, "subject_area": "Economia", "study_levels": ["triennale", "magistrale"], "language": "en", "language_level": "B2"}, {"university": "Université de Lyon (sede di prova)", "country": "Francia", "city": "Lione", "erasmus_code": "F PROVA04", "places": 2, "months": 5.0, "subject_area": "Management", "study_levels": ["magistrale"], "language": "fr", "language_level": "B1"}, {"university": "Universität Wien (sede di prova)", "country": "Austria", "city": "Vienna", "erasmus_code": "A PROVA05", "places": 2, "months": 5.0, "subject_area": "Economia", "study_levels": ["triennale", "magistrale"], "language": "en", "language_level": "B2"}, {"university": "Uniwersytet w Krakowie (sede di prova)", "country": "Polonia", "city": "Cracovia", "erasmus_code": "PL PROVA06", "places": 3, "months": 5.0, "subject_area": "Economia", "study_levels": ["triennale"], "language": "en", "language_level": "B1"}], "grants": [{"label": "Gruppo 1", "countries": ["Austria", "Francia"], "monthly_amount_eur": 400.0}, {"label": "Gruppo 2", "countries": ["Spagna", "Portogallo"], "monthly_amount_eur": 350.0}, {"label": "Gruppo 3", "countries": ["Polonia"], "monthly_amount_eur": 300.0}], "scoring": [{"criterion": "gpa", "description": "Media: 0 punti a 18/30, 50 a 30/30", "max_points": 50.0, "input_min": 18.0, "input_max": 30.0}, {"criterion": "credits", "description": "CFU acquisiti: 0 punti a 40, 20 a 180", "max_points": 20.0, "input_min": 40.0, "input_max": 180.0}, {"criterion": "motivation", "description": "Lettera motivazionale", "max_points": 20.0, "input_min": null, "input_max": null}, {"criterion": "language", "description": "Certificazioni linguistiche ulteriori", "max_points": 10.0, "input_min": null, "input_max": null}], "max_total_points": 100.0, "uncertainties": ["Versione dimostrativa: bando e sedi sono inventati, non provengono da un bando reale."]}};
+  const K = 'demo_bandi_v62';
+  const leggi = () => { try { return JSON.parse(sessionStorage.getItem(K) || '[]'); } catch (_) { return []; } };
+  const scrivi = v => { try { sessionStorage.setItem(K, JSON.stringify(v)); } catch (_) { /* nulla */ } };
+  const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const LINGUE = {inglese: 'en', english: 'en', spagnolo: 'es', francese: 'fr', tedesco: 'de', portoghese: 'pt', polacco: 'pl'};
+  const cod = v => { if (!v) return null; const k = String(v).trim().toLowerCase(); return LINGUE[k] || k.slice(0, 2); };
+  const g = n => String(Math.round(n * 100) / 100);
+  function lingua(rows, langs, language, level, label) {
+    const c = cod(language);
+    if (!c || !CEFR.includes(level)) return rows.push({id: 'language', label, status: 'unknown', reason: 'Requisito linguistico non leggibile: verifica nel bando.'});
+    const dich = langs[c];
+    if (!dich) rows.push({id: 'language', label, status: 'unknown', reason: `Indica il tuo livello di ${language} per il confronto con ${level}.`});
+    else if (CEFR.indexOf(dich) >= CEFR.indexOf(level)) rows.push({id: 'language', label, status: 'yes', reason: `Livello dichiarato ${dich}, richiesto ${level}. Verifica le certificazioni ammesse.`});
+    else rows.push({id: 'language', label, status: 'no', reason: `Livello dichiarato ${dich}, richiesto ${level}.`});
+  }
+  // Stesso calcolo del Cloud (schengly_eligibility.py), rifatto qui per la demo.
+  function idoneita(call, p) {
+    const rows = [], langs = {};
+    for (const [k, v] of Object.entries(p.languages || {})) if (cod(k)) langs[cod(k)] = v;
+    for (const r of call.requirements || []) {
+      const v = r.value_number, label = r.description.slice(0, 120);
+      if (r.kind === 'gpa_min') rows.push(v == null || p.gpa_30 == null ? {id: 'gpa', label, status: 'unknown', reason: 'Inserisci la tua media in trentesimi per il confronto.'}
+        : {id: 'gpa', label, status: p.gpa_30 >= v ? 'yes' : 'no', reason: `Media dichiarata ${g(p.gpa_30)}, minimo ${g(v)}.`});
+      else if (r.kind === 'credits_min') rows.push(v == null || p.credits == null ? {id: 'credits', label, status: 'unknown', reason: 'Inserisci i CFU acquisiti per il confronto.'}
+        : {id: 'credits', label, status: p.credits >= v ? 'yes' : 'no', reason: `CFU dichiarati ${g(p.credits)}, minimo ${g(v)}.`});
+      else if (r.kind === 'language_level') lingua(rows, langs, r.language, r.level, label);
+      else rows.push({id: 'other', label, status: 'unknown', reason: 'Requisito da verificare manualmente nel bando.'});
+    }
+    const dests = call.destinations || [];
+    let dest = null;
+    if (p.destination_index != null && p.destination_index < dests.length) {
+      dest = dests[p.destination_index];
+      if (dest.language && dest.language_level) lingua(rows, langs, dest.language, dest.language_level, 'Lingua per ' + dest.university.slice(0, 80));
+      const amm = dest.study_levels || [];
+      if (amm.length && !p.study_level) rows.push({id: 'destination_level', label: 'Ciclo ammesso a ' + dest.university.slice(0, 80), status: 'unknown', reason: 'Indica il tuo ciclo di studi: questa sede accetta solo alcuni cicli.'});
+      else if (amm.length) { const ok = amm.includes(p.study_level); rows.push({id: 'destination_level', label: 'Ciclo ammesso a ' + dest.university.slice(0, 80), status: ok ? 'yes' : 'no', reason: ok ? 'Ciclo ammesso per questa sede.' : 'Ciclo non ammesso per questa sede.'}); }
+    }
+    const status = rows.some(r => r.status === 'no') ? 'missing' : (rows.some(r => r.status === 'unknown') || !rows.length ? 'check' : 'eligible');
+    const details = []; let lo = 0, hi = 0;
+    for (const c of call.scoring || []) {
+      const src = {gpa: p.gpa_30, credits: p.credits}[c.criterion];
+      if (c.max_points == null) { details.push({criterion: c.criterion, description: c.description, points: null, range: null, computed: false}); continue; }
+      if (src != null && c.input_min != null && c.input_max != null) {
+        const share = Math.max(0, Math.min(1, (src - c.input_min) / (c.input_max - c.input_min)));
+        const val = Math.round(share * c.max_points * 100) / 100; lo += val; hi += val;
+        details.push({criterion: c.criterion, description: c.description, points: val, range: [val, val], computed: true});
+      } else { hi += c.max_points; details.push({criterion: c.criterion, description: c.description, points: null, range: [0, c.max_points], computed: false}); }
+    }
+    let note = 'Stima del tuo punteggio secondo i criteri estratti; la posizione in graduatoria dipende dagli altri candidati.';
+    if (details.some(x => !x.computed)) note = 'Alcuni criteri non sono stimabili e contano da 0 al loro massimo. ' + note;
+    const score = {min: Math.round(lo * 100) / 100, max: Math.round(hi * 100) / 100, max_total: call.max_total_points, details, estimable: true, consistent: true, note};
+    let grant = null;
+    if (dest) {
+      const m = (call.grants || []).filter(x => (x.countries || []).includes(dest.country));
+      grant = !m.length ? {status: 'unknown', note: 'Il paese della sede non compare nei gruppi di borsa estratti: verifica nel bando.'} : (() => { const months = dest.months, amount = m[0].monthly_amount_eur; return {status: 'found', label: m[0].label, monthly_amount_eur: amount, estimated_total_eur: months && amount != null ? Math.round(amount * months * 100) / 100 : null}; })();
+    }
+    return {status, rows, score, grant};
+  }
+  const prima = window.__studente;
+  window.__studente = (u, metodo, corpo, risposta) => {
+    const p = u.pathname, id = (/^\/me\/calls\/([\w-]+)/.exec(p) || [])[1];
+    if (metodo === 'GET' && p === '/health') return risposta({status: 'ok', mode: 'local-demo', delivery: 'terminal', rollout: true});
+    if (metodo === 'GET' && p === '/me/calls') return risposta(leggi().map(({id, title, source_name, created_at}) => ({id, title, source_name, created_at})));
+    if (p === '/me/calls/extract' && metodo === 'POST') {
+      const nuovo = {...BANDO, created_at: Math.floor(Date.now() / 1000), source_name: corpo.filename || BANDO.source_name};
+      scrivi([nuovo, ...leggi().filter(x => x.id !== BANDO.id)]);
+      // Pausa breve per far vedere la lettura; nella demo il bando letto è sempre quello inventato.
+      return new Promise(ok => setTimeout(ok, 2200)).then(() => risposta({...nuovo, cached: false}, 201));
+    }
+    if (id && /\/eligibility$/.test(p) && metodo === 'POST') { const b = leggi().find(x => x.id === id); return b ? risposta(idoneita(b.data, corpo)) : risposta({detail: 'Non trovato'}, 404); }
+    if (id && metodo === 'GET') { const b = leggi().find(x => x.id === id); return b ? risposta(b) : risposta({detail: 'Non trovato'}, 404); }
+    if (id && metodo === 'DELETE') { scrivi(leggi().filter(x => x.id !== id)); return risposta({ok: true}); }
+    return prima(u, metodo, corpo, risposta);
+  };
+})();

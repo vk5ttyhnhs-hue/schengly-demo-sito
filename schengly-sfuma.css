@@ -1,0 +1,13 @@
+/* Passaggio «Sfuma» tra le pagine (scelto il 21/12), v3.
+   Su iPhone il passaggio con le fotografie delle pagine (View Transitions) dava scatti:
+   ora la pagina sfuma verso il colore di fondo e la nuova ne emerge appena è pronta.
+   Si anima solo l'opacità del body: lavoro leggero per il telefono. */
+@view-transition { navigation: none; }
+html.sch-out body { opacity: 0; transition: opacity .2s cubic-bezier(.4, 0, 1, 1); }
+html.sch-in body { opacity: 0; }
+html.sch-in.sch-in-go body { opacity: 1; transition: opacity .34s cubic-bezier(0, 0, .2, 1); }
+/* Durante l'arrivo la pagina sta ferma: niente seconda animazione sopra la dissolvenza. */
+html.sch-in body.smv2 #mainContent > .panel.active { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.sch-out body, html.sch-in body { opacity: 1 !important; transition: none !important; }
+}

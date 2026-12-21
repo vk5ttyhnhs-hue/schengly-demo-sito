@@ -1,0 +1,38 @@
+/* Menu «Altro» fluido (solo telefono): cassetto da sinistra (scelto il 21/12). */
+@media (max-width: 900px) {
+  /* Lo sfondo dietro il menu sfuma invece di comparire di colpo. */
+  body.smv2 .menu-shade {
+    display: block; position: fixed; inset: 0; z-index: 155; pointer-events: none;
+    background: rgba(8, 24, 30, .42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    opacity: 0; transition: opacity .38s ease;
+  }
+  body.smv2.menu-open .menu-shade { opacity: 1; pointer-events: auto; }
+
+  /* Il cassetto scivola da sinistra con una frenata morbida, la pagina arretra un poco. */
+  body.smv2 .sidebar {
+    transition: transform .52s cubic-bezier(.22, 1, .36, 1), background-color 1s, color .7s, border-color .7s !important;
+    will-change: transform; border-radius: 0 26px 26px 0;
+  }
+  body.smv2.menu-open .sidebar { box-shadow: 18px 0 50px rgba(5, 20, 26, .35); }
+  body.smv2 .main { transition: transform .52s cubic-bezier(.22, 1, .36, 1), filter .52s ease; transform-origin: 100% 50%; }
+  body.smv2.menu-open .main { transform: translateX(18px) scale(.965); filter: saturate(.85); }
+
+  /* Le voci entrano una dopo l'altra. */
+  body.smv2 .sidebar .sb-link, body.smv2 .sidebar .sb-user, body.smv2 .sidebar .sb-logo, body.smv2 .sidebar .sb-logout {
+    opacity: 0; transform: translateX(-18px);
+    transition: opacity .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  body.smv2.menu-open .sidebar .sb-link, body.smv2.menu-open .sidebar .sb-user,
+  body.smv2.menu-open .sidebar .sb-logo, body.smv2.menu-open .sidebar .sb-logout {
+    opacity: 1; transform: none; transition-delay: calc(var(--smf-i, 0) * 45ms + 90ms);
+  }
+
+  /* Le tre barrette di «Altro» diventano una X mentre il menu è aperto. */
+  body.smv2 .smv2-bottom button:not([data-target]) svg path { transition: d .4s cubic-bezier(.22, 1, .36, 1), opacity .25s; }
+  body.smv2.menu-open .smv2-bottom button:not([data-target]) svg path { d: path("M6 6 18 18M12 12h0M6 18 18 6"); }
+  body.smv2.menu-open .smv2-bottom { z-index: 170; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  body.smv2 .sidebar, body.smv2 .main, body.smv2 .menu-shade, body.smv2 .sidebar * { transition-duration: .01s !important; transition-delay: 0s !important; }
+  body.smv2.menu-open .main { transform: none; }
+}

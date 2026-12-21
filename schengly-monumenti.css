@@ -1,0 +1,37 @@
+/* Monumenti della pagina iniziale: si alternano con una dissolvenza al posto della sola foto di Roma.
+   Le foto hanno cielo e bordi trasparenti, così si fondono con lo sfondo chiaro e con quello scuro.
+   Si mostrano intere (contain): ritagliarle taglierebbe la sfumatura e lascerebbe una riga dritta. */
+body.smw3 .hero.has-monuments::before{background-image:none}
+body.smw3 .hero-monuments{position:absolute;z-index:0;pointer-events:none;top:36%;right:-9%;width:min(59%,510px);height:51%;min-height:400px;opacity:var(--smw-photo-opacity);transition:opacity .45s ease}
+.hero-monuments img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:72% 50%;opacity:0;transform:scale(1.07);transition:opacity 1.8s ease,transform 7.5s linear}
+.hero-monuments img.on{opacity:1;transform:scale(1)}
+.hero-monuments figcaption{position:absolute;right:16%;bottom:17%;font:600 12px/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.02em;color:var(--smw-ink,#1d2b45);opacity:0;transition:opacity 1s ease;text-align:right;text-shadow:0 1px 8px rgba(255,248,236,.9)}
+.hero-monuments figcaption.on{opacity:.78}
+@media(prefers-reduced-motion:reduce){.hero-monuments img,.hero-monuments figcaption{transition:none;transform:none}}
+
+.photo-credits{margin-top:14px;font-size:12px;opacity:.75}.photo-credits summary{cursor:pointer}.photo-credits p,.photo-credits ul{margin:8px 0 0;padding-left:18px;line-height:1.6}.photo-credits a{color:inherit;text-decoration:underline}
+
+/* Di notte le foto illuminate restano più visibili: il fondo scuro le fa già sembrare lontane. */
+html[data-theme="night"] .hero-monuments{opacity:.62}
+
+/* L'Europa dopo i monumenti: i confini si disegnano e si accendono da ovest a est, poi restano accesi piano.
+   Mentre c'è la mappa il riquadro non è attenuato come per le foto. */
+body.smw3 .hero-monuments.mappa{opacity:1}
+.hero-europe{position:absolute;top:4%;right:-2%;width:165%;height:auto;opacity:0;transition:opacity 1.8s ease;overflow:hidden;
+  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.hero-europe.on{opacity:1}
+.hero-europe path{fill:rgba(176,138,62,.10);stroke:#a8802f;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75}
+.hero-europe.on path{animation:smw-confine 2.4s cubic-bezier(.4,0,.2,1) calc(var(--i) * 70ms + .5s) forwards}
+@keyframes smw-confine{0%{stroke-dashoffset:1;opacity:.75}55%{stroke-dashoffset:0;opacity:1;stroke:#d9a43c;filter:drop-shadow(0 0 4px #e9be5d)}100%{stroke-dashoffset:0;opacity:.95;stroke:#b48a35;filter:drop-shadow(0 0 1.5px rgba(233,190,93,.8))}}
+html[data-theme="night"] .hero-europe path{fill:rgba(244,213,141,.07);stroke:#d9b56a}
+html[data-theme="night"] .hero-europe.on path{animation-name:smw-confine-notte}
+@keyframes smw-confine-notte{0%{stroke-dashoffset:1;opacity:.6}55%{stroke-dashoffset:0;opacity:1;stroke:#ffe3a1;filter:drop-shadow(0 0 5px #ffd27a)}100%{stroke-dashoffset:0;opacity:.95;stroke:#f1cd80;filter:drop-shadow(0 0 2px #f4c86a)}}
+@media(prefers-reduced-motion:reduce){.hero-europe path{animation:none!important;stroke-dashoffset:0}}
+
+/* Fondo della prima parte: sfuma nel colore della sezione «Funzionalità», così non si vede una riga dove cambia lo sfondo.
+   Copre anche il bordo basso di foto e mappa. I colori sono quelli che la sezione sotto mostra in ogni tema. */
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:90px;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(249,251,248,0),rgb(249,251,248))}
+html[data-theme="morning"] .hero-fade{background:linear-gradient(rgba(243,246,248,0),rgb(243,246,248))}
+html[data-theme="sunset"] .hero-fade{background:linear-gradient(rgba(252,245,236,0),rgb(252,245,236))}
+html[data-theme="night"] .hero-fade{background:linear-gradient(rgba(25,44,64,0),rgb(25,44,64))}

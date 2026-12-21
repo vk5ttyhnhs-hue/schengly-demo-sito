@@ -5,12 +5,12 @@
 (()=>{'use strict';
   const panel = document.getElementById('panel-profilo');
   if (!panel) return;
-  const VALID_BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/schengly-dev\.example\.invalid)$/;
+  const VALID_BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/;
   const exportControl = '<button type="button" id="sca-export" class="sca-secondary" disabled>Esporta dati del Cloud</button>';
   const html = `
   <section class="sca-card" aria-labelledby="sca-title">
-    <h3 id="sca-title">Il mio account · Cloud locale</h3>
-    <p>Questi dati provengono dal backend di prova e non dimostrano l'iscrizione ufficiale all'ateneo.</p>
+    <h3 id="sca-title">Il mio account</h3>
+    <p>I dati del tuo account Schengly, salvati sul Cloud.</p>
     <dl class="sca-facts">
       <div><dt>Email universitaria verificata</dt><dd id="sca-email">In attesa del Cloud…</dd></div>
       <div><dt>Corso selezionato</dt><dd id="sca-course">—</dd></div>
@@ -23,9 +23,9 @@
     <p id="sca-status" class="sca-status" role="status" aria-live="polite"></p>
   </section>
   <section class="sca-card sca-danger" aria-labelledby="sca-delete-title">
-    <h3 id="sca-delete-title">Elimina account di prova</h3>
-    <p>Elimina dal <strong>database attivo</strong> la tua registrazione Cloud, i codici in attesa, i log legati alla tua email e <strong>tutte le tue sessioni</strong>. Cancella anche tutti i dati demo Schengly presenti su questo dispositivo, inclusi quelli di eventuali altri tester che l'hanno condiviso.</p>
-    <p>Non elimina copie di backup, database archiviati, file esportati, email ricevute o dati di altri servizi. È una funzione di prova, non una certificazione GDPR.</p>
+    <h3 id="sca-delete-title">Elimina il tuo account</h3>
+    <p>Elimina dal <strong>database attivo</strong> la tua registrazione Cloud, i codici in attesa, i log legati alla tua email e <strong>tutte le tue sessioni</strong>. Cancella anche tutti i dati Schengly salvati su questo dispositivo, compresi quelli di altre persone che lo usano.</p>
+    <p>Non elimina copie di backup, database archiviati, file esportati, email ricevute o dati di altri servizi.</p>
     <button type="button" id="sca-delete-open" class="sca-delete" disabled>Elimina account dal Cloud…</button>
   </section>
   <dialog id="sca-dialog" class="sca-dialog" aria-labelledby="sca-dialog-title">
@@ -48,12 +48,12 @@
         </label>
       </div>
       <label class="sca-check"><input id="sca-confirm-understand" type="checkbox" required>
-        <span>Comprendo che saranno cancellati anche i dati demo locali su questo dispositivo e tutte le sessioni Cloud dell'account.</span>
+        <span>Comprendo che saranno cancellati anche i dati salvati su questo dispositivo e tutte le sessioni Cloud dell'account.</span>
       </label>
       <p id="sca-dialog-status" role="status" aria-live="polite"></p>
       <div class="sca-actions">
         <button id="sca-cancel" type="button" class="sca-secondary">Annulla</button>
-        <button id="sca-confirm-submit" type="submit" class="sca-delete" disabled>Elimina definitivamente l'account di prova</button>
+        <button id="sca-confirm-submit" type="submit" class="sca-delete" disabled>Elimina definitivamente l'account</button>
       </div>
     </form>
   </dialog>`;
@@ -201,7 +201,7 @@
   const privacy=document.getElementById('panel-privacy');
   if(privacy){
     const notice=document.createElement('div');notice.className='sca-notice';
-    notice.textContent='Attenzione: “Elimina tutti i dati demo da qui” cancella SOLO i dati del dispositivo. Per eliminare anche l’account registrato nel Cloud di prova, vai in Profilo → Elimina account di prova.';
+    notice.textContent='Attenzione: “Elimina tutti i dati da questo dispositivo” cancella SOLO i dati del dispositivo. Per eliminare anche il tuo account, vai in Profilo → Elimina il tuo account.';
     privacy.prepend(notice);
   }
   function validConfirm(){return Boolean(state.profile && state.codeRequested && /^\d{6}$/.test($('sca-delete-code').value.trim()) &&
@@ -242,7 +242,7 @@
   $('sca-form').addEventListener('submit',async event=>{
     event.preventDefault();if(!validConfirm()||state.busy)return;
     const email=state.profile.email;
-    if(!window.confirm('Hai inserito il codice di verifica. Confermi di eliminare l’account Cloud di prova ' + email + ' e tutti i dati Schengly locali su questo dispositivo?'))return;
+    if(!window.confirm('Hai inserito il codice di verifica. Confermi di eliminare l’account ' + email + ' e tutti i dati Schengly locali su questo dispositivo?'))return;
     state.busy=true;refreshConfirm();$('sca-cancel').disabled=true;
     $('sca-dialog-status').textContent='Eliminazione nel Cloud in corso…';
     try{

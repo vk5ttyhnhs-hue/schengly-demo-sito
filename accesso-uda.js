@@ -5,10 +5,12 @@
   let sessionToken = null;
   let delivery = null;
   const domainPattern = /^[a-z0-9.!#$%&'*+/?^_`{|}~-]+@studenti\.unich\.it$/;
+  // SCHENGLY_SITO_PUBBLICO: aperta da schengly.it, il Cloud è allo stesso indirizzo.
+  if (/^https:\/\/(?:www\.)?schengly\.it$/.test(location.origin) && $('server')) $('server').value = location.origin;
   const fakePattern = /^(prova|test|demo|esempio)[.0-9a-z-]*@studenti\.unich\.it$/;
   function base() {
     const raw = $('server').value.trim().replace(/\/+$/, '');
-    if (!/^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/schengly-dev\.example\.invalid)$/.test(raw)) {
+    if (!/^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/.test(raw)) {
       throw new Error('Per questi test usa l’indirizzo locale sulla porta 8787.');
     }
     return raw;
@@ -37,11 +39,11 @@
     delivery = r.delivery === 'email' ? 'email' : 'terminal';
     const mailMode = delivery === 'email';
     $('modeHelp').textContent = mailMode
-      ? 'MODALITÀ EMAIL REALE · Test locale, solo caselle autorizzate. Non inserire password, matricole o documenti.'
-      : 'MODALITÀ DEMO · Email inventata, nessuna email viene inviata: scrivi un codice qualsiasi di 6 cifre.';
-    $('emailLabel').textContent = mailMode ? 'Email universitaria autorizzata al test' : 'Email universitaria inventata';
-    $('send').textContent = mailMode ? 'Invia codice all’email' : 'Genera codice di prova';
-    $('verifyIntro').textContent = mailMode ? 'Controlla la casella universitaria (anche Spam). Il codice scade dopo 5 minuti: hai 5 tentativi.' : 'Scrivi un codice qualsiasi di 6 cifre. Scade dopo 5 minuti: hai 5 tentativi.';
+      ? 'Accedi con la tua email universitaria. Non inserire password, matricole o documenti.'
+      : 'MODALITÀ DEMO · Email inventata, codice visibile nel Terminale. Nessuna email viene inviata.';
+    $('emailLabel').textContent = mailMode ? 'Email universitaria' : 'Email universitaria inventata';
+    $('send').textContent = mailMode ? 'Invia il codice' : 'Genera codice di prova';
+    $('verifyIntro').textContent = mailMode ? 'Controlla la tua email universitaria (anche Spam). Il codice scade dopo 5 minuti: hai 5 tentativi.' : 'Leggi il codice nel Terminale del Mac. Scade dopo 5 minuti: hai 5 tentativi.';
     if (mailMode && fakePattern.test($('email').value.trim().toLowerCase())) $('email').value = '';
   }
   async function checkMode() {
@@ -65,7 +67,7 @@
       if (delivery === 'terminal' && !fakePattern.test(email)) throw new Error('In modalità demo usa prova, test, demo o esempio @studenti.unich.it.');
       const r = await request('POST', '/auth/start', {email, course:$('course').value});
       $('verifyPane').style.display = 'block';
-      note(delivery === 'email' ? 'Codice richiesto, valido 5 minuti. Controlla la tua casella email universitaria (anche Spam).' : 'Codice di prova: scrivi un codice qualsiasi di 6 cifre.');
+      note(delivery === 'email' ? 'Codice richiesto, valido 5 minuti. Controlla la tua casella email universitaria (anche Spam).' : 'Codice di prova creato: controlla il Terminale.');
     } catch(e) { note(e.message, true); }
     finally { $('send').disabled = false; }
   };
@@ -82,8 +84,8 @@
       $('verifyPane').style.display = 'none';
       $('successPane').style.display = 'block';
       $('verifiedEmail').textContent = r.profile.email;
-      note('Email verificata e sessione confermata. Apertura dashboard dimostrativa...');
-      location.replace('dashboard_studente.html#home');
+      note('Accesso riuscito. Apertura di Schengly…');
+      (window.schenglySfuma || (u => location.replace(u)))('dashboard_studente.html' + (document.documentElement.classList.contains('schengly-rollout') ? '#bandi' : '#home'), true);
     } catch(e) { note(e.message, true); }
     finally { $('verify').disabled = false; }
   };
@@ -93,7 +95,7 @@
     $('successPane').style.display = 'none';
     $('code').value = '';
     $('email').value = '';
-    note('Pronto per una nuova prova.');
+    note('Inserisci un’altra email.');
   };
 
   // SCHENGLY_CLOUD_SESSION_BRIDGE_V1 - test locale, NON autenticazione di produzione.
@@ -121,13 +123,13 @@
     try { token = localStorage.getItem(TOKEN_KEY); } catch (_) { return; }
     if (!token || localStorage.getItem('schengly_signed_out') === '1') return;
     const savedBackend = localStorage.getItem(BACKEND_KEY);
-    if (savedBackend && /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/schengly-dev\.example\.invalid)$/.test(savedBackend)) {
+    if (savedBackend && /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/.test(savedBackend)) {
       $('server').value = savedBackend;
     }
     try {
       const profile = await request('GET','/me',undefined,token);
       saveDemoAccess(token,profile);
-      location.replace('dashboard_studente.html#home');
+      (window.schenglySfuma || (u => location.replace(u)))('dashboard_studente.html' + (document.documentElement.classList.contains('schengly-rollout') ? '#bandi' : '#home'), true);
     } catch (error) {
       // Connessione assente non equivale a logout. Solo una risposta 401 invalida il token.
       if (/Sessione (scaduta|non valida)/i.test(error.message)) {

@@ -4,7 +4,7 @@
  */
 (() => {
   'use strict';
-  const BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/schengly-dev\.example\.invalid)$/;
+  const BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/;
 
   function credentials(tokenKey = 'schengly_cloud_token_v1') {
     try {

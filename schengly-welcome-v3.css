@@ -284,3 +284,6 @@ body.smw3 .sec-title{color:var(--smw-ink)}
   body.smw3 .cta-primary::before{animation:none!important;display:none}
   body.smw3 .cta-btn{transition:none!important}
 }
+
+/* La sezione «Come funziona» ha il fondo scuro: il titolo resta chiaro. */
+body.smw3 .how .sec-title{color:var(--white,#fff)}

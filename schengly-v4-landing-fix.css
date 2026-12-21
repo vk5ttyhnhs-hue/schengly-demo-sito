@@ -13,3 +13,10 @@
   body.smw3 .stars-container {pointer-events:none;}
   body.smw3 .appearance-button {bottom:calc(66px + env(safe-area-inset-bottom, 0px));}
 }
+
+/* «Aggiungi al telefono» a sinistra e «Aspetto» a destra, alla stessa altezza: non si coprono più. */
+body.smw3 .install-btn {left:14px; right:auto; bottom:calc(58px + env(safe-area-inset-bottom, 0px)); min-height:44px;}
+@media screen and (max-width:900px) {
+  body.smw3 .install-btn {bottom:calc(59px + env(safe-area-inset-bottom, 0px));}
+  html[data-theme] body.smw3 .appearance-button {bottom:calc(59px + env(safe-area-inset-bottom, 0px));}
+}

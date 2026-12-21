@@ -13,7 +13,7 @@ body.smv2 #panel-home .smv2-home{max-width:990px;margin:0 auto;padding:10px 0 42
 .smv2-home-intro{position:relative;min-height:310px;padding:38px 26px 30px 20px;overflow:hidden;border-radius:26px;background:linear-gradient(115deg,#faf4ed 2%,#faf4ed 42%,#e9d8c7 100%);isolation:isolate}
 .smv2-home-intro .smv2-hero-art{position:absolute;right:0;top:0;width:46%;height:100%;background-image:url('smv2-architecture.png');background-size:cover;background-position:center top;mask-image:linear-gradient(90deg,transparent 0%,#000 45%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);opacity:.82;z-index:-1}
 .smv2-eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;color:#ac874b;margin:0 0 20px}
-.smv2-home-intro h1{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(37px,5.6vw,58px);line-height:1.06;color:#17344c;letter-spacing:-.035em;margin:0 0 20px;max-width:400px}
+.smv2-home-intro h1{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-style:italic;font-weight:700;font-size:clamp(37px,5.6vw,58px);line-height:1.06;color:#17344c;letter-spacing:-.035em;margin:0 0 20px;max-width:400px}
 .smv2-home-intro p{max-width:255px;font-size:14px;line-height:1.65;color:#415166;margin:0}
 .smv2-gold-line{width:45px;height:2px;background:#c39c5a;margin:15px 0}
 .smv2-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
@@ -23,11 +23,11 @@ body.smv2 #panel-home .smv2-home{max-width:990px;margin:0 auto;padding:10px 0 42
 .smv2-action.smv2-primary{background:linear-gradient(145deg,#173a55,#112c43);color:#fff;border-color:#294860}
 .smv2-action .smv2-icon{width:34px;height:34px;color:currentColor;display:grid;place-items:center}
 .smv2-action .smv2-icon svg{width:30px;height:30px;stroke-width:1.6}
-.smv2-action .smv2-label{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;line-height:1.2;max-width:190px;letter-spacing:-.02em}
+.smv2-action .smv2-label{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1.2;max-width:190px;letter-spacing:-.02em}
 .smv2-action .smv2-arrow{position:absolute;right:16px;bottom:16px;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:22px;background:rgba(23,52,76,.08);color:inherit;line-height:1}
 .smv2-action.smv2-primary .smv2-arrow{background:rgba(255,255,255,.17)}
 .smv2-section-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;margin:18px 0 11px}
-.smv2-section-head h2{font-family:'Playfair Display',Georgia,serif;color:#17344c;font-size:22px;font-weight:700}
+.smv2-section-head h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;color:#17344c;font-size:22px;font-weight:700}
 .smv2-section-head p{font-size:12px;color:#6f7681}
 .smv2-strip{border:1px solid #eadfd2;background:#fffaf5;border-radius:18px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 7px 20px #17344c07}
 .smv2-strip h3{font-size:15px;margin:0 0 4px;color:#17344c}
@@ -43,7 +43,7 @@ body.smv2 #panel-home .smv2-home{max-width:990px;margin:0 auto;padding:10px 0 42
 .smv2-motion-card:before{animation:smv2-page-back .68s ease both}
 .smv2-motion-card:after{animation:smv2-page-far .68s ease both}
 .smv2-motion-card svg{width:46px;height:46px;stroke:#f9e8c9}
-.smv2-motion-card b{font:italic 25px/1.05 'Playfair Display',Georgia,serif;text-align:center;padding:0 10px}
+.smv2-motion-card b{font:italic 25px/1.05 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;text-align:center;padding:0 10px}
 .smv2-motion[data-kind="credits"] .smv2-motion-card:before{transform-origin:center;animation:smv2-left .65s both}
 .smv2-motion[data-kind="credits"] .smv2-motion-card:after{transform-origin:center;animation:smv2-right .65s both}
 .smv2-motion[data-kind="bandi"] .smv2-motion-card{animation:smv2-travel .65s ease both}

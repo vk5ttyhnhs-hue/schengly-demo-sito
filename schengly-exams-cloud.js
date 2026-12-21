@@ -9,7 +9,7 @@
   const panel = document.getElementById('panel-libretto');
   if (!panel || !document.getElementById('sce-form')) return;
   const $ = id => document.getElementById(id);
-  const BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/schengly-dev\.example\.invalid)$/;
+  const BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/;
   const PAGE = 50;
   const state = {items:[],offset:0,more:false,loading:false,busy:false,editing:null,signature:null,revision:0};
 
