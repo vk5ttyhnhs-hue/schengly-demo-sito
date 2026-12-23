@@ -7,7 +7,6 @@
   window.__fetchOrig = window.fetch.bind(window);
   try {
     localStorage.setItem('schengly_cloud_backend_v1', BASE);
-    if (!localStorage.getItem('schengly_cloud_token_v1')) localStorage.setItem('schengly_cloud_token_v1', 'demo-studente');
   } catch (_) { /* archivio non disponibile */ }
 
   // L'Università apre la dashboard del coordinatore (il Portale docente non è nella demo).

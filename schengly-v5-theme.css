@@ -143,7 +143,6 @@ html[data-theme] body.smv2 .smv2-bottom .sch-v4-lens{
  border-color:var(--sv5-glass-border)!important;
  box-shadow:0 5px 16px rgba(7,19,34,.15),inset 0 1px 0 rgba(255,255,255,.18)!important;
 }
-html[data-theme] body.smv2 .smv2-bottom .sch-v4-lens::after{background:var(--sv5-gold)!important}
 html[data-theme] body.smv2 .smv2-motion-card{
  background:var(--sv5-strong)!important;color:var(--sv5-on-strong)!important;
 }

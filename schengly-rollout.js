@@ -124,14 +124,14 @@
     const fix = () => {
       text('#emailLabel', 'Email universitaria');
       text('#send', 'Invia il codice');
-      text('#verifyIntro', 'Controlla la tua email universitaria (anche Spam). Il codice scade dopo 5 minuti.');
+      text('#verifyIntro', 'Nell’app vera il codice arriva via email. Qui è già scritto.');
     };
     fix();
     new MutationObserver(fix).observe(document.body, {subtree: true, childList: true, characterData: true});
     const success = document.getElementById('successPane');
     if (success) for (const p of success.querySelectorAll('p:not(:first-of-type), button, a')) hide(p);
     text('.tiny', 'Schengly è un progetto di studenti, non un servizio ufficiale dell’Università G. d’Annunzio. ' +
-                  'La lettura dei bandi è fatta da un’intelligenza artificiale: verifica sempre sul bando ufficiale.');
+                  'Le informazioni sul bando possono contenere errori: controlla sempre sul bando ufficiale.');
   }
 
   function dashboard() {

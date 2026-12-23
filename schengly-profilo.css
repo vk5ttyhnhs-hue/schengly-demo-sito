@@ -1,0 +1,36 @@
+/* SCHENGLY_PROFILO_V1 — profilo studente della versione pubblica. I colori seguono i temi (--v8-*). */
+html.schengly-rollout #panel-profilo>:not(.pf):not(dialog){display:none!important}
+.pf{--pf-ink:var(--v8-text,#163f40);--pf-line:var(--v8-border,#d5e6dc);--pf-gold:#f0d48e;max-width:620px;margin:0 auto;padding:10px 0 24px;color:var(--pf-ink);font:400 1rem/1.5 'DM Sans',system-ui,sans-serif}
+.pf [hidden],.pf-pick [hidden]{display:none!important}.pf p,.pf h2,.pf h3{margin:0;color:inherit;text-wrap:balance}
+.pf button,.pf-pick button,.pf-pick input{font:inherit;color:inherit;cursor:pointer}
+.pf button:focus-visible,.pf-pick :focus-visible{outline:3px solid #b98a3c;outline-offset:3px}
+.pf svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pf-me{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.pf-photo{position:relative;flex:none;width:80px;height:80px;padding:0;border:0;background:none;border-radius:50%}
+.pf-face img{width:100%;height:100%;object-fit:cover}.pf-face{overflow:hidden;width:80px;height:80px;background:var(--v8-primary,#18575b);color:var(--v8-on,#fff);font-size:2rem;font-weight:600;display:grid;place-items:center;border-radius:50%}
+.pf-photo i{position:absolute;right:-3px;bottom:-3px;width:32px;height:32px;border-radius:50%;background:var(--v8-surface,#fcfffb);border:1px solid var(--pf-line);display:grid;place-items:center;z-index:3}.pf-photo i svg{width:16px;height:16px}
+.pf-me>div{min-width:0}.pf .pf-me h2{font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;font-weight:700}.pf-me p{opacity:.78;overflow-wrap:anywhere;margin-top:4px}
+.pf .pf-link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}.pf-me .pf-link{padding:0;font-size:.92rem;margin-bottom:-14px}
+.pf-trip{background:var(--v8-primary-deep,#134348);color:#fff;border-radius:28px;padding:26px 24px 24px}
+.pf-course{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.pf-course .pf-link{margin:-10px 0;flex:none}
+.pf .pf-trip h3{font-size:1.25rem;line-height:1.25;font-weight:700;overflow-wrap:anywhere}.pf-ask p{margin-top:8px}
+.pf-days{display:flex;align-items:flex-end;gap:14px;margin:22px 0 8px}.pf-days b{font-size:5.4rem;line-height:.86;letter-spacing:-.05em;color:var(--pf-gold);font-weight:700;font-variant-numeric:lining-nums}.pf-days span{font-size:1.1rem;line-height:1.25;padding-bottom:3px}
+.pf .pf-main{display:block;width:100%;background:var(--pf-gold);color:#2c2410;border:0;border-radius:99px;min-height:52px;font-weight:700;margin-top:22px;transition:transform .2s cubic-bezier(.16,1,.3,1)}.pf-main:active{transform:scale(.98)}
+.pf-rows{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--pf-line)}
+.pf-rows button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--pf-line);padding:14px 4px;min-height:64px}.pf-rows button:disabled{opacity:.5}
+.pf-rows span{flex:1}.pf-rows strong{display:block;font-weight:600}.pf-rows small{font-size:.92rem;opacity:.78}
+.pf-say{background:var(--v8-soft,#e5f1eb);border-radius:14px;padding:12px 16px;margin-top:16px!important}.pf-say:empty{display:none}
+.pf .pf-del{display:block;margin:28px 0 0;color:#a6192e;font-size:.95rem}html[data-theme=night] .pf .pf-del{color:#ff9aa6}
+html[data-theme=night] .pf-trip{background:#213e60}html[data-theme=night] .pf-face{background:#315a78;color:#fff}
+.pf-pick{border:0;border-radius:24px;padding:24px;width:min(460px,calc(100vw - 32px));max-height:min(620px,86dvh);margin:auto;box-sizing:border-box;color:var(--v8-text,#163f40);background:var(--v8-surface,#fcfffb);font:400 1rem/1.5 'DM Sans',system-ui,sans-serif}.pf-pick[open]{display:flex;flex-direction:column}
+.pf-pick::backdrop{background:rgba(16,38,41,.55)}.pf-pick h3{font-size:1.35rem;margin:0 0 12px;color:inherit}
+.pf-pick input{width:100%;box-sizing:border-box;min-height:48px;border:1px solid var(--v8-border,#d5e6dc);border-radius:12px;padding:10px 14px;background:transparent;font-size:1rem;cursor:text}
+.pf-pick ul{list-style:none;padding:0;margin:12px 0;overflow-y:auto;flex:1;min-height:120px}.pf-pick li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--v8-border,#d5e6dc);min-height:52px;padding:8px 4px}
+.pf-pick .pf-close{min-height:48px;border-radius:99px;border:1px solid var(--v8-border,#d5e6dc);background:none;font-weight:600}
+@media(max-width:420px){.pf .pf-me h2{font-size:1.45rem}.pf-trip{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){.pf-main{transition:none}}
+/* Finestra di eliminazione con i colori del tema. */
+html.schengly-rollout .sca-dialog{border-radius:24px;padding:24px;box-sizing:border-box;background:var(--v8-surface,#fcfffb)!important;color:var(--v8-text,#163f40)!important}
+html.schengly-rollout .sca-dialog :is(h3,p,label,span,strong){color:var(--v8-text,#163f40)!important}html.schengly-rollout .sca-dialog h3{font-size:1.35rem}
+html.schengly-rollout .sca-dialog :is(p,label,button){font-size:.95rem}html.schengly-rollout .sca-dialog input:is([type=email],[type=text]){font-size:1rem;min-height:46px;box-sizing:border-box;background:transparent;color:inherit;border-color:var(--v8-border,#d5e6dc)}
+html.schengly-rollout .sca-dialog button{border-radius:99px;min-height:46px;padding:10px 20px}html.schengly-rollout .sca-dialog .sca-secondary{background:transparent;color:var(--v8-text,#163f40);border-color:var(--v8-border,#d5e6dc)}

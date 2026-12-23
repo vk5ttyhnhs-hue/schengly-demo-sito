@@ -8,6 +8,19 @@
   // SCHENGLY_SITO_PUBBLICO: aperta da schengly.it, il Cloud è allo stesso indirizzo.
   if (/^https:\/\/(?:www\.)?schengly\.it$/.test(location.origin) && $('server')) $('server').value = location.origin;
   const fakePattern = /^(prova|test|demo|esempio)[.0-9a-z-]*@studenti\.unich\.it$/;
+  // SCHENGLY_CORSI: i corsi del bando; chi non trova il suo entra lo stesso.
+  if (window.SCHENGLY_CORSI) {
+    const option = (text, value, area) => { const o = new Option(text, value); if (area) o.dataset.area = area; return o; };
+    $('course').replaceChildren(option('Scegli il tuo corso', ''),
+      ...[...window.SCHENGLY_CORSI].sort((a, b) => a[0].localeCompare(b[0], 'it')).map(([name, area]) => option(name, name, area)),
+      option('Il mio corso non è in elenco', 'Altro corso'));
+  }
+  // Il corso scelto qui è già pronto nel profilo; resta legato all'account.
+  function rememberCourse(profile) {
+    const chosen = $('course').selectedOptions[0];
+    if (!chosen?.dataset.area || chosen.value !== profile.course) return;
+    try { localStorage.setItem('schengly_corso_v1', JSON.stringify({id: profile.id, area: chosen.dataset.area, course: chosen.value})); } catch (_) { /* lo sceglierà dal profilo */ }
+  }
   function base() {
     const raw = $('server').value.trim().replace(/\/+$/, '');
     if (!/^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/.test(raw)) {
@@ -29,7 +42,7 @@
         body: body ? JSON.stringify(body) : undefined
       });
     } catch(e) {
-      throw new Error('Cloud non raggiungibile. Controlla il Terminale e premi Verifica collegamento.');
+      throw new Error('Schengly non risponde. Controlla la connessione e riprova tra poco.');
     }
     const payload = await response.json().catch(()=>({}));
     if (!response.ok) throw new Error(typeof payload.detail === 'string' ? payload.detail : 'Richiesta non riuscita ('+response.status+').');
@@ -61,13 +74,14 @@
   $('send').onclick = async () => {
     $('send').disabled = true;
     try {
+      if (!$('course').value) throw new Error('Scegli il tuo corso di laurea.');
       if (!delivery) await checkMode();
       const email = $('email').value.trim().toLowerCase();
       if (!domainPattern.test(email)) throw new Error('Inserisci un indirizzo @studenti.unich.it valido.');
       if (delivery === 'terminal' && !fakePattern.test(email)) throw new Error('In modalità demo usa prova, test, demo o esempio @studenti.unich.it.');
       const r = await request('POST', '/auth/start', {email, course:$('course').value});
       $('verifyPane').style.display = 'block';
-      note(delivery === 'email' ? 'Codice richiesto, valido 5 minuti. Controlla la tua casella email universitaria (anche Spam).' : 'Codice di prova creato: controlla il Terminale.');
+      note(delivery === 'email' ? 'Demo: nessuna email inviata, il codice è già scritto. Premi «Verifica account».' : 'Codice di prova creato: controlla il Terminale.');
     } catch(e) { note(e.message, true); }
     finally { $('send').disabled = false; }
   };
@@ -81,6 +95,7 @@
       const profile = await request('GET', '/me', undefined, r.token);
       sessionToken = r.token;
       saveDemoAccess(r.token, profile);
+      rememberCourse(profile);
       $('verifyPane').style.display = 'none';
       $('successPane').style.display = 'block';
       $('verifiedEmail').textContent = r.profile.email;
@@ -136,11 +151,12 @@
         localStorage.removeItem(TOKEN_KEY);
         note('Sessione scaduta. Richiedi un nuovo codice.',true);
       } else {
-        note('Cloud temporaneamente non raggiungibile. La sessione non è stata cancellata.',true);
+        note('Schengly non risponde. Il tuo accesso è ancora valido: riprova tra poco.',true);
       }
     }
   }
 
+  if (new URLSearchParams(location.search).get('erased') === '1') note('Dati eliminati da questo dispositivo. Il tuo account esiste ancora.');
   checkMode().catch(() => {});
   resumeExistingSession();
 })();

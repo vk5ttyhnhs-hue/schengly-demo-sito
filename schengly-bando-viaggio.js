@@ -22,7 +22,11 @@
     LV: [56.9, 24.9, 'lettonia', 'latvia'], EE: [58.7, 25.5, 'estonia'], SK: [48.7, 19.6, 'slovacchia', 'slovakia'], BG: [42.7, 25.3, 'bulgaria'],
     CY: [35.1, 33.2, 'cipro', 'cyprus'], MT: [35.9, 14.4, 'malta'], LU: [49.7, 6.1, 'lussemburgo', 'luxembourg'], IS: [64.8, -18.6, 'islanda', 'iceland'],
     GB: [53, -1.6, 'regno unito', 'united kingdom', 'uk', 'inghilterra', 'gran bretagna'], RS: [44, 20.8, 'serbia'], AL: [41.1, 20, 'albania'],
-    MK: [41.6, 21.7, 'macedonia del nord', 'north macedonia', 'macedonia'], LI: [47.15, 9.55, 'liechtenstein']
+    MK: [41.6, 21.7, 'macedonia del nord', 'north macedonia', 'macedonia'], LI: [47.15, 9.55, 'liechtenstein'], BA: [44.2, 17.8, 'bosnia ed erzegovina', 'bosnia'], XK: [42.6, 20.9, 'kosovo'], MD: [47.2, 28.5, 'moldavia', 'moldova'],
+    AM: [40.2, 44.8, 'armenia'], GE: [42, 43.6, 'georgia'], KZ: [48, 67, 'kazakhstan', 'kazakistan'], KG: [41.4, 74.6, 'kirghizistan', 'kyrgyzstan'], UZ: [41.5, 64, 'uzbekistan'],
+    CN: [34, 107, 'cina', 'china'], KR: [36.4, 127.9, 'corea del sud', 'south korea', 'korea'], VN: [16, 107.8, 'vietnam', 'viet nam'], TN: [34.6, 9.6, 'tunisia'],
+    US: [40, -90, 'stati uniti', 'united states', 'usa'], MX: [23.5, -102, 'messico', 'mexico'], DO: [18.9, -70.5, 'repubblica dominicana', 'dominican republic'],
+    CO: [4, -73, 'colombia'], EC: [-1.4, -78.4, 'ecuador'], PE: [-9.5, -75, 'peru'], BR: [-10, -52, 'brasile', 'brazil'], CL: [-33.5, -70.8, 'cile', 'chile']
   };
   // Nomi italiani e locali separati da «/».
   const CITIES = `ES madrid 40.4 -3.7|barcellona/barcelona 41.4 2.2|siviglia/sevilla/seville 37.4 -6|valencia 39.5 -.4|granada 37.2 -3.6|malaga 36.7 -4.4|salamanca 41 -5.7|saragozza/zaragoza 41.6 -.9|bilbao 43.3 -2.9|cordova/cordoba 37.9 -4.8|murcia 38 -1.1|alicante 38.3 -.5|santiago de compostela/santiago 42.9 -8.5|valladolid 41.7 -4.7|oviedo 43.4 -5.8|leon 42.6 -5.6|burgos 42.3 -3.7|cadice/cadiz 36.5 -6.3|almeria 36.8 -2.5|jaen 37.8 -3.8|huelva 37.3 -6.9|tarragona 41.1 1.2|girona 42 2.8|lleida 41.6 .6|pamplona 42.8 -1.6|santander 43.5 -3.8|vigo 42.2 -8.7|la coruna/a coruna 43.4 -8.4|badajoz 38.9 -7|caceres 39.5 -6.4|toledo 39.9 -4|castellon/castellon de la plana 40 0|elche 38.3 -.7|logrono 42.5 -2.4|palma/palma di maiorca/palma de mallorca 39.6 2.7
@@ -65,7 +69,7 @@ MK skopje 42 21.4`;
     const [, names, lat, lon] = entry.match(/^(.+?) (-?[\d.]+) (-?[\d.]+)$/);
     for (const n of names.split('/')) byCity.set(n, {code: line.slice(0, 2), lat: +lat, lon: +lon});
   }
-  const italian = code => COUNTRIES[code][2].replace(/\b(?!del\b)[a-z]/g, c => c.toUpperCase());
+  const italian = code => code === 'PE' ? 'Perù' : COUNTRIES[code][2].replace(/\b(?!del\b|ed\b)[a-z]/g, c => c.toUpperCase());
   const ORIGIN = {name: 'Chieti', lat: 42.35, lon: 14.17};
 
   function locate(d) {
@@ -117,7 +121,7 @@ MK skopje 42 21.4`;
       <path class="bv-shadow" d="${JET}"/><g class="bv-plane"><path d="M1.5-9.6h2.4v2.5H.4zM1.5 9.6h2.4V7.1H.4z"/><path d="${JET}"/></g></svg>
       <div class="bv-arrival" hidden></div><button type="button" class="bv-out" hidden>Tutte le rotte</button>`;
     const q = s => box.querySelector(s), plane = q('.bv-plane'), shadow = q('.bv-shadow'), world = q('.bv-world'), trail = q('.bv-trail'), arrival = q('.bv-arrival'), back = q('.bv-out');
-    let mode = 'idle', angle = 0, last = 0, frame = 0, steps = [], seen = true, wait = 0, stopsNow = [], cam = null, wide = null, home = base(ORIGIN), drawn = [];
+    let mode = 'idle', angle = 0, last = 0, frame = 0, steps = [], seen = true, wait = 0, stopsNow = [], cam = null, wide = null, globe = null, atWorld = false, home = base(ORIGIN), drawn = [];
 
     const fit = ([x0, y0, x1, y1], pad, min) => {
       const k = Math.min((W - pad * 2) / Math.max(x1 - x0, min), (H - pad * 2) / Math.max(y1 - y0, min * .8));
@@ -197,12 +201,20 @@ MK skopje 42 21.4`;
       }
       q('.bv-labels').innerHTML = html.join('');
     }
-    const overview = () => [{name: ORIGIN.name, at: home, home: true}, ...stopsNow.map((s, i) => s.at && {i, name: s.name, at: base(s.at)}).filter(Boolean)];
+    // Le mete fuori dall'Europa hanno una vista loro: insieme alle altre, i Paesi europei sarebbero illeggibili.
+    const distant = at => at.lon < -30 || at.lon > 36 || at.lat < 30;
+    const overview = (all = atWorld) => [{name: ORIGIN.name, at: home, home: true}, ...stopsNow.map((s, i) => s.at && distant(s.at) === all && {i, name: s.name, at: base(s.at)}).filter(Boolean)];
+    const scope = () => atWorld ? globe : wide;
+    // Dalle rotte europee si passa a quelle nel mondo e viceversa, solo se il corso ha entrambe.
+    const swap = () => { back.textContent = atWorld ? 'Torna all’Europa' : 'Tutto il mondo'; back.dataset.go = 'swap'; back.hidden = !globe || overview(false).length < 2; };
     const light = code => { for (const x of box.querySelectorAll('.bv-land[data-c]')) x.classList.toggle('lit', !!code && x.dataset.c === code); };
     const clear = () => { arrival.hidden = back.hidden = true; q('.bv-labels').innerHTML = ''; light(null); };
 
     q('.bv-stops').addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (g) onPick(+g.dataset.i); });
-    back.onclick = () => { clear(); trail.style.opacity = 0; pins(overview()); play([{...move(wide, 900), end() { labels(overview()); }}]); };
+    back.onclick = () => {
+      if (back.dataset.go === 'swap') atWorld = !atWorld;
+      clear(); trail.style.opacity = 0; pins(overview()); play([{...move(scope(), 900), end() { labels(overview()); swap(); }}]);
+    };
 
     const roam = next => {
       mode = next; steps = []; parked = null; stopsNow = []; drawn = [];
@@ -217,40 +229,45 @@ MK skopje 42 21.4`;
       show(list) {
         roam('done');
         stopsNow = list;
-        const all = overview();
-        wide = all.length > 1 ? fit(around(all.map(p => p.at)), 42, 90) : EUROPA;
+        const near = overview(false), far = overview(true), all = [...near, ...far.slice(1)];
+        wide = near.length > 1 ? fit(around(near.map(p => p.at)), 42, 90) : EUROPA;
+        globe = far.length > 1 ? fit(around(far.flatMap(p => curve(p.at))), 30, 90) : null;
+        atWorld = !!globe && near.length < 2;
         for (const s of list) if (s.at) box.querySelector(`.bv-land[data-c="${s.at.code}"]`)?.classList.add('on');
         q('.bv-arcs').innerHTML = all.slice(1).map(p => { const [a, c, b] = curve(p.at); return `<path data-i="${p.i}" d="M${a}Q${c} ${b}"/>`; }).join('');
-        look(wide); pins(all); labels(all);
+        look(scope()); pins(overview()); labels(overview()); swap();
         parked = {at: home, turn: -90}; put(screen(home), -90, 0);
       },
       pick(i) {
         const stop = stopsNow[i];
         for (const x of box.querySelectorAll('.bv-arcs [data-i]')) x.classList.toggle('sel', +x.dataset.i === i);
         clear();
-        if (!stop?.at) { parked = {at: home, turn: -90}; trail.setAttribute('d', ''); pins(overview()); play([{...move(wide, 600), end() { labels(overview()); }}]); return; }
+        if (!stop?.at) { parked = {at: home, turn: -90}; trail.setAttribute('d', ''); pins(overview()); play([{...move(scope(), 600), end() { labels(overview()); swap(); }}]); return; }
         const inside = stop.pins.map(p => ({name: p.name, at: base(p)}));
         const target = inside[0]?.at || base(stop.at), [a, c, b] = curve(target), shape = EUROPE.shapes[stop.at.code];
         // Il paese sta tra il pulsante in alto e il nome in basso, senza esserne coperto.
         const area = shape || [target[0] - 30, target[1] - 25, target[0] + 30, target[1] + 25];
         const near = {x: (area[0] + area[2]) / 2, k: Math.min((W - 70) / Math.max(area[2] - area[0], 5), (H - 136) / Math.max(area[3] - area[1], 4))};
         near.y = (area[1] + area[3]) / 2 + 10 / near.k;
+        // Verso le mete lontane si inquadra la rotta intera, da Chieti all'arrivo.
+        atWorld = distant(stop.at);
+        const view = atWorld ? fit(around([a, mix(mix(a, c, .5), mix(c, b, .5), .5), b]), 46, 90) : wide;
         let turn = 0;
         const start = {ms: 1, begin() { parked = {at: home, turn: -90}; trail.setAttribute('d', ''); trail.style.opacity = 1; pins(overview()); }};
-        const fly = {ms: 1700, begin() { parked = null; }, draw(p) {
+        const fly = {ms: atWorld ? 2400 : 1700, begin() { parked = null; }, draw(p) {
           const t = ease(p), m = mix(a, c, t), n = mix(c, b, t), at = mix(m, n, t);
           if (t < 1) turn = Math.atan2(n[1] - m[1], n[0] - m[0]) * 180 / Math.PI;
           trail.setAttribute('d', `M${a}Q${m} ${at}`);
           put(screen(at), turn, Math.sin(Math.PI * t));
         }, end() { parked = {at: target, turn}; light(stop.at.code); }};
-        const land = {...move(near, 1100), end() {
+        const land = {...move(near, atWorld ? 1500 : 1100), end() {
           const list = inside.length ? inside : [{name: stop.name, at: target}];
           pins(list, true); labels(list);
           const name = stop.at.code ? italian(stop.at.code) : stop.sub || stop.name;
           arrival.innerHTML = `<span>Arrivo in</span><b${name.length > 15 ? ' class="long"' : ''}>${esc(name)} <i>${flag(stop.at.code)}</i></b>`;
-          arrival.hidden = back.hidden = false;
+          back.textContent = 'Tutte le rotte'; back.dataset.go = 'back'; arrival.hidden = back.hidden = false;
         }};
-        play([...(Math.abs(cam.k - wide.k) > 1e-6 ? [move(wide, 700)] : []), start, {ms: 250}, fly, land]);
+        play([...(Math.abs(cam.k - view.k) + Math.abs(cam.x - view.x) > 1e-6 ? [move(view, atWorld ? 1000 : 700)] : []), start, {ms: 250}, fly, land]);
       }
     };
   }
@@ -258,7 +275,7 @@ MK skopje 42 21.4`;
   const euro = n => Number(n).toLocaleString('it-IT', {maximumFractionDigits: 2, useGrouping: 'always'}) + ' €';
   const days = iso => { const [y, m, d] = iso.split('-').map(Number), n = new Date(); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
   const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(new Date(v + 'T12:00:00'));
-  const more = (n, one, many) => n > 0 ? `<p class="bv-more">${n === 1 ? 'Un altro ' + one : 'Altri ' + n + ' ' + many} nei dettagli</p>` : '';
+  const more = (n, one, many) => n > 0 ? `<p class="bv-more">${n === 1 ? 'Un altro ' + one : 'Altri ' + n + ' ' + many} in «Tutti i dettagli del bando», più in basso</p>` : '';
   const rows = items => `<ul>${items.map(([a, b]) => `<li><span>${esc(a)}</span>${b ? `<b>${esc(b)}</b>` : ''}</li>`).join('')}</ul>`;
   const NONE = text => `<p class="bv-none">${text}</p>`;
 
@@ -277,16 +294,28 @@ MK skopje 42 21.4`;
     const paid = d.grants.filter(x => x.monthly_amount_eur != null), sums = paid.map(x => x.monthly_amount_eur);
     const low = Math.min(...sums), high = Math.max(...sums);
     const coins = '<div class="bv-coins" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
-    const money = paid.length
+    // Bando pronto: ogni fascia con i Paesi che hanno sedi nell'area; quelli oltre il quarto si aprono a richiesta.
+    const zone = x => {
+      const here = x.countries.filter(c => d.destinations.some(s => s.country === c)), away = /extra UE/i.test(x.label);
+      if (!here.length) return '';
+      const first = away ? 'Paesi extra UE, più il viaggio' : here.slice(0, 4).join(', '), rest = away ? here : here.slice(4);
+      return `<li><span>${esc(first)}${rest.length ? `<details class="bv-lands"><summary>${away ? `Vedi i Paesi (${rest.length})` : rest.length === 1 ? 'e un altro' : `e altri ${rest.length}`}</summary>${esc(rest.join(', '))}</details>` : ''}</span><b>${esc(euro(x.monthly_amount_eur))}</b></li>`;
+    };
+    const money = d.ready
+      ? `<div>Al mese, secondo il Paese</div><ul>${paid.map(zone).join('')}</ul><p class="bv-foot"><b>Hai un ISEE fino a 50.000 €?</b><br>Ricevi da 100 a 450 € in più al mese, se sei al massimo al primo anno fuori corso.</p><p class="bv-foot"><b>Fondi del dipartimento</b><br>Alcuni ne aggiungono di propri: chiedi al delegato Erasmus del tuo.</p>`
+      : paid.length
       ? coins + `<div><div class="bv-large">${low === high ? euro(low) : 'Da ' + euro(low) + ' a ' + euro(high)}</div>al mese</div><p class="bv-foot">${
           low === high && paid.length === 1 && paid[0].countries.length ? 'Per: ' + esc(paid[0].countries.slice(0, 5).join(', ')) + (paid[0].countries.length > 5 ? ' e altri paesi' : '')
-          : low === high ? 'Controlla i paesi nei dettagli' : 'Dipende dalla sede: trovi i gruppi nei dettagli'}</p>`
+          : low === high ? 'I Paesi sono in «Tutti i dettagli del bando», più in basso' : 'Dipende dal Paese: le cifre sono in «Tutti i dettagli del bando», più in basso'}</p>`
       : NONE('Nel bando non ho trovato l’importo della borsa.');
 
     const g = d.scoring.find(x => x.criterion === 'gpa' && x.max_points > 0 && x.input_min != null && x.input_max != null && x.input_max > x.input_min && x.input_min >= 0 && x.input_max <= 31);
     const start = Math.max(18, Math.min(30, gpa ?? 26));
     const score = g
       ? `<div><div class="bv-huge" id="bv-points"></div>punti su ${esc(g.max_points)}, solo per la media</div><div><div class="bv-track"><i></i></div><label class="bv-range"><span>${gpa == null ? 'Prova con la tua media' : 'La tua media'}: <b id="bv-gpa"></b></span><input type="range" min="18" max="30" step="0.5" value="${start}"></label></div>`
+      : d.ready ? rows(d.scoring.filter(x => !x.level || x.level === d.level).map(x => [x.description]))
+        + (!d.level && d.scoring.some(x => x.level) ? '<p class="bv-foot"><b>Sei alla magistrale?</b><br>La media si calcola in modo diverso: scegli «Magistrale» in alto.</p>' : '')
+        + (d.level === 'magistrale' ? '<p class="bv-foot"><b>Contano anche i CFU della triennale?</b><br>Il bando non lo dice: chiedi all’ufficio Erasmus.</p>' : '')
       : d.scoring.length ? rows(d.scoring.slice(0, 4).map(x => [x.description, x.max_points != null ? 'max ' + x.max_points : ''])) + more(d.scoring.length - 4, 'criterio', 'criteri')
       : NONE('Il bando non spiega come si calcola il punteggio.');
     return {html: [['Entro quando?', when], ['Cosa serve?', can], ['Quanto ricevo?', money], [g ? 'Quanti punti vale la mia media?' : 'Come si fa la graduatoria?', score]], gpa: g};
@@ -323,11 +352,12 @@ MK skopje 42 21.4`;
     let wide = 0;
     new ResizeObserver(() => { if (deck.offsetWidth !== wide) { wide = deck.offsetWidth; refit(); } }).observe(deck);
     new MutationObserver(refit).observe(deck, {childList: true, subtree: true, characterData: true});
+    deck.addEventListener('toggle', refit, true);
     document.fonts?.ready.then(refit);
     const go = step => { at = Math.max(0, Math.min(n - 1, at + step)); lay(); };
     prev.onclick = () => go(-1); next.onclick = () => go(1);
     deck.onpointerdown = e => {
-      if (e.target.closest('label,input') || e.button) return;
+      if (e.target.closest('label,input,summary') || e.button) return;
       drag = {x: e.clientX, dx: 0, card: all[at]};
       drag.card.classList.add('drag');
       try { deck.setPointerCapture(e.pointerId); } catch (_) { /* puntatore già rilasciato */ }

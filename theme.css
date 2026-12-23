@@ -137,9 +137,6 @@ html[data-theme] body.smv2 .smv2-bottom .sch-v4-lens {
  border-color:var(--v8-primary) !important;
  box-shadow:0 4px 14px var(--v8-shadow) !important;
 }
-html[data-theme] body.smv2 .smv2-bottom .sch-v4-lens::after {
- background:var(--v8-accent) !important;
-}
 html[data-theme] body.smv2 .smv2-bottom button[aria-current="page"],
 html[data-theme] body.smv2 .smv2-bottom button[data-glass-active="true"] {
  color:var(--v8-on) !important;

@@ -68,5 +68,5 @@
  full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){full.textContent='Usa il comando schermo intero del browser';}};
  document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'⛶ Esci da tutto schermo':'⛶ Tutto schermo';full.setAttribute('aria-label',document.fullscreenElement?'Esci da schermo intero':'Attiva schermo intero');});document.body.append(full);
  }
- if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker'in navigator)0;
 })();

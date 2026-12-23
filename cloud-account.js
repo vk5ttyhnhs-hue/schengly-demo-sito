@@ -138,8 +138,10 @@
       state.profile=null;
       $('sca-email').textContent='Non disponibile';$('sca-course').textContent='—';$('sca-session').textContent='Non verificata';
       message(e.message,true);
-    }finally{$('sca-refresh').disabled=false}
+    }finally{$('sca-refresh').disabled=false;announce()}
   }
+  // Il profilo della versione pubblica legge da qui l'account confermato dal Cloud (mai il token).
+  function announce(){window.SchenglyAccount=state.profile&&{id:state.profile.id,email:state.profile.email};window.dispatchEvent(new CustomEvent('schengly:account',{detail:window.SchenglyAccount}))}
   $('sca-refresh').addEventListener('click',refresh);
 
   async function exportCloudData(){
@@ -188,6 +190,7 @@
         $('sca-email').textContent='Non disponibile';
         $('sca-course').textContent='—';
         $('sca-session').textContent='Non verificata';
+        announce();
       }
       message(e.message,true);
     }finally{
@@ -199,9 +202,9 @@
   }
   $('sca-export').addEventListener('click',exportCloudData);
   const privacy=document.getElementById('panel-privacy');
-  if(privacy){
+  if(privacy && !document.documentElement.classList.contains('schengly-rollout')){
     const notice=document.createElement('div');notice.className='sca-notice';
-    notice.textContent='Attenzione: “Elimina tutti i dati da questo dispositivo” cancella SOLO i dati del dispositivo. Per eliminare anche il tuo account, vai in Profilo → Elimina il tuo account.';
+    notice.textContent='Attenzione: “Elimina tutti i dati da questo dispositivo” cancella SOLO i dati del dispositivo. Per eliminare anche il tuo account, vai in Profilo → Elimina il mio account.';
     privacy.prepend(notice);
   }
   function validConfirm(){return Boolean(state.profile && state.codeRequested && /^\d{6}$/.test($('sca-delete-code').value.trim()) &&
