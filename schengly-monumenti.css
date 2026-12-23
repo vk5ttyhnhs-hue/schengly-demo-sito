@@ -35,3 +35,15 @@ html[data-theme="night"] .hero-europe.on path{animation-name:smw-confine-notte}
 html[data-theme="morning"] .hero-fade{background:linear-gradient(rgba(243,246,248,0),rgb(243,246,248))}
 html[data-theme="sunset"] .hero-fade{background:linear-gradient(rgba(252,245,236,0),rgb(252,245,236))}
 html[data-theme="night"] .hero-fade{background:linear-gradient(rgba(25,44,64,0),rgb(25,44,64))}
+
+/* Solo computer (mouse o trackpad): il monumento sta intero nello spazio a destra del testo, non più tagliato dal bordo.
+   Telefoni e tablet restano come prima. Le foto sono larghe 480 px: più grandi perderebbero nitidezza. */
+@media(hover:hover) and (pointer:fine) and (min-width:700px){
+  body.smw3 .hero-monuments{right:0}
+  body.smw3 .fullscreen-btn{bottom:118px}
+}
+@media(hover:hover) and (pointer:fine) and (min-width:1100px){
+  body.smw3 .hero-monuments{top:84px;left:calc(50% + 335px);right:12px;width:auto;height:min(calc(100vh - 110px),860px);min-height:0}
+  .hero-monuments img{object-position:50% 50%}
+  .hero-europe{top:50%;right:auto;left:50%;width:112%;translate:-50% -50%}
+}

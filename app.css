@@ -42,3 +42,6 @@ html.intro-open{overflow:hidden;scrollbar-gutter:auto}.splash{width:100%;height:
 @media(max-width:650px){.pv-grid{grid-template-columns:1fr}.pv-card,.pv-intro,.pv-registration{padding:20px}.pv-card dl{grid-template-columns:1fr}.pv-card dd{margin-bottom:10px}.pv-dialog{padding:22px}.pv-actions button{width:100%}}
 .splash video{-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
 .splash::before,.splash::after{content:'';position:absolute;left:0;right:0;z-index:1;pointer-events:none;height:max(0px,calc((100% - 100vw * 16 / 9) / 2 + 8px))}.splash::before{top:0;background:linear-gradient(var(--intro-top,#fdfcf5) calc(100% - 7px),transparent)}.splash::after{bottom:0;background:linear-gradient(transparent,var(--intro-bottom,#fdfcf5) 7px)}
+
+/* Sul computer «Aggiungi al telefono» non serve. */
+@media(hover:hover) and (pointer:fine){html body .install-btn{display:none!important}}

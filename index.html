@@ -103,7 +103,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:fl
 .step-n{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;font-size:3.5rem;font-weight:900;color:rgba(201,168,76,.12);position:absolute;top:18px;right:24px;}
 .step-ico{width:46px;height:46px;border-radius:12px;background:rgba(201,168,76,.14);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px;}
 .how-step h3{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:8px;}
-.how-step p{font-size:.85rem;color:rgba(255,255,255,.48);line-height:1.7;}
+.how-step p{font-size:1rem;color:rgba(255,255,255,.88);line-height:1.6;}
+#come-funziona .sec-label{color:#f0d79c;}
+#features .sec-label,#features .feat-tag{color:#7a5c12;}
+#features .feat-tag{font-size:.8rem;}
+html[data-theme="night"] #features .sec-label,html[data-theme="night"] #features .feat-tag{color:#f0d79c;}
+body.smw3 .cta-final p{color:rgba(255,255,255,.88);}
+body.smw3 footer :is(p,a,li,summary,span,div){color:rgba(255,255,255,.85);}
+#come-funziona .sec-sub{color:rgba(255,255,255,.88);}
+#come-funziona .how-step h3{font-size:1.15rem;}
+#come-funziona .step-n{color:#f0d79c;font-size:2.1rem;font-weight:700;line-height:46px;top:38px;right:32px;}
 
 /* TESTIMONIALS */
 .testimonials{padding:90px 24px;background:var(--cream);}
@@ -171,7 +180,7 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
   <div class="hero-logo"><img class="hero-brand" src="assets/logo.png" alt="Schengly"></div>
 
   <h1>Il tuo viaggio<br><em>Erasmus</em> inizia qui</h1>
-  <p class="hero-sub">Carica il bando Erasmus: l'IA lo legge per te e ti dice sedi, requisiti e scadenze.</p>
+  <p class="hero-sub">Scegli il tuo corso: ti diciamo dove puoi andare, cosa serve e quando scade.</p>
 
   <div class="hero-ctas">
     <a href="registrazione.html?role=studente" class="cta-btn cta-primary">Sono uno studente →</a>
@@ -183,7 +192,7 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
       <a href="registrazione.html?role=studente" class="role-card">
         <div class="rc-ico">🎓</div>
         <div class="rc-title">Studente</div>
-        <div class="rc-desc">Carica il bando e scopri sedi, requisiti e scadenze</div>
+        <div class="rc-desc">Scegli il corso e scopri sedi, requisiti e scadenze</div>
       </a>
       <a href="#features" class="role-card">
         <div class="rc-ico">📚</div>
@@ -200,9 +209,9 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
   <div class="container">
     <span class="sec-label">Funzionalità</span>
     <h2 class="sec-title reveal">Si parte dal bando,<br>il resto arriva presto</h2>
-    <p class="sec-sub reveal">Oggi Schengly legge il bando Erasmus per te. Le altre funzioni arrivano una alla volta.</p>
+    <p class="sec-sub reveal">Il bando Erasmus UdA lo trovi già letto e spiegato. Le altre funzioni arrivano una alla volta.</p>
     <div class="features-grid">
-      <div class="feat-card reveal"><div class="feat-ico">🤖</div><h3>L'IA legge il bando</h3><p>Carica il PDF del bando e ricevi in una schermata sedi, scadenze, requisiti e borse. Controlla sempre sul bando ufficiale.</p><span class="feat-tag">Disponibile</span></div>
+      <div class="feat-card reveal"><div class="feat-ico">📄</div><h3>Il bando già pronto</h3><p>Sedi, scadenze, requisiti e borse del bando Erasmus UdA, divisi per corso. Hai un altro bando? Carica il PDF e l'IA lo legge. Controlla sempre sul bando ufficiale.</p><span class="feat-tag">Disponibile</span></div>
       <div class="feat-card reveal"><div class="feat-ico">📚</div><h3>Guida Erasmus</h3><p>Le basi spiegate in breve: come leggere un bando, come funziona la borsa, cos'è il Learning Agreement.</p><span class="feat-tag">Disponibile</span></div>
       <div class="feat-card reveal"><div class="feat-ico">📝</div><h3>Learning Agreement</h3><p>Un aiuto passo passo per scegliere gli esami e compilare il Learning Agreement.</p><span class="feat-tag">In arrivo</span></div>
       <div class="feat-card reveal"><div class="feat-ico">💬</div><h3>Community</h3><p>Feed e canali con gli studenti Erasmus della tua città.</p><span class="feat-tag">In arrivo</span></div>
@@ -215,12 +224,12 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
 <!-- HOW IT WORKS -->
 <section class="how" id="come-funziona">
   <div class="container">
-    <span class="sec-label" style="color:var(--gold)">Come funziona</span>
+    <span class="sec-label">Come funziona</span>
     <h2 class="sec-title reveal">Tre passi</h2>
-    <p class="sec-sub reveal">Dal PDF del bando alle risposte, senza leggere decine di pagine.</p>
+    <p class="sec-sub reveal">Dal tuo corso alle risposte, senza leggere decine di pagine.</p>
     <div class="how-steps">
       <div class="how-step reveal"><div class="step-n">01</div><div class="step-ico">✉️</div><h3>Accedi</h3><p>Entra con la tua email @studenti.unich.it: ti mandiamo un codice di 6 cifre.</p></div>
-      <div class="how-step reveal"><div class="step-n">02</div><div class="step-ico">📄</div><h3>Carica il bando</h3><p>Scegli il PDF del bando Erasmus, oppure incolla il testo.</p></div>
+      <div class="how-step reveal"><div class="step-n">02</div><div class="step-ico">🎓</div><h3>Scegli il tuo corso</h3><p>Il bando Erasmus UdA c'è già: non devi cercarlo né caricarlo.</p></div>
       <div class="how-step reveal"><div class="step-n">03</div><div class="step-ico">🗺️</div><h3>Leggi le risposte</h3><p>Vedi sedi, requisiti, scadenze e borse, anche sulla mappa. Poi controlla sempre sul bando ufficiale.</p></div>
     </div>
   </div>
@@ -239,7 +248,7 @@ footer{background:var(--navy-deep);padding:44px 48px 24px;color:rgba(255,255,255
 <footer>
   <div class="container">
     <div class="footer-top">
-      <div class="footer-brand"><div class="name"><img class="brand-logo footer-brand-img" src="assets/logo.png" alt="Schengly"></div><p>L'IA che legge il bando Erasmus per te. Schengly è un progetto di studenti, non un servizio ufficiale dell'Università G. d'Annunzio.</p></div>
+      <div class="footer-brand"><div class="name"><img class="brand-logo footer-brand-img" src="assets/logo.png" alt="Schengly"></div><p>Il bando Erasmus UdA, spiegato in modo semplice. Schengly è un progetto di studenti, non un servizio ufficiale dell'Università G. d'Annunzio.</p></div>
       <div class="footer-col"><h4>Prodotto</h4><a href="#features">Funzioni</a><a href="#come-funziona">Come funziona</a><a href="registrazione.html">Accedi</a></div>
       <div class="footer-col"><h4>Privacy</h4><a href="informativa.html">Informativa privacy</a><a href="mailto:privacy@schengly.it">privacy@schengly.it</a></div>
     </div>
