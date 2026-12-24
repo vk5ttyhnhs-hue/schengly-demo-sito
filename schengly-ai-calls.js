@@ -345,7 +345,7 @@
         <p class="bv-warn" data-when="magistrale"><b>Quali CFU scrivere?</b> Solo quelli della magistrale, senza i 180 della triennale.</p>
         <div class="bv-asks">${ASKS.map(([k, text]) => `<fieldset ${k === 'erasmus' ? 'data-when="cycle"' : ''}><legend>${text}</legend>${[['no', 'No'], ['yes', 'Sì']].map(([v, n]) => `<label><input type="radio" name="ask-${k}" value="${v}" ${a[k] === v ? 'checked' : ''}><span>${n}</span></label>`).join('')}</fieldset>${k === 'erasmus' ? `<label class="bv-months" data-when="months">Quanti mesi in tutto?<input name="erasmus_months" type="number" inputmode="numeric" min="1" max="24" value="${esc(p.erasmus_months ?? '')}"></label>` : ''}`).join('')}</div>
         <button class="bv-main" type="submit">Calcola</button>
-        <p class="bv-small">Questi dati servono solo al calcolo: non vengono salvati e non arrivano all'IA.</p>
+        <p class="bv-small">${areaName === 'Economia' ? 'Questi dati servono al calcolo e non arrivano all’IA. Salviamo il punteggio solo se scegli di partecipare al matching.' : 'Questi dati servono solo al calcolo: non vengono salvati e non arrivano all’IA.'}</p>
         <div id="ai-result" tabindex="-1" role="region" aria-label="Risultato"></div>`;
   }
   const number = (f, name) => f[name].value === '' ? null : Number(f[name].value);
@@ -404,6 +404,8 @@
         <ul class="ai-rows">${rows.map(x => `<li class="${x.status === 'warn' ? 'unknown' : x.status}"><span aria-hidden="true">${MARK[x.status]}</span><div><strong>${esc(x.label)}</strong><p>${esc(x.reason)}</p></div></li>`).join('')}</ul>
         ${r.grant?.status === 'found' ? `<p class="ai-grant">Borsa per questa sede: ${view.euro(r.grant.monthly_amount_eur)} al mese${r.grant.estimated_total_eur ? `, circa ${view.euro(r.grant.estimated_total_eur)} per ${seat.months} mesi` : ''}${away ? ', più il contributo per il viaggio' : seat.ingenium ? `, più ${/^(Irlanda|Finlandia)$/.test(seat.country) ? 395 : 309} € per il viaggio` : ''}.</p>` : ''}
         <div class="bv-notes"><strong>Da ricordare</strong><ul>${r.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+      // SCHENGLY_MATCHING_PONTE: il punteggio calcolato qui passa al matching, senza riscriverlo.
+      window.dispatchEvent(new CustomEvent('schengly:punteggio', {detail: {area: current.id, course, level: level || f.study_level.value, seat: number(f, 'destination_index'), result: r}}));
       $('ai-result').focus({preventScroll: true});
       $('ai-result').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     } catch (e) { $('ai-result').innerHTML = `<div class="ai-verdict no"><strong>${esc(e.message)}</strong></div>`; }

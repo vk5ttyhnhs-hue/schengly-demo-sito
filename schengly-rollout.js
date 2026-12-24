@@ -7,7 +7,7 @@
   const KEY = 'schengly_rollout_v1';
   const DEFAULT_BACKEND = 'http://127.0.0.1:8787';
   const BACKEND = /^(?:http:\/\/(?:127\.0\.0\.1|localhost):8787|https:\/\/(?:www\.)?schengly\.it)$/;
-  const PANELS = ['bandi', 'guida', 'profilo', 'privacy'];
+  const PANELS = ['bandi', 'matching', 'guida', 'profilo', 'privacy'];
   const root = document.documentElement;
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const read = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };

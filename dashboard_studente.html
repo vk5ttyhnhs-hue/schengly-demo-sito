@@ -6,7 +6,7 @@
 <script src="demo-uda.js?v=86"></script>
 
 <script src="schengly-pulizia.js"></script>
-<script src="schengly-rollout.js"></script>
+<script src="schengly-rollout.js?v=90"></script>
 <script data-sv12-arrival-bootstrap>
 try{
  const s=JSON.parse(sessionStorage.getItem('schengly_v10_liquid_entry')||'null');
@@ -373,7 +373,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
 <link rel="stylesheet" href="schengly-v9-liquid-city.css" data-sch-v9="SCHENGLY_V9_LIQUID_CITY">
 <link rel="stylesheet" href="schengly-v10-fluid-gps-night.css" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT">
 <link rel="stylesheet" href="schengly-moduli-ai.css?v=2" data-schengly="SCHENGLY_MODULI_AI_V1">
-<link rel="stylesheet" href="schengly-bando-viaggio.css?v=16"><link rel="stylesheet" href="schengly-profilo.css?v=1">
+<link rel="stylesheet" href="schengly-bando-viaggio.css?v=16"><link rel="stylesheet" href="schengly-profilo.css?v=1"><link rel="stylesheet" href="schengly-matching.css?v=2">
 <script src="schengly-sfuma.js?v=3"></script><link rel="stylesheet" href="schengly-sfuma.css?v=3"><script src="schengly-icone.js?v=1" defer></script><link rel="stylesheet" href="schengly-menu-fluido.css?v=2"><script src="schengly-menu-fluido.js?v=2" defer></script>
 </head>
 <body>
@@ -393,6 +393,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
     <div class="sb-sec">Panoramica</div>
     <button class="sb-link active" onclick="showPanel('home',this)"><span class="ico">🏠</span> Home</button>
     <button class="sb-link" onclick="showPanel('bandi',this)"><span class="ico">📄</span> Bandi Erasmus <span class="sb-badge">3</span></button>
+    <button class="sb-link" id="mt-link" onclick="showPanel('matching',this)"><span class="ico">🎯</span> Matching</button>
     <button class="sb-link" onclick="showPanel('match',this)"><span class="ico">🎯</span> I miei Match</button>
     <div class="sb-sec">Percorso</div>
     <button class="sb-link" onclick="showPanel('guida',this)"><span class="ico">📚</span> Guida Erasmus</button>
@@ -490,6 +491,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);dis
     </div>
 
     <!-- MATCH -->
+    <div class="panel" id="panel-matching"></div>
     <div class="panel" id="panel-match"><div class="sec-title">I miei Match</div><p class="sec-sub">Confronta le sedi e verifica i requisiti del tuo bando.</p></div>
 
     <!-- GUIDA -->
@@ -840,8 +842,9 @@ document.querySelectorAll('.sidebar button').forEach(b=>b.addEventListener('clic
 <script src="schengly-cloud-api.js?v=3"></script>
 <script src="schengly-europa.js?v=2"></script>
 <script src="schengly-bando-viaggio.js?v=14"></script>
-<script src="schengly-ai-calls.js?v=23"></script>
+<script src="schengly-ai-calls.js?v=24"></script>
 <script src="schengly-ola.js?v=2"></script><script src="schengly-minimal-v2.js" defer data-schengly-ui="SCHENGLY_MINIMAL_UI_V2"></script>
+<script src="schengly-matching.js?v=4" defer></script>
 <script src="schengly-v9-liquid-city.js" defer data-sch-v9="SCHENGLY_V9_LIQUID_CITY"></script>
 <script defer src="schengly-v10-fluid-gps-night.js" data-schengly="SCHENGLY_V10_FLUID_GPS_NIGHT"></script>
 </body>
