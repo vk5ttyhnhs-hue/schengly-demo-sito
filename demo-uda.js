@@ -8,6 +8,12 @@
   file.catch(() => {});
   const corso = () => { try { return sessionStorage.getItem(K) || localStorage.getItem('schengly_demo_corso') || 'Economia e management (triennale)'; } catch (_) { return ''; } };
   const io = () => ({id: ID, email: EMAIL, course: corso()});
+  // Graduatorie d'esempio: escono solo premendo il pulsante della demo.
+  const PAGINA = 'https://www.unich.it/international/mobilita/studenti/erasmus/bando-erasmus-2728';
+  const DOC = [['Vincitori (esempio)', 'graduatoria'], ['Idonei (esempio)', 'graduatoria'], ['Primo scorrimento (esempio)', 'scorrimento']];
+  let uscite = 0, avviso = true, quando = [];
+  const graduatorie = () => ({attivo: avviso, pagina: PAGINA, controllo: Math.floor(Date.now() / 1000) - 60,
+    documenti: DOC.slice(0, uscite).map(([titolo, tipo], i) => ({titolo, tipo, url: PAGINA + '#esempio-' + (i + 1), visto: quando[i]})).reverse()});
   const prima = window.__studente;
   window.__studente = (u, metodo, corpo, risposta) => {
     const p = u.pathname, id = (/^\/me\/calls\/([\w-]+)/.exec(p) || [])[1];
@@ -20,6 +26,7 @@
     if (p === '/auth/verify') return corpo.code === CODICE ? risposta({token: 'demo-studente', profile: io()}) : risposta({detail: 'Nella demo il codice è ' + CODICE + '.'}, 400);
     if (p === '/me' && metodo === 'GET') return risposta(io());
     if (p === '/me/export') return prima(new URL('/me/calls', u), 'GET', {}, risposta).then(r => r.json()).then(calls => risposta({schema_version: 2, exported_at: new Date().toISOString(), profile: {...io(), created_at: Math.floor(Date.now() / 1000)}, exams: [], calls, syllabi: [], ola_drafts: []}));
+    if (p === '/me/graduatorie') { if (metodo === 'PUT') avviso = corpo.attivo === true; return risposta(graduatorie()); }
     if (p === '/me/calls/ready') return file.then(f => risposta(f.index));
     if (id) return file.then(f => {
       const area = f.areas[id];
@@ -41,6 +48,18 @@
     } else if (bandi) {
       nota.textContent = 'Demo con una studentessa inventata. Per la domanda vera controlla sempre il bando ufficiale.';
       bandi.prepend(nota);
+      const prova = document.createElement('button'), testi = ['Prova la campanella', 'Fai uscire uno scorrimento', 'Ricomincia'];
+      prova.type = 'button'; prova.textContent = testi[0];
+      prova.style.cssText = 'display:block;min-height:44px;margin-top:10px;padding:0 16px;border:0;border-radius:12px;font:inherit;background:#3b2f10;color:#fff;cursor:pointer';
+      prova.onclick = () => {
+        uscite = uscite === 0 ? 2 : uscite === 2 ? 3 : 0;
+        const ora = Math.floor(Date.now() / 1000);
+        quando = DOC.map((_, i) => quando[i] && uscite === 3 && i < 2 ? quando[i] : ora);
+        if (!uscite) try { localStorage.removeItem('schengly_graduatorie_viste_v1'); } catch (_) { /* nulla */ }
+        prova.textContent = testi[uscite === 0 ? 0 : uscite - 1];
+        document.dispatchEvent(new Event('visibilitychange'));
+      };
+      nota.append(prova);
     }
   });
 })();
